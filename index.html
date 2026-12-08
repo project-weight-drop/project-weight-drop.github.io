@@ -2,7 +2,17 @@
 
 <html lang="pl" data-locale-default="pl" data-locale-ready="pl" data-locale-planned="en,de">
 <head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/>
+<script>
+(function(){
+  var isMobile = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.userAgentData && navigator.userAgentData.mobile);
+  if (!isMobile) return;
+  var deviceWidth = window.screen && window.screen.width ? window.screen.width : 390;
+  var scaleToFit = Math.max(0.32, Math.min(1, deviceWidth / 980));
+  document.write('<meta name="viewport" content="width=980, initial-scale=' + scaleToFit.toFixed(3) + '">');
+})();
+</script>
 <title>WEIGHT DROP | Project Weight Drop i Garaż Zdrowia</title>
 <meta name="description" content="WEIGHT DROP łączy Project Weight Drop i Garaż Zdrowia. Żywienie, trening, monitoring postępów oraz jedna kompleksowa współpraca."/>
 <meta name="theme-color" content="#101210"/><meta property="og:title" content="WEIGHT DROP | Project Weight Drop i Garaż Zdrowia"/><meta property="og:description" content="Jedna marka. Kompleksowe żywienie, trening i wsparcie zespołu."/><meta property="og:type" content="website"/><meta property="og:url" content="https://www.projectweightdrop.com/"/><meta property="og:image" content="https://www.projectweightdrop.com/assets/aplikacja.webp"/><meta property="og:image:alt" content="Project Weight Drop i Garaż Zdrowia — aplikacja i wspólne prowadzenie"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="WEIGHT DROP | Project Weight Drop i Garaż Zdrowia"/><meta name="twitter:description" content="Żywienie, trening i wsparcie zespołu w jednym kompleksowym prowadzeniu."/><meta name="twitter:image" content="https://www.projectweightdrop.com/assets/aplikacja.webp"/>
