@@ -1,0 +1,250 @@
+[
+  {
+    "id": "barbell-neck-press",
+    "name": "Wyciskanie sztangi do szyi (gilotynowe)",
+    "group": "Klatka piersiowa",
+    "equipment": "Sztanga",
+    "difficulty": "Zaawansowany",
+    "type": "Wielostawowe"
+  },
+  {
+    "id": "barbell-press-decline",
+    "name": "Wyciskanie na skosie ujemnym (Decline Press)",
+    "group": "Klatka piersiowa",
+    "equipment": "Sztanga",
+    "difficulty": "Średni",
+    "type": "Siłowy"
+  },
+  {
+    "id": "barbell-press-incline",
+    "name": "Wyciskanie na skosie dodatnim (Incline / Super Incline Press)",
+    "group": "Klatka piersiowa",
+    "equipment": "Sztanga",
+    "difficulty": "Średni",
+    "type": "Siłowy"
+  },
+  {
+    "id": "barbell-seven-reps",
+    "name": "Siódemkowanie klatki piersiowej (metoda 21)",
+    "group": "Klatka piersiowa",
+    "equipment": "Sztanga",
+    "difficulty": "Średniozaawansowany / Zaawansowany",
+    "type": "Wielostawowe, metoda intensyfikacji treningu"
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Przysiad z masą ciała",
+    "group": "Nogi",
+    "equipment": "Masa ciała",
+    "difficulty": "Początkujący",
+    "type": "Funkcjonalny"
+  },
+  {
+    "id": "brisk-walk",
+    "name": "Szybki marsz",
+    "group": "Cardio",
+    "equipment": "Bez sprzętu",
+    "difficulty": "Początkujący",
+    "type": "Cardio"
+  },
+  {
+    "id": "cable-crossover-high",
+    "name": "Ściąganie i krzyżowanie linek wyciągu górnego w bramie",
+    "group": "Klatka piersiowa",
+    "equipment": "Brama z wyciągami",
+    "difficulty": "Średni",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "cable-crossover-low",
+    "name": "Ściąganie i krzyżowanie linek wyciągu dolnego w bramie",
+    "group": "Klatka piersiowa",
+    "equipment": "Brama z wyciągami",
+    "difficulty": "Średni",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "cable-fly-decline",
+    "name": "Rozpiętki na ławce skośnej ujemnej w bramie",
+    "group": "Klatka piersiowa",
+    "equipment": "Brama z wyciągami",
+    "difficulty": "Średniozaawansowany",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "cable-fly-incline",
+    "name": "Rozpiętki na ławce skośnej dodatniej w bramie",
+    "group": "Klatka piersiowa",
+    "equipment": "Brama z wyciągami",
+    "difficulty": "Średniozaawansowany",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "chest-dip",
+    "name": "Pompki na poręczach",
+    "group": "Klatka piersiowa",
+    "equipment": "Poręcze równoległe / stanowisko do dipów",
+    "difficulty": "Średniozaawansowany",
+    "type": "Wielostawowe, masa własnego ciała"
+  },
+  {
+    "id": "chest-press",
+    "name": "Wyciskanie leżąc na ławce (Horizontal Bench Press)",
+    "group": "Klatka piersiowa",
+    "equipment": "Sztanga",
+    "difficulty": "Średni",
+    "type": "Siłowy"
+  },
+  {
+    "id": "decline-fly-bench-cable",
+    "name": "Rozpiętki ze sztangielkami na ławce skośnej ujemnej",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Średniozaawansowany",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "dumbbell-fly-bench",
+    "name": "Rozpiętki ze sztangielkami na ławce płaskiej",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Średni",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "dumbbell-fly-incline",
+    "name": "Rozpiętki ze sztangielkami na ławce skośnej dodatniej",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Średni",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "dumbbell-press-decline",
+    "name": "Wyciskanie sztangielek na ławce skośnej ujemnej",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Średni",
+    "type": "Siłowy"
+  },
+  {
+    "id": "dumbbell-press-flat",
+    "name": "Wyciskanie sztangielek na ławce poziomej leżąc",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Średni",
+    "type": "Siłowy"
+  },
+  {
+    "id": "dumbbell-press-incline",
+    "name": "Wyciskanie sztangielek na ławce skośnej dodatniej",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Średni",
+    "type": "Siłowy"
+  },
+  {
+    "id": "dumbbell-pullover-cross-bench",
+    "name": "Przenoszenie sztangielki w leżeniu w poprzek ławki poziomej",
+    "group": "Klatka piersiowa",
+    "equipment": "Sztangielka",
+    "difficulty": "Średniozaawansowany",
+    "type": "Wielomięśniowe, ruch w stawach ramiennych"
+  },
+  {
+    "id": "dumbbell-squeeze-press",
+    "name": "Wyciskanie sztangielek złączonych chwytem młotkowym",
+    "group": "Klatka piersiowa",
+    "equipment": "Hantle",
+    "difficulty": "Początkujący / Średni",
+    "type": "Wielostawowe"
+  },
+  {
+    "id": "elliptical-trainer",
+    "name": "Orbitrek",
+    "group": "Cardio",
+    "equipment": "Orbitrek",
+    "difficulty": "Początkujący",
+    "type": "Cardio"
+  },
+  {
+    "id": "flat-fly-bench-cable",
+    "name": "Rozpiętki na ławce poziomej w bramie",
+    "group": "Klatka piersiowa",
+    "equipment": "Brama z wyciągami",
+    "difficulty": "Średni",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "jump-rope",
+    "name": "Skakanka",
+    "group": "Cardio",
+    "equipment": "Skakanka",
+    "difficulty": "Początkujący / Średni",
+    "type": "Cardio"
+  },
+  {
+    "id": "pec-deck",
+    "name": "Rozpiętki na maszynie siedząc (Butterfly)",
+    "group": "Klatka piersiowa",
+    "equipment": "Maszyna Butterfly (Pec Deck)",
+    "difficulty": "Początkujący / Średni",
+    "type": "Izolowane, jednostawowe"
+  },
+  {
+    "id": "push-up",
+    "name": "Pompki klasyczne",
+    "group": "Klatka piersiowa",
+    "equipment": "Masa ciała",
+    "difficulty": "Początkujący / Średni",
+    "type": "Wielostawowe, masa własnego ciała"
+  },
+  {
+    "id": "seated-chest-press",
+    "name": "Wyciskanie poziome siedząc (Chest Press / Bench Press)",
+    "group": "Klatka piersiowa",
+    "equipment": "Maszyna",
+    "difficulty": "Początkujący",
+    "type": "Siłowy"
+  },
+  {
+    "id": "stair-climber",
+    "name": "Schody (maszyna)",
+    "group": "Cardio",
+    "equipment": "Maszyna schodowa",
+    "difficulty": "Początkujący / Średni",
+    "type": "Cardio"
+  },
+  {
+    "id": "stationary-bike",
+    "name": "Rowerek stacjonarny",
+    "group": "Cardio",
+    "equipment": "Rower stacjonarny",
+    "difficulty": "Początkujący",
+    "type": "Cardio"
+  },
+  {
+    "id": "stepper",
+    "name": "Steppery",
+    "group": "Cardio",
+    "equipment": "Stepper",
+    "difficulty": "Początkujący",
+    "type": "Cardio"
+  },
+  {
+    "id": "treadmill",
+    "name": "Bieżnia",
+    "group": "Cardio",
+    "equipment": "Bieżnia",
+    "difficulty": "Początkujący",
+    "type": "Cardio"
+  },
+  {
+    "id": "wide-chest-press",
+    "name": "Wyciskanie szerokie (Wide Chest Press)",
+    "group": "Klatka piersiowa",
+    "equipment": "Maszyna",
+    "difficulty": "Początkujący / Średni",
+    "type": "Siłowy"
+  }
+]

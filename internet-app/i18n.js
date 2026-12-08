@@ -249,7 +249,7 @@
         ["Dostępny", "Available", "Verfügbar"],
         ["Dziennik posiłków", "Food diary", "Ernährungstagebuch"],
         ["Generowania w Lodówce", "Fridge generations", "Kühlschrank-Generierungen"],
-        ["Jadłospis 7 dni: KETO, LOW CARB lub BALANCE", "7-day meal plan: KETO, LOW CARB or BALANCE", "7-Tage-Ernährungsplan: KETO, LOW CARB oder BALANCE"],
+        ["Jadłospis 7 dni: KETO, LOW CARB, BALANCE lub BALANCE SPORT PRO", "7-day meal plan: KETO, LOW CARB, BALANCE or BALANCE SPORT PRO", "7-Tage-Ernährungsplan: KETO, LOW CARB, BALANCE oder BALANCE SPORT PRO"],
         ["Jadłospis obejmuje 7 dni, a każdy dzień generujesz osobno. Limity poniżej są pobierane z Twojego konta.", "The meal plan spans 7 days; generate each day separately. The limits below come from your account.", "Der Ernährungsplan umfasst 7 Tage; jeder Tag wird einzeln generiert. Die folgenden Limits stammen aus deinem Konto."],
         ["Limit sprawdzany przy wysłaniu", "Limit checked when submitting", "Limit wird beim Absenden geprüft"],
         ["Limity pobieramy bezpośrednio z Twojego konta.", "Limits are loaded directly from your account.", "Limits werden direkt aus deinem Konto geladen."],

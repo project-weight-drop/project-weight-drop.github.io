@@ -1,15 +1,16 @@
 (() => {
     "use strict";
 
-    const REQUIRED_PROJECT_REF = "otffqsoiqbscdvgnrrpb";
+    const REQUIRED_PROJECT_REFS = Object.freeze({ DEV: "iqqiizsehdjwenqowsqc", PROD: "otffqsoiqbscdvgnrrpb" });
+    const config = window.PROJECT_WEIGHT_DROP_WEB_CONFIG;
+    const REQUIRED_PROJECT_REF = REQUIRED_PROJECT_REFS[config?.environment] || REQUIRED_PROJECT_REFS.PROD;
     const CURRENT_PRIVACY_POLICY_VERSION = "2026-08-26";
     const COMMUNITY_RULES_VERSION = "2026-09-09";
     const WEB_ACTIVITY_TOUCH_INTERVAL_MS = 15 * 60 * 1000;
     const WEB_ACTIVITY_TOUCH_STORAGE_PREFIX = `project-weight-drop-web-activity:${REQUIRED_PROJECT_REF}:`;
-    const WEB_APP_VERSION = "web-prod-2026.10.07-individual-coaching";
+    const WEB_APP_VERSION = "web-0.14.12-build28";
     // Consent storage accepts app_version values of at most 40 characters.
     const CONSENT_APP_VERSION = WEB_APP_VERSION.slice(0, 40);
-    const config = window.PROJECT_WEIGHT_DROP_WEB_CONFIG;
     const LANGUAGE_STORAGE_KEY = "project-weight-drop-web-language";
     const SUPPORTED_LANGUAGES = new Set(["pl", "en", "de"]);
     const LANGUAGE_LOCALES = Object.freeze({ pl: "pl-PL", en: "en-GB", de: "de-DE" });
@@ -46,7 +47,7 @@
             resetProfileProgress: "Zresetuj profil i postępy",
             adminActions: "Akcje administratora",
             readOnly: "Odczyt",
-            routes: { home: "Home", meals: "Posiłki", fridge: "Lodówka", coach: "AI Coach", progress: "Postępy", profile: "Profil", "client-portal": "Podopieczni" },
+            routes: { home: "Home", meals: "Posiłki", training: "Trening", fridge: "Lodówka", coach: "Coach", progress: "Progres", clients: "Klienci", myCoach: "Mój trener", profile: "Profil", "client-portal": "Klienci" },
             supportChat: "Czat z Przemalą",
             clientPanel: "Panel podopiecznego",
             individualCoaching: "Prowadzenie indywidualne",
@@ -244,7 +245,7 @@
             resetProfileProgress: "Reset profile and progress",
             adminActions: "Administrator actions",
             readOnly: "View",
-            routes: { home: "Home", meals: "Meals", fridge: "Fridge", coach: "AI Coach", progress: "Progress", profile: "Profile", "client-portal": "Clients" },
+            routes: { home: "Home", meals: "Meals", training: "Training", fridge: "Fridge", coach: "Coach", progress: "Progress", clients: "Clients", myCoach: "My coach", profile: "Profile", "client-portal": "Clients" },
             supportChat: "Chat with Przemala",
             clientPanel: "Client panel",
             individualCoaching: "Individual coaching",
@@ -442,7 +443,7 @@
             resetProfileProgress: "Profil und Fortschritt zurücksetzen",
             adminActions: "Administratoraktionen",
             readOnly: "Ansicht",
-            routes: { home: "Home", meals: "Mahlzeiten", fridge: "Kühlschrank", coach: "AI Coach", progress: "Fortschritt", profile: "Profil", "client-portal": "Kunden" },
+            routes: { home: "Start", meals: "Mahlzeiten", training: "Training", fridge: "Kühlschrank", coach: "Coach", progress: "Fortschritt", clients: "Kunden", myCoach: "Mein Trainer", profile: "Profil", "client-portal": "Kunden" },
             supportChat: "Chat mit Przemala",
             clientPanel: "Klientenbereich",
             individualCoaching: "Individuelle Betreuung",
@@ -610,6 +611,72 @@
         }
     });
 
+    const WEB_UX_COPY = Object.freeze({
+        pl: {
+            shortcutsTitle: "Skróty", openShortcuts: "Otwórz skróty", closeShortcuts: "Zamknij skróty",
+            shortcutDiary: "Dziennik", shortcutSupport: "Czat z Przemalą", shortcutChallenges: "Wyzwanie 30 dni", shortcutPrzemala: "Challenge Przemali", shortcutBodyScan: "AI Body Scan", shortcutCommunity: "Społeczność",
+            diaryDayEmpty: "Brak wpisów", diaryDayOpen: "Dzień otwarty", diaryDayClosed: "Dzień zamknięty", diaryDayIncomplete: "Niepełne dane",
+            diaryLoading: "Wczytuję historię…", diaryUnavailable: "Nie udało się pobrać historii. Spróbuj ponownie.",
+            diaryNoMeals: "Brak zapisanych posiłków w tym dniu.", diaryWeekLabel: "Tydzień", diaryWeekComplete: "dni zamknięte", diaryWeekEntries: "dni z wpisami",
+            diaryToday: "Dzisiaj", diaryYesterday: "Wczoraj", diaryPastReadOnly: "Starszy dzień — historia jest tylko do odczytu.",
+            diaryTitleToday: "Dzisiejszy dziennik", diaryTitleOther: "Dziennik", diaryAdd: "Dodaj posiłek", diaryLogTitle: "Zapisane posiłki", diaryEmpty: "Wybierz dzień, aby zobaczyć zapisane posiłki.", diaryClose: "Zamknij dzisiejszy dziennik", diaryClosed: "Dziennik zamknięty", diaryClosing: "Zamykanie…", diaryStatusOpen: "Otwarty", diaryReadOnly: "Starsze dni są tylko do odczytu.", diaryWeekPrevious: "Poprzedni tydzień", diaryWeekNext: "Następny tydzień", diaryDateSelect: "Wybór dnia w dzienniku", diaryWeekDays: "Dni wybranego tygodnia", diarySummary: "Podsumowanie wybranego dnia", diaryCalories: "Kalorie", diaryProtein: "Białko", diaryFat: "Tłuszcz", diaryCarbs: "Węglowodany", diaryBreakfast: "Śniadanie", diaryLunch: "Obiad", diaryDinner: "Kolacja", diarySnack: "Przekąska", bodyScanEyebrow: "ANALIZA INFORMACYJNA",
+            mealAddToToday: "Dodaj do dzisiaj", mealEaten: "Zjedzone",
+            mealPhotoTitle: "Dodaj posiłek ze zdjęcia", mealPhotoIntro: "AI rozpozna widoczne składniki i oszacuje porcje. Sprawdź wynik przed zapisaniem — to przybliżenie, nie dokładny pomiar.", mealPhotoCameraHelp: "Aparat uruchomi się po Twoim wyborze. Jeśli przeglądarka odmówi dostępu lub go nie obsługuje, wybierz zdjęcie z galerii.", mealPhotoOpenCamera: "Otwórz aparat", mealPhotoOpenGallery: "Wybierz z galerii", mealPhotoCapture: "Zrób zdjęcie", mealPhotoCancelCamera: "Anuluj aparat", mealPhotoRemove: "Usuń zdjęcie", mealPhotoNote: "Dodatkowa informacja (opcjonalnie)", mealPhotoNotePlaceholder: "np. sos pod spodem", mealPhotoConsent: "Zgadzam się wysłać wybrane zdjęcie do jednorazowej analizy AI. Zdjęcie nie zostanie zapisane w historii aplikacji.", mealPhotoAnalyze: "Oszacuj składniki ze zdjęcia", mealPhotoAnalyzing: "Analizuję zdjęcie i szacuję składniki…", mealPhotoPreparing: "Przygotowuję zdjęcie…", mealPhotoCameraStart: "Uruchamiam aparat…", mealPhotoCameraActive: "Aparat gotowy. Zrób zdjęcie posiłku.", mealPhotoCameraHttps: "Aparat wymaga bezpiecznego połączenia HTTPS. Wybierz zdjęcie z galerii.", mealPhotoCameraDenied: "Brak dostępu do aparatu. Możesz wybrać zdjęcie z galerii.", mealPhotoCameraUnavailable: "Aparat jest niedostępny w tej przeglądarce. Wybierz zdjęcie z galerii.", mealPhotoCameraError: "Nie udało się uruchomić aparatu. Wybierz zdjęcie z galerii.", mealPhotoImageError: "Nie udało się odczytać zdjęcia. Spróbuj wybrać inny plik.", mealPhotoImageType: "Wybierz plik obrazu.", mealPhotoImageLarge: "Zdjęcie jest zbyt duże do analizy. Wybierz mniejsze.", mealPhotoConsentRequired: "Zaznacz zgodę przed wysłaniem zdjęcia do analizy.", mealPhotoChooseImage: "Najpierw zrób lub wybierz zdjęcie.", mealPhotoUnavailable: "Analiza zdjęcia jest chwilowo niedostępna. Spróbuj ponownie później.", mealPhotoEstimateInvalid: "Nie udało się przygotować poprawnego szacunku. Spróbuj zrobić wyraźniejsze zdjęcie.", mealPhotoQuota: "Wykorzystano dzisiejszy limit analiz zdjęć.", mealPhotoProRequired: "Analiza posiłku ze zdjęcia wymaga aktywnego dostępu PRO.", mealPhotoReviewTitle: "Sprawdź szacunek AI", mealPhotoReviewEyebrow: "POSIŁEK ZE ZDJĘCIA", mealPhotoReviewHelp: "Popraw nazwy i gramatury. Wartości odżywcze są przybliżone; zmiana nazwy nie przelicza ich automatycznie.", mealPhotoIngredient: "Składnik", mealPhotoPortion: "Porcja (g)", mealPhotoCalories: "Kalorie", mealPhotoProtein: "Białko", mealPhotoFat: "Tłuszcz", mealPhotoCarbs: "Węglowodany", mealPhotoFiber: "Błonnik", mealPhotoTotal: "Podsumowanie szacunku", mealPhotoRemaining: "Pozostałe analizy dziś", mealPhotoRemoveIngredient: "Usuń składnik", mealPhotoSave: "Zapisz posiłek", mealPhotoCancel: "Anuluj", mealPhotoSaving: "Zapisuję posiłek…", mealPhotoInvalidFields: "Sprawdź nazwy składników i gramatury (1–3000 g).", mealPhotoSaved: "Posiłek zapisano w dzienniku. Wartości pozostają szacunkowe.", mealPhotoSaveFailed: "Nie udało się zapisać szacunku. Spróbuj ponownie.", mealPhotoEstimateInfo: "Zmiana nazwy składnika nie zmienia automatycznie jego wartości odżywczych.", mealPhotoCloseReview: "Zamknij podgląd szacunku", mealPhotoRetryConsent: "Aby spróbować ponownie, potwierdź zgodę przed wysłaniem zdjęcia.",
+            supportChatLocked: "Czat z Przemalą jest dostępny dla aktywnego PRO lub podopiecznych po potwierdzeniu PIN-u.",
+            bodyScanTitle: "AI Body Scan", bodyScanFront: "Przód", bodyScanSide: "Bok", bodyScanBack: "Tył",
+            bodyScanGallery: "Wybierz zdjęcie", bodyScanCamera: "Otwórz aparat", bodyScanCameraUnavailable: "Aparat jest niedostępny. Wybierz zdjęcie z galerii.",
+            bodyScanCameraDenied: "Brak dostępu do aparatu. Możesz wybrać zdjęcie z galerii.", bodyScanCameraSecure: "Aparat działa w bezpiecznym połączeniu HTTPS. Wybierz zdjęcie z galerii.",
+            bodyScanCameraStart: "Uruchamiam aparat…", bodyScanAnalyzing: "Analizuję zdjęcia. To może chwilę potrwać…",
+            bodyScanConsentRequired: "Zaznacz zgodę przed wysłaniem zdjęć do analizy.", bodyScanSelectThree: "Dodaj trzy zdjęcia: przód, bok i tył.",
+            bodyScanResultConfidence: "Pewność analizy: bardzo niska. Wynik ma charakter informacyjny.", bodyScanUnavailable: "Nie udało się przeprowadzić analizy. Spróbuj ponownie później.",
+            bodyScanCameraLabel: "Podgląd aparatu", bodyScanErrorImage: "Wybierz poprawne zdjęcie JPG, PNG lub WebP.",
+            bodyScanClear: "Wyczyść zdjęcia", bodyScanMuscle: "Widoczny zarys mięśni", bodyScanFat: "Orientacyjny zakres tkanki tłuszczowej",
+            bodyScanHydration: "Nawodnienie", bodyScanSummary: "Podsumowanie", bodyScanIntro: "Dodaj zdjęcie przodu, boku i tyłu. Wynik jest orientacyjny i nie zastępuje pomiarów ani konsultacji medycznej.", bodyScanPrivacy: "Zdjęcia zostaną przesłane do usługi analizy AI tylko po Twoim zatwierdzeniu. Nie zapisujemy ich w historii konta.", bodyScanConsent: "Rozumiem, że wybrane zdjęcia zostaną jednorazowo wysłane do analizy AI i nie będą zapisywane w aplikacji.", bodyScanAnalyze: "Analizuj sylwetkę", bodyScanCapture: "Zrób zdjęcie", bodyScanCancelCamera: "Anuluj aparat", bodyScanBack: "Wróć do progresu", bodyScanPlaceholder: "Dodaj zdjęcie", bodyScanNeedsHttps: "Aparat wymaga bezpiecznego połączenia. Wybierz zdjęcie z galerii.", bodyScanMeasurements: "Użyj zapisanych obwodów jako kontekstu"
+        },
+        en: {
+            shortcutsTitle: "Shortcuts", openShortcuts: "Open shortcuts", closeShortcuts: "Close shortcuts",
+            shortcutDiary: "Diary", shortcutSupport: "Chat with Przemala", shortcutChallenges: "30-day challenge", shortcutPrzemala: "Przemala Challenge", shortcutBodyScan: "AI Body Scan", shortcutCommunity: "Community",
+            diaryDayEmpty: "No entries", diaryDayOpen: "Day open", diaryDayClosed: "Day closed", diaryDayIncomplete: "Incomplete data",
+            diaryLoading: "Loading history…", diaryUnavailable: "Could not load history. Try again.",
+            diaryNoMeals: "No meals recorded for this day.", diaryWeekLabel: "Week", diaryWeekComplete: "days closed", diaryWeekEntries: "days with entries",
+            diaryToday: "Today", diaryYesterday: "Yesterday", diaryPastReadOnly: "Earlier day — history is read-only.",
+            diaryTitleToday: "Today's diary", diaryTitleOther: "Diary", diaryAdd: "Add a meal", diaryLogTitle: "Saved meals", diaryEmpty: "Choose a day to view saved meals.", diaryClose: "Close today's diary", diaryClosed: "Diary closed", diaryClosing: "Closing…", diaryStatusOpen: "Open", diaryReadOnly: "Earlier days are read-only.", diaryWeekPrevious: "Previous week", diaryWeekNext: "Next week", diaryDateSelect: "Choose a diary date", diaryWeekDays: "Days in selected week", diarySummary: "Selected day summary", diaryCalories: "Calories", diaryProtein: "Protein", diaryFat: "Fat", diaryCarbs: "Carbohydrates", diaryBreakfast: "Breakfast", diaryLunch: "Lunch", diaryDinner: "Dinner", diarySnack: "Snack", bodyScanEyebrow: "INFORMATIONAL ANALYSIS",
+            mealAddToToday: "Add to today", mealEaten: "Eaten",
+            mealPhotoTitle: "Add a meal from a photo", mealPhotoIntro: "AI identifies visible ingredients and estimates portions. Review the result before saving — it is an estimate, not an exact measurement.", mealPhotoCameraHelp: "The camera opens only after you choose it. If the browser denies access or does not support it, choose a photo from your gallery.", mealPhotoOpenCamera: "Open camera", mealPhotoOpenGallery: "Choose from gallery", mealPhotoCapture: "Take photo", mealPhotoCancelCamera: "Cancel camera", mealPhotoRemove: "Remove photo", mealPhotoNote: "Extra detail (optional)", mealPhotoNotePlaceholder: "e.g. sauce underneath", mealPhotoConsent: "I agree to send the selected photo for one-time AI analysis. The photo will not be saved in the app history.", mealPhotoAnalyze: "Estimate ingredients from photo", mealPhotoAnalyzing: "Analyzing the photo and estimating ingredients…", mealPhotoPreparing: "Preparing photo…", mealPhotoCameraStart: "Starting camera…", mealPhotoCameraActive: "Camera ready. Take a photo of your meal.", mealPhotoCameraHttps: "Camera access requires a secure HTTPS connection. Choose a photo from your gallery.", mealPhotoCameraDenied: "Camera access was denied. You can choose a photo from your gallery.", mealPhotoCameraUnavailable: "The camera is unavailable in this browser. Choose a photo from your gallery.", mealPhotoCameraError: "The camera could not be started. Choose a photo from your gallery.", mealPhotoImageError: "The photo could not be read. Try choosing another file.", mealPhotoImageType: "Choose an image file.", mealPhotoImageLarge: "The photo is too large to analyze. Choose a smaller one.", mealPhotoConsentRequired: "Check the consent box before sending the photo for analysis.", mealPhotoChooseImage: "Take or choose a photo first.", mealPhotoUnavailable: "Photo analysis is temporarily unavailable. Please try again later.", mealPhotoEstimateInvalid: "A valid estimate could not be prepared. Try a clearer photo.", mealPhotoQuota: "Today's photo analysis limit has been reached.", mealPhotoProRequired: "Meal photo analysis requires active PRO access.", mealPhotoReviewTitle: "Review AI estimate", mealPhotoReviewEyebrow: "PHOTO MEAL", mealPhotoReviewHelp: "Correct names and weights. Nutrition values are estimates; changing a name does not recalculate them automatically.", mealPhotoIngredient: "Ingredient", mealPhotoPortion: "Portion (g)", mealPhotoCalories: "Calories", mealPhotoProtein: "Protein", mealPhotoFat: "Fat", mealPhotoCarbs: "Carbohydrates", mealPhotoFiber: "Fiber", mealPhotoTotal: "Estimated summary", mealPhotoRemaining: "Photo analyses left today", mealPhotoRemoveIngredient: "Remove ingredient", mealPhotoSave: "Save meal", mealPhotoCancel: "Cancel", mealPhotoSaving: "Saving meal…", mealPhotoInvalidFields: "Check ingredient names and weights (1–3000 g).", mealPhotoSaved: "Meal saved to your diary. Nutrition values remain estimates.", mealPhotoSaveFailed: "Could not save the estimate. Please try again.", mealPhotoEstimateInfo: "Changing an ingredient name does not automatically change its nutrition values.", mealPhotoCloseReview: "Close estimate review", mealPhotoRetryConsent: "To retry, confirm consent before sending the photo again.",
+            supportChatLocked: "Chat with Przemala is available to active PRO members and clients after PIN verification.",
+            bodyScanTitle: "AI Body Scan", bodyScanFront: "Front", bodyScanSide: "Side", bodyScanBack: "Back",
+            bodyScanGallery: "Choose photo", bodyScanCamera: "Open camera", bodyScanCameraUnavailable: "Camera is unavailable. Choose a photo from your gallery.",
+            bodyScanCameraDenied: "Camera access was denied. You can choose a photo from your gallery.", bodyScanCameraSecure: "Camera access requires a secure HTTPS connection. Choose a gallery photo.",
+            bodyScanCameraStart: "Starting camera…", bodyScanAnalyzing: "Analyzing photos. This may take a moment…",
+            bodyScanConsentRequired: "Check the consent box before sending photos for analysis.", bodyScanSelectThree: "Add three photos: front, side and back.",
+            bodyScanResultConfidence: "Analysis confidence: very low. This result is informational.", bodyScanUnavailable: "Analysis failed. Please try again later.",
+            bodyScanCameraLabel: "Camera preview", bodyScanErrorImage: "Choose a valid JPG, PNG or WebP image.",
+            bodyScanClear: "Clear photos", bodyScanMuscle: "Visible muscle definition", bodyScanFat: "Approximate body-fat range",
+            bodyScanHydration: "Hydration", bodyScanSummary: "Summary", bodyScanIntro: "Add front, side and back photos. Results are informational and do not replace measurements or medical advice.", bodyScanPrivacy: "Photos are sent to the AI analysis service only after you confirm. They are not saved to your account history.", bodyScanConsent: "I understand the selected photos will be sent once for AI analysis and will not be saved in the app.", bodyScanAnalyze: "Analyze body scan", bodyScanCapture: "Take photo", bodyScanCancelCamera: "Close camera", bodyScanBack: "Back to Progress", bodyScanPlaceholder: "Add a photo", bodyScanNeedsHttps: "Camera access requires a secure connection. Choose a photo from your gallery.", bodyScanMeasurements: "Use saved measurements as context"
+        },
+        de: {
+            shortcutsTitle: "Kurzbefehle", openShortcuts: "Kurzbefehle öffnen", closeShortcuts: "Kurzbefehle schließen",
+            shortcutDiary: "Tagebuch", shortcutSupport: "Chat mit Przemala", shortcutChallenges: "30-Tage-Challenge", shortcutPrzemala: "Przemala-Challenge", shortcutBodyScan: "AI Body Scan", shortcutCommunity: "Community",
+            diaryDayEmpty: "Keine Einträge", diaryDayOpen: "Tag offen", diaryDayClosed: "Tag abgeschlossen", diaryDayIncomplete: "Unvollständige Daten",
+            diaryLoading: "Verlauf wird geladen…", diaryUnavailable: "Der Verlauf konnte nicht geladen werden. Bitte erneut versuchen.",
+            diaryNoMeals: "Für diesen Tag sind keine Mahlzeiten gespeichert.", diaryWeekLabel: "Woche", diaryWeekComplete: "Tage abgeschlossen", diaryWeekEntries: "Tage mit Einträgen",
+            diaryToday: "Heute", diaryYesterday: "Gestern", diaryPastReadOnly: "Früherer Tag — Verlauf ist schreibgeschützt.",
+            diaryTitleToday: "Heutiges Tagebuch", diaryTitleOther: "Tagebuch", diaryAdd: "Mahlzeit hinzufügen", diaryLogTitle: "Gespeicherte Mahlzeiten", diaryEmpty: "Wähle einen Tag, um gespeicherte Mahlzeiten anzuzeigen.", diaryClose: "Heutiges Tagebuch abschließen", diaryClosed: "Tagebuch abgeschlossen", diaryClosing: "Wird abgeschlossen…", diaryStatusOpen: "Offen", diaryReadOnly: "Frühere Tage sind schreibgeschützt.", diaryWeekPrevious: "Vorherige Woche", diaryWeekNext: "Nächste Woche", diaryDateSelect: "Tagebuchdatum wählen", diaryWeekDays: "Tage der ausgewählten Woche", diarySummary: "Zusammenfassung des gewählten Tages", diaryCalories: "Kalorien", diaryProtein: "Protein", diaryFat: "Fett", diaryCarbs: "Kohlenhydrate", diaryBreakfast: "Frühstück", diaryLunch: "Mittagessen", diaryDinner: "Abendessen", diarySnack: "Snack", bodyScanEyebrow: "INFORMATIVE ANALYSE",
+            mealAddToToday: "Für heute hinzufügen", mealEaten: "Gegessen",
+            mealPhotoTitle: "Mahlzeit per Foto hinzufügen", mealPhotoIntro: "Die KI erkennt sichtbare Zutaten und schätzt Portionen. Prüfe das Ergebnis vor dem Speichern — es ist eine Schätzung, keine genaue Messung.", mealPhotoCameraHelp: "Die Kamera startet erst nach deiner Auswahl. Wenn der Browser den Zugriff verweigert oder die Kamera nicht unterstützt, wähle ein Foto aus der Galerie.", mealPhotoOpenCamera: "Kamera öffnen", mealPhotoOpenGallery: "Aus Galerie wählen", mealPhotoCapture: "Foto aufnehmen", mealPhotoCancelCamera: "Kamera abbrechen", mealPhotoRemove: "Foto entfernen", mealPhotoNote: "Zusätzliche Angabe (optional)", mealPhotoNotePlaceholder: "z. B. Soße darunter", mealPhotoConsent: "Ich stimme zu, das ausgewählte Foto einmalig zur KI-Analyse zu senden. Das Foto wird nicht im App-Verlauf gespeichert.", mealPhotoAnalyze: "Zutaten auf dem Foto schätzen", mealPhotoAnalyzing: "Foto wird analysiert und Zutaten werden geschätzt…", mealPhotoPreparing: "Foto wird vorbereitet…", mealPhotoCameraStart: "Kamera wird gestartet…", mealPhotoCameraActive: "Kamera bereit. Nimm ein Foto der Mahlzeit auf.", mealPhotoCameraHttps: "Der Kamerazugriff erfordert eine sichere HTTPS-Verbindung. Wähle ein Foto aus der Galerie.", mealPhotoCameraDenied: "Der Kamerazugriff wurde verweigert. Du kannst ein Foto aus der Galerie wählen.", mealPhotoCameraUnavailable: "Die Kamera ist in diesem Browser nicht verfügbar. Wähle ein Foto aus der Galerie.", mealPhotoCameraError: "Die Kamera konnte nicht gestartet werden. Wähle ein Foto aus der Galerie.", mealPhotoImageError: "Das Foto konnte nicht gelesen werden. Wähle eine andere Datei.", mealPhotoImageType: "Wähle eine Bilddatei aus.", mealPhotoImageLarge: "Das Foto ist zu groß für die Analyse. Wähle ein kleineres Foto.", mealPhotoConsentRequired: "Bestätige die Einwilligung, bevor du das Foto zur Analyse sendest.", mealPhotoChooseImage: "Nimm zuerst ein Foto auf oder wähle eines aus.", mealPhotoUnavailable: "Die Fotoanalyse ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.", mealPhotoEstimateInvalid: "Es konnte keine gültige Schätzung erstellt werden. Versuche ein schärferes Foto.", mealPhotoQuota: "Das heutige Limit für Fotoanalysen wurde erreicht.", mealPhotoProRequired: "Die Fotoanalyse einer Mahlzeit erfordert aktiven PRO-Zugang.", mealPhotoReviewTitle: "KI-Schätzung prüfen", mealPhotoReviewEyebrow: "MAHLZEIT PER FOTO", mealPhotoReviewHelp: "Korrigiere Namen und Mengen. Nährwerte sind Schätzungen; eine Namensänderung berechnet sie nicht automatisch neu.", mealPhotoIngredient: "Zutat", mealPhotoPortion: "Portion (g)", mealPhotoCalories: "Kalorien", mealPhotoProtein: "Eiweiß", mealPhotoFat: "Fett", mealPhotoCarbs: "Kohlenhydrate", mealPhotoFiber: "Ballaststoffe", mealPhotoTotal: "Geschätzte Zusammenfassung", mealPhotoRemaining: "Fotoanalysen heute übrig", mealPhotoRemoveIngredient: "Zutat entfernen", mealPhotoSave: "Mahlzeit speichern", mealPhotoCancel: "Abbrechen", mealPhotoSaving: "Mahlzeit wird gespeichert…", mealPhotoInvalidFields: "Prüfe die Zutatennamen und Mengen (1–3000 g).", mealPhotoSaved: "Mahlzeit im Tagebuch gespeichert. Die Nährwerte bleiben Schätzungen.", mealPhotoSaveFailed: "Die Schätzung konnte nicht gespeichert werden. Bitte erneut versuchen.", mealPhotoEstimateInfo: "Eine Änderung des Zutatennamens ändert die Nährwerte nicht automatisch.", mealPhotoCloseReview: "Schätzungsprüfung schließen", mealPhotoRetryConsent: "Bestätige die Einwilligung erneut, um es noch einmal zu versuchen.",
+            supportChatLocked: "Der Chat mit Przemala ist für aktive PRO-Mitglieder und nach PIN-Bestätigung verfügbar.",
+            bodyScanTitle: "AI Body Scan", bodyScanFront: "Vorn", bodyScanSide: "Seite", bodyScanBack: "Hinten",
+            bodyScanGallery: "Foto auswählen", bodyScanCamera: "Kamera öffnen", bodyScanCameraUnavailable: "Die Kamera ist nicht verfügbar. Wähle ein Foto aus der Galerie.",
+            bodyScanCameraDenied: "Der Kamerazugriff wurde verweigert. Du kannst ein Foto aus der Galerie wählen.", bodyScanCameraSecure: "Der Kamerazugriff benötigt eine sichere HTTPS-Verbindung. Wähle ein Galeriefoto.",
+            bodyScanCameraStart: "Kamera wird gestartet…", bodyScanAnalyzing: "Fotos werden analysiert. Das kann einen Moment dauern…",
+            bodyScanConsentRequired: "Bestätige die Einwilligung, bevor du Fotos zur Analyse sendest.", bodyScanSelectThree: "Füge drei Fotos hinzu: vorn, Seite und hinten.",
+            bodyScanResultConfidence: "Analyse-Sicherheit: sehr niedrig. Das Ergebnis dient nur der Information.", bodyScanUnavailable: "Die Analyse ist fehlgeschlagen. Bitte später erneut versuchen.",
+            bodyScanCameraLabel: "Kameravorschau", bodyScanErrorImage: "Wähle ein gültiges JPG-, PNG- oder WebP-Bild.",
+            bodyScanClear: "Fotos entfernen", bodyScanMuscle: "Sichtbare Muskelkontur", bodyScanFat: "Ungefährer Körperfettbereich",
+            bodyScanHydration: "Flüssigkeitshaushalt", bodyScanSummary: "Zusammenfassung", bodyScanIntro: "Füge Fotos von vorn, von der Seite und von hinten hinzu. Das Ergebnis ist informativ und ersetzt keine Messungen oder ärztliche Beratung.", bodyScanPrivacy: "Die Fotos werden erst nach deiner Bestätigung an den KI-Analysedienst gesendet. Sie werden nicht im Kontoverlauf gespeichert.", bodyScanConsent: "Ich verstehe, dass die ausgewählten Fotos einmalig zur KI-Analyse gesendet und nicht in der App gespeichert werden.", bodyScanAnalyze: "Körperscan analysieren", bodyScanCapture: "Foto aufnehmen", bodyScanCancelCamera: "Kamera schließen", bodyScanBack: "Zurück zum Fortschritt", bodyScanPlaceholder: "Foto hinzufügen", bodyScanNeedsHttps: "Der Kamerazugriff erfordert eine sichere Verbindung. Wähle ein Galeriefoto.", bodyScanMeasurements: "Gespeicherte Messungen als Kontext verwenden"
+        }
+    });
+
     function storedLanguage() {
         try {
             const value = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -626,7 +693,7 @@
     }
 
     function languageText(key) {
-        return LANGUAGE_COPY[currentLanguage]?.[key] ?? LANGUAGE_COPY.pl[key] ?? key;
+        return WEB_UX_COPY[currentLanguage]?.[key] ?? LANGUAGE_COPY[currentLanguage]?.[key] ?? LANGUAGE_COPY.pl[key] ?? key;
     }
 
     function languageTemplate(key, values = {}) {
@@ -703,6 +770,49 @@
     const clientPortalRefreshButton = document.getElementById("client-portal-refresh");
     const profileAdminUsersContent = document.getElementById("profile-admin-users-content");
     const profileAdminUsersRefreshButton = document.getElementById("profile-admin-users-refresh");
+    const shortcutHandle = document.getElementById("shortcut-handle");
+    const shortcutDrawer = document.getElementById("shortcut-drawer");
+    const shortcutScrim = document.getElementById("shortcut-scrim");
+    const diaryDatePicker = document.getElementById("diary-date-picker");
+    const diaryWeekPrevious = document.getElementById("diary-week-previous");
+    const diaryWeekNext = document.getElementById("diary-week-next");
+    const diaryWeekDays = document.getElementById("diary-week-days");
+    const diaryDayState = document.getElementById("diary-day-state");
+    const diaryManualEntry = document.querySelector(".meals-add-section");
+    const diaryCloseDayButton = document.getElementById("close-food-day");
+    const mealPhotoOpenCameraButton = document.getElementById("meal-photo-open-camera");
+    const mealPhotoOpenGalleryButton = document.getElementById("meal-photo-open-gallery");
+    const mealPhotoCameraPanel = document.getElementById("meal-photo-camera");
+    const mealPhotoCameraVideo = document.getElementById("meal-photo-camera-video");
+    const mealPhotoCaptureButton = document.getElementById("meal-photo-capture");
+    const mealPhotoCameraCancelButton = document.getElementById("meal-photo-camera-cancel");
+    const mealPhotoFileInput = document.getElementById("meal-photo-file-input");
+    const mealPhotoPreview = document.getElementById("meal-photo-preview");
+    const mealPhotoPreviewImage = document.getElementById("meal-photo-preview-image");
+    const mealPhotoFileName = document.getElementById("meal-photo-file-name");
+    const mealPhotoRemoveButton = document.getElementById("meal-photo-remove");
+    const mealPhotoNote = document.getElementById("meal-photo-note");
+    const mealPhotoConsent = document.getElementById("meal-photo-consent");
+    const mealPhotoAnalyzeButton = document.getElementById("meal-photo-analyze");
+    const mealPhotoStatus = document.getElementById("meal-photo-status");
+    const mealPhotoReviewDialog = document.getElementById("meal-photo-review-dialog");
+    const mealPhotoReviewList = document.getElementById("meal-photo-review-list");
+    const mealPhotoReviewSaveButton = document.getElementById("meal-photo-review-save");
+    const mealPhotoReviewCancelButton = document.getElementById("meal-photo-review-cancel");
+    const mealPhotoReviewCloseButton = document.getElementById("meal-photo-review-close");
+    const mealPhotoReviewStatus = document.getElementById("meal-photo-review-status");
+    const mealPhotoQuota = document.getElementById("meal-photo-quota");
+    const bodyScanSection = document.getElementById("progress-body-scan");
+    const bodyScanPhotoSlots = document.getElementById("body-scan-photo-slots");
+    const bodyScanFileInput = document.getElementById("body-scan-file-input");
+    const bodyScanConsent = document.getElementById("body-scan-consent");
+    const bodyScanAnalyzeButton = document.getElementById("body-scan-analyze");
+    const bodyScanClearButton = document.getElementById("body-scan-clear");
+    const bodyScanStatus = document.getElementById("body-scan-status");
+    const bodyScanCameraPanel = document.getElementById("body-scan-camera");
+    const bodyScanCameraVideo = document.getElementById("body-scan-camera-video");
+    const bodyScanCaptureButton = document.getElementById("body-scan-capture");
+    const bodyScanCameraCancelButton = document.getElementById("body-scan-camera-cancel");
     const openProfileResetButton = document.getElementById("open-profile-reset");
     const cancelProfileResetButton = document.getElementById("cancel-profile-reset");
     const confirmProfileResetButton = document.getElementById("confirm-profile-reset");
@@ -781,11 +891,12 @@
     const routeLabels = {
         home: "Home",
         meals: "Posiłki",
+        training: "Trening",
         fridge: "Lodówka",
         coach: "AI Coach",
-        progress: "Postępy",
+        progress: "Progres",
         profile: "Profil",
-        "client-portal": "Podopieczni"
+        "client-portal": "Klienci"
     };
 
     const profileSetupSteps = [
@@ -894,6 +1005,13 @@
     let currentPreferenceCatalog = [];
     let currentSafetyProfileComplete = false;
     let currentUserIsAdmin = false;
+    window.PWD_WEB_APP = {
+        rpc: (name, args = {}) => client ? client.rpc(name, args) : Promise.reject(new Error("Sesja aplikacji nie jest gotowa.")),
+        userId: () => activeUserId,
+        isAdmin: () => currentUserIsAdmin,
+        selectedClientId: () => clientPortalSelectedMember?.user_id || null,
+        navigate: (route) => navigateTo(route)
+    };
     let currentPremiumSnapshot = null;
     let premiumSnapshotUnavailable = false;
     let premiumSnapshotRefreshPromise = null;
@@ -928,6 +1046,28 @@
     let mealDraftBusy = false;
     let mealGramsPreviousFocus = null;
     let currentTodayMeals = [];
+    let selectedDiaryDate = localToday();
+    let diaryHistoryWeek = [];
+    let diaryHistorySequence = 0;
+    let diaryDateSummaries = new Map();
+    let diarySummaryAvailable = true;
+    let diaryUserId = null;
+    let bodyScanPhotos = { front: null, side: null, back: null };
+    let bodyScanPendingAngle = null;
+    let bodyScanCameraStream = null;
+    let bodyScanBusy = false;
+    let mealPhotoObjectUrl = null;
+    let mealPhotoBase64 = null;
+    let mealPhotoCameraStream = null;
+    let mealPhotoEstimate = [];
+    let mealPhotoRemainingToday = null;
+    let mealPhotoDailyLimit = null;
+    let mealPhotoBusy = false;
+    let mealPhotoSaving = false;
+    let mealPhotoSequence = 0;
+    let activeWeightChartRange = 30;
+    let shortcutPreviousFocus = null;
+    let shortcutHistoryEntry = false;
     let activeFridgeMode = "remaining";
     let currentFridgeProposal = null;
     let currentFridgeProducts = "";
@@ -939,7 +1079,7 @@
     let macroFormatter = new Intl.NumberFormat(currentLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
     function validConfiguration() {
-        if (!config || config.environment !== "PROD" || config.projectRef !== REQUIRED_PROJECT_REF) return false;
+        if (!config || !Object.hasOwn(REQUIRED_PROJECT_REFS, config.environment) || config.projectRef !== REQUIRED_PROJECT_REFS[config.environment]) return false;
         if (config.supabaseUrl !== `https://${REQUIRED_PROJECT_REF}.supabase.co`) return false;
         return typeof config.supabasePublishableKey === "string" &&
             config.supabasePublishableKey.startsWith("sb_publishable_");
@@ -1056,6 +1196,69 @@
         weightFormatter = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
         macroFormatter = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         Object.assign(routeLabels, copy.routes);
+        shortcutHandle?.setAttribute("aria-label", languageText(shortcutDrawer?.classList.contains("open") ? "closeShortcuts" : "openShortcuts"));
+        shortcutDrawer?.setAttribute("aria-label", languageText("shortcutsTitle"));
+        if (shortcutDrawer?.querySelector(".eyebrow")) shortcutDrawer.querySelector(".eyebrow").textContent = languageText("shortcutsTitle").toLocaleUpperCase(locale);
+        document.querySelectorAll("[data-shortcut]").forEach((button) => {
+            const labels = { diary: "shortcutDiary", support: "shortcutSupport", challenges: "shortcutChallenges", przemala: "shortcutPrzemala", "body-scan": "shortcutBodyScan", community: "shortcutCommunity" };
+            const label = button.querySelector("span");
+            if (label && labels[button.dataset.shortcut]) label.textContent = languageText(labels[button.dataset.shortcut]);
+        });
+        setText("saved-today-heading", languageText("diaryLogTitle"));
+        setText("diary-week-previous", "‹");
+        setText("diary-week-next", "›");
+        document.querySelector(".diary-history-controls")?.setAttribute("aria-label", languageText("diaryDateSelect"));
+        document.querySelector(".diary-week-days")?.setAttribute("aria-label", languageText("diaryWeekDays"));
+        document.querySelector(".diary-day-summary")?.setAttribute("aria-label", languageText("diarySummary"));
+        diaryWeekPrevious?.setAttribute("aria-label", languageText("diaryWeekPrevious"));
+        diaryWeekNext?.setAttribute("aria-label", languageText("diaryWeekNext"));
+        document.querySelectorAll(".diary-day-summary small").forEach((element, index) => {
+            element.textContent = [languageText("diaryCalories"), languageText("diaryProtein"), languageText("diaryFat"), languageText("diaryCarbs")][index] || element.textContent;
+        });
+        document.querySelectorAll("[data-meal-type]").forEach((button) => {
+            const keys = { breakfast: "diaryBreakfast", lunch: "diaryLunch", dinner: "diaryDinner", snack: "diarySnack" };
+            if (keys[button.dataset.mealType]) button.textContent = languageText(keys[button.dataset.mealType]);
+        });
+        setText("meal-photo-heading", languageText("mealPhotoTitle"));
+        setText("meal-photo-intro", languageText("mealPhotoIntro"));
+        setText("meal-photo-camera-help", languageText("mealPhotoCameraHelp"));
+        setText("meal-photo-open-camera", languageText("mealPhotoOpenCamera"));
+        setText("meal-photo-open-gallery", languageText("mealPhotoOpenGallery"));
+        setText("meal-photo-capture", languageText("mealPhotoCapture"));
+        setText("meal-photo-camera-cancel", languageText("mealPhotoCancelCamera"));
+        setText("meal-photo-remove", languageText("mealPhotoRemove"));
+        setText("meal-photo-note-label", languageText("mealPhotoNote"));
+        setText("meal-photo-consent-copy", languageText("mealPhotoConsent"));
+        setText("meal-photo-analyze", mealPhotoBusy ? languageText("mealPhotoAnalyzing") : languageText("mealPhotoAnalyze"));
+        setText("meal-photo-review-eyebrow", languageText("mealPhotoReviewEyebrow"));
+        setText("meal-photo-review-title", languageText("mealPhotoReviewTitle"));
+        setText("meal-photo-review-help", languageText("mealPhotoReviewHelp"));
+        setText("meal-photo-total-title", languageText("mealPhotoTotal"));
+        setText("meal-photo-calories-label", languageText("mealPhotoCalories"));
+        setText("meal-photo-protein-label", languageText("mealPhotoProtein"));
+        setText("meal-photo-fat-label", languageText("mealPhotoFat"));
+        setText("meal-photo-carbs-label", languageText("mealPhotoCarbs"));
+        setText("meal-photo-fiber-label", languageText("mealPhotoFiber"));
+        setText("meal-photo-review-save", mealPhotoSaving ? languageText("mealPhotoSaving") : languageText("mealPhotoSave"));
+        setText("meal-photo-review-cancel", languageText("mealPhotoCancel"));
+        mealPhotoNote?.setAttribute("placeholder", languageText("mealPhotoNotePlaceholder"));
+        mealPhotoPreviewImage?.setAttribute("alt", languageText("mealPhotoTitle"));
+        mealPhotoReviewCloseButton?.setAttribute("aria-label", languageText("mealPhotoCloseReview"));
+        renderMealPhotoReview();
+        setText("close-food-day", languageText("diaryClose"));
+        setText("body-scan-heading", languageText("bodyScanTitle"));
+        const bodyScanEyebrow = document.querySelector(".body-scan-intro .eyebrow");
+        if (bodyScanEyebrow) bodyScanEyebrow.textContent = languageText("bodyScanEyebrow");
+        const bodyScanIntroCopy = document.querySelector(".body-scan-intro > p:last-child");
+        if (bodyScanIntroCopy) bodyScanIntroCopy.textContent = languageText("bodyScanIntro");
+        const bodyScanPrivacyCopy = document.querySelector(".body-scan-privacy-note");
+        if (bodyScanPrivacyCopy) bodyScanPrivacyCopy.textContent = languageText("bodyScanPrivacy");
+        const bodyScanConsentCopy = document.querySelector(".body-scan-consent span");
+        if (bodyScanConsentCopy) bodyScanConsentCopy.textContent = languageText("bodyScanConsent");
+        setText("body-scan-analyze", languageText("bodyScanAnalyze"));
+        setText("body-scan-clear", languageText("bodyScanClear"));
+        setText("body-scan-capture", languageText("bodyScanCapture"));
+        setText("body-scan-camera-cancel", languageText("bodyScanCancelCamera"));
 
         if (persist) {
             try {
@@ -1097,6 +1300,8 @@
         document.querySelectorAll('[data-route="meals"] span').forEach((element) => { element.textContent = copy.routes.meals; });
         document.querySelectorAll('[data-route="fridge"] span').forEach((element) => { element.textContent = copy.routes.fridge; });
         document.querySelectorAll('[data-route="coach"] span').forEach((element) => { element.textContent = copy.routes.coach; });
+        document.querySelectorAll('[data-route="training"] span').forEach((element) => { element.textContent = copy.routes.training; });
+        document.querySelectorAll('[data-route="client-portal"] span').forEach((element) => { element.textContent = currentUserIsAdmin ? copy.routes.clients : copy.routes.myCoach; });
         document.querySelectorAll('[data-route="progress"] span').forEach((element) => { element.textContent = copy.routes.progress; });
         document.querySelectorAll('[data-route="profile"] span').forEach((element) => { element.textContent = copy.routes.profile; });
         document.querySelectorAll('[data-route="meals"] small').forEach((element) => { element.textContent = copy.readOnly; });
@@ -1132,9 +1337,9 @@
         if (currentAppRoute) {
             const pageTitle = currentAppRoute === "coach" && activeCoachSection === "support"
                 ? copy.supportChat
-                : currentAppRoute === "client-portal" && !currentUserIsAdmin
-                    ? copy.clientPanel
-                    : routeLabels[currentAppRoute] || routeLabels.home;
+                : currentAppRoute === "client-portal"
+                    ? copy.routes[currentUserIsAdmin ? "clients" : "myCoach"]
+                    : copy.routes[currentAppRoute] || routeLabels[currentAppRoute] || routeLabels.home;
             if (routeTitle) routeTitle.textContent = pageTitle;
             document.title = `${pageTitle} — Project Weight Drop`;
             updateBackHomeButtonLabel();
@@ -2057,6 +2262,38 @@
         return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
 
+    function userLocalToday() {
+        const timezone = currentProgressData?.profile?.timezone;
+        if (!timezone) return localToday();
+        try {
+            const parts = new Intl.DateTimeFormat("en-CA", {
+                timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
+            }).formatToParts(new Date());
+            const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+            return `${values.year}-${values.month}-${values.day}`;
+        } catch {
+            return localToday();
+        }
+    }
+
+    function shiftIsoDate(isoDate, days) {
+        const date = new Date(`${isoDate}T00:00:00Z`);
+        date.setUTCDate(date.getUTCDate() + days);
+        return date.toISOString().slice(0, 10);
+    }
+
+    function mondayOfIsoDate(isoDate) {
+        const date = new Date(`${isoDate}T00:00:00Z`);
+        const day = (date.getUTCDay() + 6) % 7;
+        date.setUTCDate(date.getUTCDate() - day);
+        return date.toISOString().slice(0, 10);
+    }
+
+    function formatIsoDate(isoDate, options = { day: "numeric", month: "short" }) {
+        const date = new Date(`${isoDate}T12:00:00Z`);
+        return new Intl.DateTimeFormat(currentLocale(), { ...options, timeZone: "UTC" }).format(date);
+    }
+
     function decimalInputValue(input) {
         const raw = input?.value.trim().replace(",", ".") || "";
         if (!raw) return null;
@@ -2492,7 +2729,7 @@
     }
 
     function formatDiet(value) {
-        const labels = { keto: "KETO", low_carb: "LOW CARB", balanced: "BALANCE" };
+        const labels = { keto: "KETO", low_carb: "LOW CARB", balanced: "BALANCE", balance_sport_pro: "BALANCE SPORT PRO" };
         return labels[String(value || "").toLowerCase()] || "—";
     }
 
@@ -2918,7 +3155,7 @@
         return requiredNumbers.every((value) => finiteNumber(value) !== null && finiteNumber(value) > 0) &&
             requiredNonnegativeNumbers.every((value) => finiteNumber(value) !== null && finiteNumber(value) >= 0) &&
             ["male", "female"].includes(profile.sex_for_calculations) &&
-            ["keto", "low_carb", "balanced"].includes(profile.diet_type) &&
+            ["keto", "low_carb", "balanced", "balance_sport_pro"].includes(profile.diet_type) &&
             ["reduction", "maintenance", "gain"].includes(profile.goal_type) &&
             ["very_low", "low", "light", "moderate", "high", "very_high"].includes(profile.activity_level) &&
             typeof profile.main_challenge === "string" && profile.main_challenge.trim().length > 0;
@@ -2982,7 +3219,7 @@
             invalid_height: "Wzrost musi mieścić się w zakresie 120–230 cm.",
             invalid_weight: "Aktualna waga musi mieścić się w zakresie 35–350 kg.",
             invalid_goal: "Waga docelowa musi mieścić się w zakresie 35–350 kg.",
-            invalid_diet: "Wybierz KETO, LOW CARB albo BALANCE.",
+            invalid_diet: "Wybierz KETO, LOW CARB, BALANCE albo BALANCE SPORT PRO.",
             invalid_activity: "Wybierz poziom codziennej aktywności.",
             invalid_meals: "Wybierz od 2 do 5 posiłków dziennie.",
             invalid_training: "Podaj od 0 do 7 treningów siłowych tygodniowo.",
@@ -2990,6 +3227,7 @@
             invalid_energy_adjustment: "Wybierz 10%, 15% albo 20%.",
             safety_lock: "Tego planu nie można utworzyć automatycznie ze względów bezpieczeństwa. Sprawdź dane i nie obniżaj samodzielnie kalorii.",
             macro_target_conflict: "Nie udało się bezpiecznie dopasować makro do podanych danych.",
+            balance_sport_pro_macro_target_conflict: "Cel kalorii jest zbyt niski, aby wyliczyć dodatnią ilość węglowodanów dla BALANCE SPORT PRO.",
             keto_target_service_unavailable: "Wyliczenie celu KETO jest chwilowo niedostępne.",
             low_carb_target_service_unavailable: "Wyliczenie celu LOW CARB jest chwilowo niedostępne.",
             balanced_target_service_unavailable: "Wyliczenie celu BALANCE jest chwilowo niedostępne.",
@@ -3030,7 +3268,7 @@
             Number.isFinite(payload.height_cm) && payload.height_cm >= 120 && payload.height_cm <= 230 &&
             Number.isFinite(payload.current_weight_kg) && payload.current_weight_kg >= 35 && payload.current_weight_kg <= 350 &&
             Number.isFinite(payload.goal_weight_kg) && payload.goal_weight_kg >= 35 && payload.goal_weight_kg <= 350 &&
-            ["keto", "low_carb", "balanced"].includes(payload.diet_type) &&
+            ["keto", "low_carb", "balanced", "balance_sport_pro"].includes(payload.diet_type) &&
             Number.isInteger(payload.meals_per_day) && payload.meals_per_day >= 2 && payload.meals_per_day <= 5 &&
             ["very_low", "low", "light", "moderate", "high", "very_high"].includes(payload.activity_level) &&
             Number.isInteger(payload.strength_training_days) && payload.strength_training_days >= 0 && payload.strength_training_days <= 7 &&
@@ -3322,7 +3560,7 @@
             list.append(empty);
             return;
         }
-        entries.forEach((entry) => {
+        entries.slice(0, 12).forEach((entry) => {
             list.append(historyRow(
                 formatDate(entry.measured_at, true),
                 entry.source === "manual" ? "Pomiar ręczny" : "Źródło: aplikacja DEV",
@@ -3829,6 +4067,7 @@
 
     function setProgressSection(section) {
         const allowed = new Set(["hub", "challenges", "community", "przemala"]);
+        if (activeProgressDestination === "body-scan") clearBodyScanPhotos();
         activeProgressSection = allowed.has(section) ? section : "hub";
         activeProgressDestination = null;
         if (progressDetailView) progressDetailView.hidden = true;
@@ -3845,6 +4084,7 @@
             button.setAttribute("aria-pressed", String(selected));
         });
         updateBackHomeButtonLabel();
+        updateActiveShortcut();
     }
 
     function detailStat(label, value) {
@@ -3992,12 +4232,833 @@
         card.hidden = false;
     }
 
+    function renderWeightProgress(current, chart, profile, weightRows) {
+        const allRows = (Array.isArray(weightRows) ? weightRows : [])
+            .filter((row) => finiteNumber(row.weight_kg) !== null && Number.isFinite(Date.parse(row.measured_at || "")))
+            .sort((a, b) => Date.parse(a.measured_at) - Date.parse(b.measured_at));
+        const latest = allRows.at(-1);
+        const startValue = finiteNumber(profile?.start_weight_kg);
+        const nowValue = finiteNumber(latest?.weight_kg) ?? finiteNumber(profile?.current_weight_kg);
+        const goalValue = finiteNumber(profile?.goal_weight_kg);
+        current.append(detailStat("Start", startValue === null ? "—" : `${formatWeight(startValue)} kg`));
+        current.append(detailStat("Teraz", nowValue === null ? "—" : `${formatWeight(nowValue)} kg`));
+        current.append(detailStat("Cel", goalValue === null ? "—" : `${formatWeight(goalValue)} kg`));
+
+        const goalCard = document.createElement("section");
+        goalCard.className = "weight-goal-progress";
+        const goalHeading = document.createElement("div");
+        const goalLabel = document.createElement("b");
+        const goalState = document.createElement("span");
+        goalLabel.textContent = "Postęp do celu";
+        goalHeading.append(goalLabel, goalState);
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", "Postęp od wagi początkowej do celu");
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        const fill = document.createElement("i");
+        const note = document.createElement("p");
+        if (startValue !== null && nowValue !== null && goalValue !== null) {
+            const fraction = Math.abs(goalValue - startValue) < 0.01
+                ? (Math.abs(nowValue - goalValue) < 0.01 ? 1 : 0)
+                : (nowValue - startValue) / (goalValue - startValue);
+            const percent = Math.max(0, Math.min(100, fraction * 100));
+            fill.style.width = `${percent}%`;
+            track.setAttribute("aria-valuenow", String(Math.round(percent)));
+            goalState.textContent = `${Math.round(percent)}%`;
+            const change = nowValue - startValue;
+            note.textContent = `Zmiana od początku: ${change > 0 ? "+" : ""}${formatWeight(change)} kg · cel ${formatWeight(goalValue)} kg`;
+        } else {
+            fill.style.width = "0%";
+            track.setAttribute("aria-valuenow", "0");
+            goalState.textContent = "—";
+            note.textContent = "Uzupełnij wagę początkową, aktualną i cel, aby zobaczyć postęp.";
+        }
+        track.append(fill);
+        goalCard.append(goalHeading, track, note);
+        current.append(goalCard);
+
+        chart.replaceChildren();
+        const controls = document.createElement("div");
+        controls.className = "weight-chart-controls";
+        const rangeLabel = document.createElement("label");
+        rangeLabel.htmlFor = "weight-chart-range";
+        rangeLabel.textContent = "Zakres historii";
+        const rangeSelect = document.createElement("select");
+        rangeSelect.id = "weight-chart-range";
+        rangeSelect.setAttribute("aria-label", "Zakres historii wagi");
+        [[30, "Ostatnie 30 dni"], [0, "Cała dostępna historia"]].forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = String(value);
+            option.textContent = label;
+            option.selected = Number(value) === activeWeightChartRange;
+            rangeSelect.append(option);
+        });
+        controls.append(rangeLabel, rangeSelect);
+        chart.append(controls);
+
+        const cutoff = activeWeightChartRange === 30 ? Date.now() - 30 * 24 * 60 * 60 * 1000 : -Infinity;
+        const rows = allRows.filter((row) => Date.parse(row.measured_at) >= cutoff);
+        if (!rows.length) {
+            const empty = document.createElement("p");
+            empty.className = "empty-history";
+            empty.textContent = activeWeightChartRange === 30
+                ? "W ostatnich 30 dniach nie ma zapisanych pomiarów. Wybierz całą historię, aby sprawdzić starsze wpisy."
+                : "Historia pomiarów pokaże się po pierwszym zapisie.";
+            chart.append(empty);
+            return;
+        }
+
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.classList.add("weight-chart-svg");
+        svg.setAttribute("viewBox", "0 0 720 270");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `Wykres ${rows.length} zapisanych pomiarów wagi`);
+        const defs = document.createElementNS(ns, "defs");
+        const gradient = document.createElementNS(ns, "linearGradient");
+        gradient.id = "weight-chart-fill";
+        gradient.setAttribute("x1", "0"); gradient.setAttribute("x2", "0");
+        gradient.setAttribute("y1", "0"); gradient.setAttribute("y2", "1");
+        const stopA = document.createElementNS(ns, "stop");
+        stopA.setAttribute("offset", "0%"); stopA.setAttribute("stop-color", "#ff7b27"); stopA.setAttribute("stop-opacity", ".3");
+        const stopB = document.createElementNS(ns, "stop");
+        stopB.setAttribute("offset", "100%"); stopB.setAttribute("stop-color", "#ff7b27"); stopB.setAttribute("stop-opacity", "0");
+        gradient.append(stopA, stopB); defs.append(gradient); svg.append(defs);
+        const values = rows.map((row) => finiteNumber(row.weight_kg));
+        let minValue = Math.min(...values), maxValue = Math.max(...values);
+        if (maxValue - minValue < 0.2) { minValue -= 0.5; maxValue += 0.5; }
+        const left = 48, right = 694, top = 18, bottom = 220;
+        const y = (value) => bottom - ((value - minValue) / (maxValue - minValue)) * (bottom - top);
+        const linePath = rows.map((row, index) => `${index === 0 ? "M" : "L"} ${left + (rows.length === 1 ? 0 : index * (right - left) / (rows.length - 1))} ${y(Number(row.weight_kg))}`).join(" ");
+        [0, 1, 2].forEach((index) => {
+            const yPos = top + index * (bottom - top) / 2;
+            const grid = document.createElementNS(ns, "line");
+            grid.setAttribute("x1", String(left)); grid.setAttribute("x2", String(right));
+            grid.setAttribute("y1", String(yPos)); grid.setAttribute("y2", String(yPos)); grid.setAttribute("class", "grid-line");
+            const label = document.createElementNS(ns, "text");
+            label.setAttribute("x", "2"); label.setAttribute("y", String(yPos + 4));
+            label.textContent = formatWeight(maxValue - index * (maxValue - minValue) / 2);
+            svg.append(grid, label);
+        });
+        const axis = document.createElementNS(ns, "line");
+        axis.setAttribute("x1", String(left)); axis.setAttribute("x2", String(right));
+        axis.setAttribute("y1", String(bottom)); axis.setAttribute("y2", String(bottom)); axis.setAttribute("class", "axis-line");
+        svg.append(axis);
+        if (rows.length > 1) {
+            const area = document.createElementNS(ns, "path");
+            area.setAttribute("d", `${linePath} L ${right} ${bottom} L ${left} ${bottom} Z`);
+            area.setAttribute("class", "weight-area"); svg.append(area);
+            const line = document.createElementNS(ns, "path");
+            line.setAttribute("d", linePath); line.setAttribute("class", "weight-line"); svg.append(line);
+        }
+        rows.forEach((row, index) => {
+            const cx = left + (rows.length === 1 ? 0 : index * (right - left) / (rows.length - 1));
+            const point = document.createElementNS(ns, "circle");
+            point.setAttribute("cx", String(cx)); point.setAttribute("cy", String(y(Number(row.weight_kg))));
+            point.setAttribute("r", rows.length > 20 ? "3.5" : "5"); point.setAttribute("class", "weight-point");
+            const title = document.createElementNS(ns, "title");
+            title.textContent = `${formatDate(row.measured_at, true)} · ${formatWeight(row.weight_kg)} kg`;
+            point.append(title); svg.append(point);
+        });
+        [rows[0], rows.at(-1)].filter(Boolean).forEach((row, index) => {
+            const label = document.createElementNS(ns, "text");
+            label.setAttribute("x", index === 0 ? String(left) : String(right));
+            label.setAttribute("y", "250"); label.setAttribute("text-anchor", index === 0 ? "start" : "end");
+            label.textContent = formatDate(row.measured_at);
+            svg.append(label);
+        });
+        chart.append(svg);
+
+        const table = document.createElement("table");
+        table.className = "weight-measurement-table";
+        const caption = document.createElement("caption");
+        caption.className = "visually-hidden";
+        caption.textContent = "Zapisane pomiary wagi";
+        const thead = document.createElement("thead");
+        const header = document.createElement("tr");
+        ["Data", "Wpis", "Waga"].forEach((text) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = text; header.append(th); });
+        thead.append(header);
+        const tbody = document.createElement("tbody");
+        [...rows].reverse().forEach((row) => {
+            const tr = document.createElement("tr");
+            [formatDate(row.measured_at, true), row.source === "manual" ? "Pomiar ręczny" : "Aplikacja", `${formatWeight(row.weight_kg)} kg`].forEach((text) => {
+                const td = document.createElement("td"); td.textContent = text; tr.append(td);
+            });
+            tbody.append(tr);
+        });
+        table.append(caption, thead, tbody); chart.append(table);
+    }
+
+    function bodyScanAngleLabel(angle) {
+        return languageText(angle === "front" ? "bodyScanFront" : angle === "side" ? "bodyScanSide" : "bodyScanBack");
+    }
+
+    function renderBodyScanPhotoSlots() {
+        if (!bodyScanPhotoSlots) return;
+        bodyScanPhotoSlots.replaceChildren();
+        ["front", "side", "back"].forEach((angle) => {
+            const slot = document.createElement("article");
+            slot.className = "body-scan-photo-slot";
+            const photo = bodyScanPhotos[angle];
+            if (photo?.dataUrl) {
+                const image = document.createElement("img");
+                image.src = photo.dataUrl;
+                image.alt = `${bodyScanAngleLabel(angle)} · ${languageText("bodyScanTitle")}`;
+                slot.append(image);
+            } else {
+                const placeholder = document.createElement("div");
+                placeholder.className = "body-scan-placeholder";
+                placeholder.textContent = languageText("bodyScanPlaceholder");
+                slot.append(placeholder);
+            }
+            const title = document.createElement("strong");
+            title.textContent = bodyScanAngleLabel(angle);
+            const actions = document.createElement("div");
+            actions.className = "body-scan-photo-actions";
+            const gallery = document.createElement("button");
+            gallery.type = "button";
+            gallery.className = "tool-secondary-button";
+            gallery.textContent = languageText("bodyScanGallery");
+            gallery.addEventListener("click", () => {
+                bodyScanPendingAngle = angle;
+                if (bodyScanFileInput) { bodyScanFileInput.value = ""; bodyScanFileInput.click(); }
+            });
+            const camera = document.createElement("button");
+            camera.type = "button";
+            camera.className = "tool-secondary-button";
+            camera.textContent = languageText("bodyScanCamera");
+            camera.addEventListener("click", () => void startBodyScanCamera(angle));
+            actions.append(gallery, camera);
+            slot.append(title, actions);
+            bodyScanPhotoSlots.append(slot);
+        });
+        if (bodyScanAnalyzeButton) {
+            const ready = ["front", "side", "back"].every((angle) => Boolean(bodyScanPhotos[angle]?.base64));
+            bodyScanAnalyzeButton.disabled = bodyScanBusy || !ready || !bodyScanConsent?.checked;
+        }
+    }
+
+    function bodyScanDataUrlFromCanvas(source) {
+        const sourceWidth = Number(source?.videoWidth || source?.naturalWidth || source?.width);
+        const sourceHeight = Number(source?.videoHeight || source?.naturalHeight || source?.height);
+        if (!sourceWidth || !sourceHeight) throw new Error("invalid_image_dimensions");
+        const scale = Math.min(1, 1024 / Math.max(sourceWidth, sourceHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+        canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+        const context = canvas.getContext("2d", { alpha: false });
+        if (!context) throw new Error("canvas_unavailable");
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(source, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+        if (base64.length < 100 || base64.length > 2_850_000) throw new Error("image_too_large");
+        return { dataUrl, base64 };
+    }
+
+    function mealPhotoWritableToday() {
+        return Boolean(activeUserId) && diarySummaryAvailable && selectedDiaryDate === userLocalToday() && diaryDayState?.dataset.state !== "closed";
+    }
+
+    function updateMealPhotoControls() {
+        const writable = mealPhotoWritableToday();
+        const hasPhoto = Boolean(mealPhotoBase64);
+        if (mealPhotoOpenCameraButton) mealPhotoOpenCameraButton.disabled = mealPhotoBusy || mealPhotoSaving || !writable;
+        if (mealPhotoOpenGalleryButton) mealPhotoOpenGalleryButton.disabled = mealPhotoBusy || mealPhotoSaving || !writable;
+        if (mealPhotoCaptureButton) mealPhotoCaptureButton.disabled = mealPhotoBusy || mealPhotoSaving;
+        if (mealPhotoCameraCancelButton) mealPhotoCameraCancelButton.disabled = mealPhotoBusy || mealPhotoSaving;
+        if (mealPhotoRemoveButton) mealPhotoRemoveButton.disabled = mealPhotoBusy || mealPhotoSaving;
+        if (mealPhotoNote) mealPhotoNote.disabled = mealPhotoBusy || mealPhotoSaving || !writable;
+        if (mealPhotoConsent) mealPhotoConsent.disabled = mealPhotoBusy || mealPhotoSaving || !writable;
+        if (mealPhotoAnalyzeButton) mealPhotoAnalyzeButton.disabled = mealPhotoBusy || mealPhotoSaving || !hasPhoto || !mealPhotoConsent?.checked || !writable;
+        if (mealPhotoReviewSaveButton) mealPhotoReviewSaveButton.disabled = mealPhotoBusy || mealPhotoSaving || !mealPhotoEstimate.length || !writable;
+        if (!writable && mealPhotoStatus && !mealPhotoBusy && hasPhoto) mealPhotoStatus.textContent = languageText("diaryReadOnly");
+    }
+
+    function mealPhotoNutrition(item) {
+        const grams = finiteNumber(item?.grams);
+        const per100 = {
+            calories: finiteNumber(item?.calories_per_100g),
+            protein: finiteNumber(item?.protein_per_100g),
+            fat: finiteNumber(item?.fat_per_100g),
+            carbs: finiteNumber(item?.carbs_per_100g),
+            fiber: finiteNumber(item?.fiber_per_100g)
+        };
+        if (grams === null || grams <= 0 || Object.values(per100).some((value) => value === null)) {
+            return { calories: null, protein: null, fat: null, carbs: null, fiber: null };
+        }
+        return Object.fromEntries(Object.entries(per100).map(([key, value]) => [key, Math.round(value * grams) / 100]));
+    }
+
+    function mealPhotoTotals() {
+        if (!mealPhotoEstimate.length) return { calories: null, protein: null, fat: null, carbs: null, fiber: null };
+        const total = { calories: 0, protein: 0, fat: 0, carbs: 0, fiber: 0 };
+        for (const item of mealPhotoEstimate) {
+            const values = mealPhotoNutrition(item);
+            if (Object.values(values).some((value) => value === null)) return { calories: null, protein: null, fat: null, carbs: null, fiber: null };
+            Object.keys(total).forEach((key) => { total[key] += values[key]; });
+        }
+        return total;
+    }
+
+    function mealPhotoDisplayValue(key, value) {
+        if (!Number.isFinite(value)) return "—";
+        return key === "calories" ? `${formatNumber(value)} kcal` : `${formatMacro(value)} g`;
+    }
+
+    function renderMealPhotoTotals() {
+        const total = mealPhotoTotals();
+        setText("meal-photo-total-calories", mealPhotoDisplayValue("calories", total.calories));
+        setText("meal-photo-total-protein", mealPhotoDisplayValue("protein", total.protein));
+        setText("meal-photo-total-fat", mealPhotoDisplayValue("fat", total.fat));
+        setText("meal-photo-total-carbs", mealPhotoDisplayValue("carbs", total.carbs));
+        setText("meal-photo-total-fiber", mealPhotoDisplayValue("fiber", total.fiber));
+        if (mealPhotoQuota) {
+            mealPhotoQuota.textContent = mealPhotoDailyLimit === null || mealPhotoRemainingToday === null
+                ? ""
+                : `${languageText("mealPhotoRemaining")}: ${formatNumber(mealPhotoRemainingToday)}/${formatNumber(mealPhotoDailyLimit)}`;
+        }
+        mealPhotoEstimate.forEach((item, index) => {
+            const summary = mealPhotoReviewList?.querySelector(`[data-meal-photo-summary="${index}"]`);
+            if (!summary) return;
+            const values = mealPhotoNutrition(item);
+            summary.textContent = `${languageText("mealPhotoCalories")}: ${mealPhotoDisplayValue("calories", values.calories)} · ${languageText("mealPhotoProtein")}: ${mealPhotoDisplayValue("protein", values.protein)} · ${languageText("mealPhotoFat")}: ${mealPhotoDisplayValue("fat", values.fat)} · ${languageText("mealPhotoCarbs")}: ${mealPhotoDisplayValue("carbs", values.carbs)} · ${languageText("mealPhotoFiber")}: ${mealPhotoDisplayValue("fiber", values.fiber)}`;
+        });
+    }
+
+    function renderMealPhotoReview() {
+        if (!mealPhotoReviewList) return;
+        mealPhotoReviewList.replaceChildren();
+        mealPhotoEstimate.forEach((item, index) => {
+            const card = document.createElement("article");
+            card.className = "meal-photo-review-item";
+            const fields = document.createElement("div");
+            fields.className = "meal-photo-review-fields";
+            const nameLabel = document.createElement("label");
+            nameLabel.textContent = languageText("mealPhotoIngredient");
+            const name = document.createElement("input");
+            name.type = "text";
+            name.maxLength = 120;
+            name.value = item.name;
+            name.dataset.mealPhotoName = String(index);
+            name.setAttribute("aria-label", `${languageText("mealPhotoIngredient")} ${index + 1}`);
+            const gramsLabel = document.createElement("label");
+            gramsLabel.textContent = languageText("mealPhotoPortion");
+            const grams = document.createElement("input");
+            grams.type = "number";
+            grams.min = "1";
+            grams.max = "3000";
+            grams.step = "1";
+            grams.inputMode = "decimal";
+            grams.value = String(item.grams);
+            grams.dataset.mealPhotoGrams = String(index);
+            grams.setAttribute("aria-label", `${languageText("mealPhotoPortion")} ${index + 1}`);
+            nameLabel.append(name);
+            gramsLabel.append(grams);
+            fields.append(nameLabel, gramsLabel);
+            const summary = document.createElement("p");
+            summary.className = "meal-photo-item-summary";
+            summary.dataset.mealPhotoSummary = String(index);
+            const actions = document.createElement("div");
+            actions.className = "meal-photo-item-actions";
+            if (mealPhotoEstimate.length > 1) {
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "meal-photo-remove-ingredient";
+                remove.dataset.mealPhotoRemove = String(index);
+                remove.textContent = languageText("mealPhotoRemoveIngredient");
+                actions.append(remove);
+            }
+            card.append(fields, summary, actions);
+            mealPhotoReviewList.append(card);
+        });
+        renderMealPhotoTotals();
+        updateMealPhotoControls();
+    }
+
+    function mealPhotoErrorMessage(code) {
+        const normalized = String(code || "").toLowerCase();
+        if (normalized.includes("daily_limit_reached") || normalized.includes("quota_exhausted")) return languageText("mealPhotoQuota");
+        if (normalized === "pro_required" || normalized.includes("premium_required")) return languageText("mealPhotoProRequired");
+        if (normalized.includes("meal_photo_estimate_invalid")) return languageText("mealPhotoEstimateInvalid");
+        if (normalized.includes("invalid_meal_photo")) return languageText("mealPhotoImageError");
+        if (normalized.includes("generation_quota_unavailable")) return languageText("diaryUnavailable");
+        return languageText("mealPhotoUnavailable");
+    }
+
+    function stopMealPhotoCamera() {
+        mealPhotoCameraStream?.getTracks?.().forEach((track) => track.stop());
+        mealPhotoCameraStream = null;
+        if (mealPhotoCameraVideo) mealPhotoCameraVideo.srcObject = null;
+        if (mealPhotoCameraPanel) mealPhotoCameraPanel.hidden = true;
+    }
+
+    function clearMealPhotoState({ clearStatus = true } = {}) {
+        mealPhotoSequence += 1;
+        stopMealPhotoCamera();
+        if (mealPhotoObjectUrl) URL.revokeObjectURL(mealPhotoObjectUrl);
+        mealPhotoObjectUrl = null;
+        mealPhotoBase64 = null;
+        mealPhotoEstimate = [];
+        mealPhotoRemainingToday = null;
+        mealPhotoDailyLimit = null;
+        mealPhotoBusy = false;
+        mealPhotoSaving = false;
+        if (mealPhotoFileInput) mealPhotoFileInput.value = "";
+        if (mealPhotoPreviewImage) mealPhotoPreviewImage.removeAttribute("src");
+        if (mealPhotoPreview) mealPhotoPreview.hidden = true;
+        if (mealPhotoFileName) mealPhotoFileName.textContent = "";
+        if (mealPhotoConsent) mealPhotoConsent.checked = false;
+        if (mealPhotoNote) mealPhotoNote.value = "";
+        if (mealPhotoReviewDialog?.open) mealPhotoReviewDialog.close();
+        if (mealPhotoReviewList) mealPhotoReviewList.replaceChildren();
+        if (clearStatus) setToolStatus("meal-photo-status", "");
+        setToolStatus("meal-photo-review-status", "");
+        renderMealPhotoTotals();
+        updateMealPhotoControls();
+    }
+
+    async function prepareMealPhoto(file) {
+        if (!file) return;
+        if (!String(file.type || "").startsWith("image/")) {
+            setToolStatus("meal-photo-status", languageText("mealPhotoImageType"), "error");
+            if (mealPhotoFileInput) mealPhotoFileInput.value = "";
+            return;
+        }
+        if (file.size > 24_000_000) {
+            setToolStatus("meal-photo-status", languageText("mealPhotoImageLarge"), "error");
+            if (mealPhotoFileInput) mealPhotoFileInput.value = "";
+            return;
+        }
+        const note = String(mealPhotoNote?.value || "");
+        clearMealPhotoState({ clearStatus: false });
+        if (mealPhotoNote) mealPhotoNote.value = note;
+        const sequence = mealPhotoSequence;
+        mealPhotoBusy = true;
+        updateMealPhotoControls();
+        setToolStatus("meal-photo-status", languageText("mealPhotoPreparing"));
+        const objectUrl = URL.createObjectURL(file);
+        mealPhotoObjectUrl = objectUrl;
+        try {
+            const image = new Image();
+            image.decoding = "async";
+            image.src = objectUrl;
+            if (typeof image.decode === "function") await image.decode();
+            else await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+            if (sequence !== mealPhotoSequence) return;
+            const width = Number(image.naturalWidth || image.width);
+            const height = Number(image.naturalHeight || image.height);
+            if (!width || !height) throw new Error("invalid_image_dimensions");
+            let encoded = null;
+            for (const maxSide of [1280, 1024, 768]) {
+                const scale = Math.min(1, maxSide / Math.max(width, height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(width * scale));
+                canvas.height = Math.max(1, Math.round(height * scale));
+                const context = canvas.getContext("2d", { alpha: false });
+                if (!context) throw new Error("canvas_unavailable");
+                context.fillStyle = "#fff";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                for (const quality of [0.78, 0.65, 0.55]) {
+                    const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                    const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+                    if (base64.length >= 100 && base64.length <= 2_850_000) {
+                        encoded = { dataUrl, base64 };
+                        break;
+                    }
+                }
+                if (encoded) break;
+            }
+            if (!encoded) throw new Error("image_too_large");
+            mealPhotoBase64 = encoded.base64;
+            if (mealPhotoPreviewImage) mealPhotoPreviewImage.src = objectUrl;
+            if (mealPhotoPreview) mealPhotoPreview.hidden = false;
+            if (mealPhotoFileName) mealPhotoFileName.textContent = String(file.name || "meal-photo.jpg").slice(0, 100);
+            if (mealPhotoConsent) mealPhotoConsent.checked = false;
+            setToolStatus("meal-photo-status", "");
+        } catch (error) {
+            if (sequence === mealPhotoSequence) {
+                if (mealPhotoObjectUrl) URL.revokeObjectURL(mealPhotoObjectUrl);
+                mealPhotoObjectUrl = null;
+                mealPhotoBase64 = null;
+                if (mealPhotoFileInput) mealPhotoFileInput.value = "";
+                setToolStatus("meal-photo-status", error?.message === "image_too_large" ? languageText("mealPhotoImageLarge") : languageText("mealPhotoImageError"), "error");
+            }
+        } finally {
+            if (sequence === mealPhotoSequence) {
+                mealPhotoBusy = false;
+                updateMealPhotoControls();
+            }
+        }
+    }
+
+    async function openMealPhotoCamera() {
+        if (mealPhotoBusy || mealPhotoSaving || !mealPhotoWritableToday()) return;
+        if (!window.isSecureContext) {
+            setToolStatus("meal-photo-status", languageText("mealPhotoCameraHttps"), "error");
+            return;
+        }
+        if (!navigator.mediaDevices?.getUserMedia) {
+            setToolStatus("meal-photo-status", languageText("mealPhotoCameraUnavailable"), "error");
+            return;
+        }
+        stopMealPhotoCamera();
+        setToolStatus("meal-photo-status", languageText("mealPhotoCameraStart"));
+        try {
+            mealPhotoCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+            if (mealPhotoCameraVideo) {
+                mealPhotoCameraVideo.srcObject = mealPhotoCameraStream;
+                await mealPhotoCameraVideo.play().catch(() => {});
+            }
+            if (mealPhotoCameraPanel) mealPhotoCameraPanel.hidden = false;
+            setToolStatus("meal-photo-status", languageText("mealPhotoCameraActive"));
+        } catch (error) {
+            stopMealPhotoCamera();
+            const denied = ["NotAllowedError", "SecurityError", "PermissionDeniedError"].includes(error?.name);
+            setToolStatus("meal-photo-status", languageText(denied ? "mealPhotoCameraDenied" : "mealPhotoCameraError"), "error");
+        }
+    }
+
+    function captureMealPhoto() {
+        if (!mealPhotoCameraVideo || !mealPhotoCameraStream || mealPhotoBusy || mealPhotoSaving) return;
+        try {
+            const { dataUrl, base64 } = bodyScanDataUrlFromCanvas(mealPhotoCameraVideo);
+            const note = String(mealPhotoNote?.value || "");
+            clearMealPhotoState({ clearStatus: false });
+            if (mealPhotoNote) mealPhotoNote.value = note;
+            mealPhotoBase64 = base64;
+            if (mealPhotoPreviewImage) mealPhotoPreviewImage.src = dataUrl;
+            if (mealPhotoPreview) mealPhotoPreview.hidden = false;
+            if (mealPhotoFileName) mealPhotoFileName.textContent = "camera.jpg";
+            setToolStatus("meal-photo-status", "");
+        } catch (error) {
+            setToolStatus("meal-photo-status", languageText(error?.message === "image_too_large" ? "mealPhotoImageLarge" : "mealPhotoCameraError"), "error");
+        } finally {
+            stopMealPhotoCamera();
+            updateMealPhotoControls();
+        }
+    }
+
+    async function analyzeMealPhoto() {
+        if (mealPhotoBusy || !client || !activeUserId) return;
+        if (!mealPhotoWritableToday()) {
+            setToolStatus("meal-photo-status", languageText("diaryReadOnly"), "error");
+            return;
+        }
+        if (!mealPhotoBase64) {
+            setToolStatus("meal-photo-status", languageText("mealPhotoChooseImage"), "error");
+            return;
+        }
+        if (!mealPhotoConsent?.checked) {
+            setToolStatus("meal-photo-status", languageText("mealPhotoConsentRequired"), "error");
+            mealPhotoConsent?.focus();
+            return;
+        }
+        const sequence = ++mealPhotoSequence;
+        const userId = activeUserId;
+        const imageBase64 = mealPhotoBase64;
+        mealPhotoBusy = true;
+        if (mealPhotoConsent) mealPhotoConsent.checked = false;
+        updateMealPhotoControls();
+        setToolStatus("meal-photo-status", languageText("mealPhotoAnalyzing"));
+        try {
+            const { data, error } = await client.functions.invoke("meal-photo-analysis", {
+                body: { image_base64: imageBase64, language: currentLanguage, note: String(mealPhotoNote?.value || "").trim().slice(0, 300) }
+            });
+            if (sequence !== mealPhotoSequence || userId !== activeUserId) return;
+            if (error || data?.error) throw new Error(await edgeFunctionErrorCode(error, data));
+            const analysis = data?.analysis;
+            if (!Array.isArray(analysis?.ingredients) || analysis.ingredients.length < 1 || analysis.ingredients.length > 10) throw new Error("invalid_estimate");
+            const checked = analysis.ingredients.map((item) => {
+                const name = typeof item?.name === "string" ? item.name.trim().slice(0, 120) : "";
+                const grams = finiteNumber(item?.grams);
+                const values = ["calories_per_100g", "protein_per_100g", "fat_per_100g", "carbs_per_100g", "fiber_per_100g"].map((key) => finiteNumber(item?.[key]));
+                if (name.length < 2 || grams === null || grams < 1 || grams > 3000 || values.some((value) => value === null || value < 0) || values[0] > 1000 || values.slice(1).some((value) => value > 100)) throw new Error("invalid_estimate");
+                return {
+                    name, grams,
+                    calories_per_100g: values[0], protein_per_100g: values[1], fat_per_100g: values[2],
+                    carbs_per_100g: values[3], fiber_per_100g: values[4]
+                };
+            });
+            mealPhotoEstimate = checked;
+            mealPhotoRemainingToday = finiteNumber(analysis.remaining_today);
+            mealPhotoDailyLimit = finiteNumber(analysis.daily_limit);
+            // The base64 photo is released as soon as the one-time analysis completes.
+            mealPhotoBase64 = null;
+            mealPhotoConsent.checked = false;
+            renderMealPhotoReview();
+            setToolStatus("meal-photo-status", "");
+            setToolStatus("meal-photo-review-status", "");
+            if (!mealPhotoReviewDialog?.open) mealPhotoReviewDialog?.showModal?.();
+        } catch (error) {
+            if (sequence !== mealPhotoSequence || userId !== activeUserId) return;
+            const code = String(error?.message || "");
+            console.warn("Meal photo analysis failed", code || "unknown_error");
+            const consentRetry = code.includes("daily_limit_reached") || code === "pro_required" ? "" : ` ${languageText("mealPhotoRetryConsent")}`;
+            setToolStatus("meal-photo-status", `${mealPhotoErrorMessage(code)}${consentRetry}`, "error");
+            if (code.includes("daily_limit_reached") || code === "pro_required") await refreshPremiumSnapshot({ force: true });
+        } finally {
+            if (sequence === mealPhotoSequence && userId === activeUserId) {
+                mealPhotoBusy = false;
+                updateMealPhotoControls();
+            }
+        }
+    }
+
+    async function saveAiEstimatedMeal() {
+        if (mealPhotoSaving || !client || !activeUserId || !mealPhotoEstimate.length) return;
+        if (!mealPhotoWritableToday()) {
+            setToolStatus("meal-photo-review-status", languageText("diaryReadOnly"), "error");
+            return;
+        }
+        const items = mealPhotoEstimate.map((item) => ({ ...item, name: String(item.name || "").trim(), grams: finiteNumber(item.grams) }));
+        if (items.some((item) => item.name.length < 2 || item.name.length > 120 || item.grams === null || item.grams < 1 || item.grams > 3000)) {
+            setToolStatus("meal-photo-review-status", languageText("mealPhotoInvalidFields"), "error");
+            mealPhotoReviewList?.querySelector("input")?.focus();
+            return;
+        }
+        const userId = activeUserId;
+        const sequence = mealPhotoSequence;
+        mealPhotoSaving = true;
+        updateMealPhotoControls();
+        setText("meal-photo-review-save", languageText("mealPhotoSaving"));
+        setToolStatus("meal-photo-review-status", languageText("mealPhotoSaving"));
+        try {
+            const { error } = await client.rpc("log_ai_estimated_meal", {
+                p_meal_type: selectedManualMealType,
+                p_items: items,
+                p_eaten_at: new Date().toISOString()
+            });
+            if (userId !== activeUserId) return;
+            if (error) throw error;
+            if (sequence !== mealPhotoSequence) {
+                void refreshMealViews(selectedMealPlanDay);
+                return;
+            }
+            if (mealPhotoReviewDialog?.open) mealPhotoReviewDialog.close();
+            clearMealPhotoState({ clearStatus: false });
+            const refreshed = await refreshMealViews(selectedMealPlanDay);
+            setToolStatus("meal-photo-status", languageText("mealPhotoSaved"), "success");
+            if (!refreshed) setToolStatus("meals-message", languageText("mealPhotoSaveFailed"), "error");
+            void refreshPremiumSnapshot({ force: true });
+        } catch (error) {
+            if (userId !== activeUserId || sequence !== mealPhotoSequence) return;
+            console.warn("AI-estimated meal could not be saved", String(error?.message || "unknown_error"));
+            setToolStatus("meal-photo-review-status", languageText("mealPhotoSaveFailed"), "error");
+        } finally {
+            if (userId === activeUserId && sequence === mealPhotoSequence) {
+                mealPhotoSaving = false;
+                updateMealPhotoControls();
+            }
+        }
+    }
+
+    async function processBodyScanFile(file, angle) {
+        if (!file || !angle) return;
+        if (!String(file.type || "").startsWith("image/")) {
+            setText("body-scan-status", languageText("bodyScanErrorImage"));
+            return;
+        }
+        setText("body-scan-status", languageText("diaryLoading"));
+        let temporaryUrl = null;
+        try {
+            temporaryUrl = URL.createObjectURL(file);
+            const image = new Image();
+            image.decoding = "async";
+            image.src = temporaryUrl;
+            if (typeof image.decode === "function") await image.decode();
+            else await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+            bodyScanPhotos[angle] = bodyScanDataUrlFromCanvas(image);
+            renderBodyScanPhotoSlots();
+            setText("body-scan-status", "");
+        } catch {
+            setText("body-scan-status", languageText("bodyScanErrorImage"));
+        } finally {
+            if (temporaryUrl) URL.revokeObjectURL(temporaryUrl);
+            if (bodyScanFileInput) bodyScanFileInput.value = "";
+        }
+    }
+
+    async function startBodyScanCamera(angle) {
+        bodyScanPendingAngle = angle;
+        if (!window.isSecureContext) {
+            setText("body-scan-status", languageText("bodyScanNeedsHttps"));
+            return;
+        }
+        if (!navigator.mediaDevices?.getUserMedia) {
+            setText("body-scan-status", languageText("bodyScanCameraUnavailable"));
+            return;
+        }
+        stopBodyScanCamera();
+        setText("body-scan-status", languageText("bodyScanCameraStart"));
+        try {
+            bodyScanCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+            if (bodyScanCameraVideo) {
+                bodyScanCameraVideo.srcObject = bodyScanCameraStream;
+                await bodyScanCameraVideo.play().catch(() => {});
+            }
+            if (bodyScanCameraPanel) bodyScanCameraPanel.hidden = false;
+            setText("body-scan-status", languageText("bodyScanCameraLabel"));
+        } catch (error) {
+            stopBodyScanCamera();
+            const denied = ["NotAllowedError", "SecurityError", "PermissionDeniedError"].includes(error?.name);
+            setText("body-scan-status", denied ? languageText("bodyScanCameraDenied") : languageText("bodyScanCameraUnavailable"));
+        }
+    }
+
+    function stopBodyScanCamera() {
+        bodyScanCameraStream?.getTracks?.().forEach((track) => track.stop());
+        bodyScanCameraStream = null;
+        if (bodyScanCameraVideo) bodyScanCameraVideo.srcObject = null;
+        if (bodyScanCameraPanel) bodyScanCameraPanel.hidden = true;
+    }
+
+    function captureBodyScanPhoto() {
+        if (!bodyScanCameraVideo || !bodyScanPendingAngle || !bodyScanCameraStream) return;
+        try {
+            bodyScanPhotos[bodyScanPendingAngle] = bodyScanDataUrlFromCanvas(bodyScanCameraVideo);
+            renderBodyScanPhotoSlots();
+            setText("body-scan-status", "");
+        } catch {
+            setText("body-scan-status", languageText("bodyScanCameraUnavailable"));
+        } finally {
+            stopBodyScanCamera();
+        }
+    }
+
+    function clearBodyScanPhotos({ preserveResult = false } = {}) {
+        bodyScanPhotos = { front: null, side: null, back: null };
+        bodyScanPendingAngle = null;
+        if (bodyScanFileInput) bodyScanFileInput.value = "";
+        if (bodyScanConsent) bodyScanConsent.checked = false;
+        stopBodyScanCamera();
+        renderBodyScanPhotoSlots();
+        if (!preserveResult) {
+            const result = document.getElementById("body-scan-result");
+            if (result) { result.hidden = true; result.replaceChildren(); }
+        }
+    }
+
+    function openShortcutDrawer() {
+        if (!appView || appView.hidden || !shortcutDrawer || shortcutDrawer.classList.contains("open")) return;
+        shortcutPreviousFocus = document.activeElement;
+        shortcutDrawer.classList.add("open");
+        shortcutDrawer.removeAttribute("inert");
+        shortcutDrawer.setAttribute("aria-hidden", "false");
+        shortcutHandle?.setAttribute("aria-expanded", "true");
+        shortcutScrim.hidden = false;
+        shortcutHandle?.setAttribute("aria-label", languageText("closeShortcuts"));
+        shortcutHistoryEntry = true;
+        window.history.pushState({ ...(window.history.state || {}), pwdShortcutOpen: true }, "", window.location.href);
+        updateActiveShortcut();
+        shortcutDrawer.querySelector("button")?.focus();
+    }
+
+    function closeShortcutDrawer({ restoreFocus = true, clearHistory = true } = {}) {
+        if (!shortcutDrawer?.classList.contains("open")) return;
+        shortcutDrawer.classList.remove("open");
+        shortcutDrawer.setAttribute("inert", "");
+        shortcutDrawer.setAttribute("aria-hidden", "true");
+        shortcutHandle?.setAttribute("aria-expanded", "false");
+        shortcutScrim.hidden = true;
+        shortcutHandle?.setAttribute("aria-label", languageText("openShortcuts"));
+        const hadHistoryEntry = shortcutHistoryEntry;
+        shortcutHistoryEntry = false;
+        if (clearHistory && hadHistoryEntry) window.history.back();
+        if (restoreFocus) shortcutPreviousFocus?.focus?.();
+        shortcutPreviousFocus = null;
+    }
+
+    function updateActiveShortcut() {
+        const active = currentAppRoute === "meals" && activeMealsView === "diary" ? "diary"
+            : currentAppRoute === "coach" && activeCoachSection === "support" ? "support"
+                : currentAppRoute === "fridge" ? "fridge"
+                    : currentAppRoute === "coach" ? "coach"
+                : currentAppRoute === "progress" && activeProgressDestination === "body-scan" ? "body-scan"
+                    : currentAppRoute === "progress" && activeProgressSection === "challenges" ? "challenges"
+                        : currentAppRoute === "progress" && activeProgressSection === "przemala" ? "przemala"
+                            : currentAppRoute === "progress" && activeProgressSection === "community" ? "community" : "";
+        document.querySelectorAll("[data-shortcut]").forEach((button) => {
+            const selected = button.dataset.shortcut === active;
+            button.classList.toggle("active", selected);
+            if (selected) button.setAttribute("aria-current", "page");
+            else button.removeAttribute("aria-current");
+        });
+    }
+
+    function activateShortcut(shortcut) {
+        shortcutHistoryEntry = false;
+        window.history.replaceState({ ...(window.history.state || {}), pwdShortcutOpen: false }, "", window.location.href);
+        closeShortcutDrawer({ restoreFocus: false, clearHistory: false });
+        const routes = {
+            diary: "meals/diary", support: "support-chat", challenges: "progress/challenges",
+            przemala: "progress/przemala", "body-scan": "progress/body-scan", community: "progress/community",
+            fridge: "fridge", coach: "coach"
+        };
+        if (routes[shortcut]) navigateTo(routes[shortcut]);
+    }
+
+    async function analyzeBodyScan() {
+        if (bodyScanBusy || !client || !activeUserId) return;
+        if (!bodyScanConsent?.checked) {
+            setText("body-scan-status", languageText("bodyScanConsentRequired"));
+            bodyScanConsent?.focus();
+            return;
+        }
+        if (!["front", "side", "back"].every((angle) => Boolean(bodyScanPhotos[angle]?.base64))) {
+            setText("body-scan-status", languageText("bodyScanSelectThree"));
+            return;
+        }
+        bodyScanBusy = true;
+        renderBodyScanPhotoSlots();
+        setText("body-scan-status", languageText("bodyScanAnalyzing"));
+        try {
+            const { data, error } = await client.functions.invoke("body-scan-analysis", {
+                body: {
+                    front_image_base64: bodyScanPhotos.front.base64,
+                    side_image_base64: bodyScanPhotos.side.base64,
+                    back_image_base64: bodyScanPhotos.back.base64,
+                    language: currentLanguage
+                }
+            });
+            if (error || data?.error) throw new Error(await edgeFunctionErrorCode(error, data));
+            const analysis = data?.analysis;
+            if (!analysis || typeof analysis.body_fat_range !== "string" || typeof analysis.muscle_assessment !== "string" || typeof analysis.summary !== "string") throw new Error("invalid_result");
+            const result = document.getElementById("body-scan-result");
+            result.replaceChildren();
+            const heading = document.createElement("h4");
+            heading.textContent = languageText("bodyScanResultConfidence");
+            result.append(heading);
+            [["bodyScanFat", analysis.body_fat_range], ["bodyScanMuscle", analysis.muscle_assessment], ["bodyScanHydration", analysis.hydration_assessment], ["bodyScanSummary", analysis.summary]].forEach(([key, value]) => {
+                const line = document.createElement("p");
+                const label = document.createElement("strong");
+                label.textContent = `${languageText(key)}: `;
+                line.append(label, document.createTextNode(String(value || "—")));
+                result.append(line);
+            });
+            result.hidden = false;
+            setText("body-scan-status", "");
+            clearBodyScanPhotos({ preserveResult: true });
+        } catch (error) {
+            const code = String(error?.message || "");
+            console.warn("Body scan analysis failed", code || "unknown_error");
+            setText("body-scan-status", languageText("bodyScanUnavailable"));
+        } finally {
+            bodyScanBusy = false;
+            renderBodyScanPhotoSlots();
+        }
+    }
+
     function renderProgressDestination(destination) {
         if (!progressDetailView) return;
         const viewTitles = {
             weight: "Waga", water: "Nawodnienie", steps: "Kroki", measurements: "Obwody ciała",
             macros: "Kalorie i makro", report: "Raport tygodniowy", event: "Cel z datą",
-            "check-in": "Check In", "weekly-update": "Aktualizacja tygodnia"
+            "check-in": "Check In", "weekly-update": "Aktualizacja tygodnia", "body-scan": "AI Body Scan"
         };
         activeProgressDestination = destination;
         updateBackHomeButtonLabel();
@@ -4010,10 +5071,11 @@
         if (!current || !chart) return;
         const reportPanel = document.getElementById("progress-report-panel");
         if (reportPanel) reportPanel.hidden = destination !== "report";
+        if (bodyScanSection) bodyScanSection.hidden = destination !== "body-scan";
         const weeklyContent = document.getElementById("progress-weekly-update-content");
         if (weeklyContent) weeklyContent.hidden = destination !== "weekly-update";
-        current.hidden = destination === "weekly-update" || destination === "check-in" || destination === "report";
-        chart.hidden = destination === "weekly-update" || destination === "report";
+        current.hidden = destination === "weekly-update" || destination === "check-in" || destination === "report" || destination === "body-scan";
+        chart.hidden = destination === "weekly-update" || destination === "report" || destination === "body-scan";
         current.replaceChildren();
         chart.replaceChildren();
         const { profile, daily, weights, measurements, event } = currentProgressData;
@@ -4022,16 +5084,9 @@
         let summary = "Odczyt zapisanych danych konta DEV.";
 
         if (destination === "weight") {
-            const value = finiteNumber(currentDashboardSnapshot?.current_weight_kg);
-            const change = finiteNumber(currentDashboardSnapshot?.weight_change_kg);
-            current.append(detailStat("Aktualna waga", value === null ? "Brak pomiaru" : `${formatWeight(value)} kg`));
-            current.append(detailStat("Cel", finiteNumber(profile?.goal_weight_kg) === null ? "—" : `${formatWeight(profile.goal_weight_kg)} kg`));
-            current.append(detailStat("Zmiana", change === null ? "—" : `${change > 0 ? "+" : ""}${formatWeight(change)} kg`));
-            const rows = (Array.isArray(weights) ? weights : []).slice(0, 10).reverse();
-            const max = Math.max(1, ...rows.map((row) => finiteNumber(row.weight_kg) || 0));
-            rows.forEach((row) => chart.append(detailChartRow(formatDate(row.measured_at, true), finiteNumber(row.weight_kg) || 0, max, `${formatWeight(row.weight_kg)} kg`)));
-            if (!rows.length) chart.textContent = "Historia pomiarów pokaże się tutaj po pierwszym zapisie.";
-            summary = `${rows.length} ostatnich pomiarów z historii konta.`;
+            renderWeightProgress(current, chart, profile, weights);
+            const rows = Array.isArray(weights) ? weights : [];
+            summary = `${formatNumber(rows.length)} zapisanych pomiarów wagi; wykres pokazuje wyłącznie rzeczywiste wpisy.`;
         } else if (destination === "water") {
             const total = finiteNumber(currentDashboardSnapshot?.water_ml) ?? 0;
             current.append(detailStat("Dzisiaj", `${formatNumber(total)} ml`));
@@ -4052,11 +5107,28 @@
         } else if (destination === "measurements") {
             const latest = measurements?.[0] || null;
             const fields = [["Talia", "waist_cm"], ["Biodra", "hips_cm"], ["Klatka", "chest_cm"], ["Ramię", "arm_cm"], ["Udo", "thigh_cm"]];
-            fields.forEach(([label, key]) => { if (finiteNumber(latest?.[key]) !== null) current.append(detailStat(label, `${formatWeight(latest[key])} cm`)); });
-            if (!current.childElementCount) current.append(detailStat("Obwody", "Brak pomiaru"));
+            current.append(detailStat("Ostatni pomiar", latest ? formatDate(latest.measurement_date) : "Brak pomiaru"));
+            fields.forEach(([label, key]) => {
+                const value = finiteNumber(latest?.[key]);
+                current.append(detailStat(label, value === null ? "—" : `${formatWeight(value)} cm`));
+            });
             (Array.isArray(measurements) ? measurements : []).slice(0, 10).forEach((row) => {
-                const values = fields.filter(([, key]) => finiteNumber(row[key]) !== null).map(([label, key]) => `${label.toLowerCase()} ${formatWeight(row[key])} cm`);
-                chart.append(detailChartRow(formatDate(row.measurement_date), values.length, 5, values.join(" · ") || "—"));
+                const entry = document.createElement("section");
+                entry.className = "measurement-history-entry";
+                const heading = document.createElement("h3");
+                heading.textContent = formatDate(row.measurement_date);
+                const values = document.createElement("dl");
+                values.className = "measurement-history-values";
+                fields.forEach(([label, key]) => {
+                    const term = document.createElement("dt");
+                    const definition = document.createElement("dd");
+                    const value = finiteNumber(row[key]);
+                    term.textContent = label;
+                    definition.textContent = value === null ? "—" : `${formatWeight(value)} cm`;
+                    values.append(term, definition);
+                });
+                entry.append(heading, values);
+                chart.append(entry);
             });
             if (!measurements?.length) chart.textContent = "Historia obwodów pokaże się po pierwszym zapisie.";
             summary = `${formatNumber(measurements?.length)} pomiarów zapisanych na koncie DEV.`;
@@ -4078,10 +5150,12 @@
         } else if (destination === "macros") {
             const dashboard = currentDashboardSnapshot || {};
             [["Kalorie", dashboard.calories_consumed, dashboard.calories_target, "kcal"], ["Białko", dashboard.protein_consumed, dashboard.protein_target, "g"], ["Tłuszcz", dashboard.fat_consumed, dashboard.fat_target, "g"], ["Węglowodany", dashboard.carbs_consumed, dashboard.carbs_target, "g"]].forEach(([label, actual, target, unit]) => {
-                const amount = finiteNumber(actual) ?? 0;
-                const goal = finiteNumber(target) ?? 0;
-                current.append(detailStat(`${label} · dzisiaj`, `${formatNumber(amount)} / ${formatNumber(goal)} ${unit}`));
-                chart.append(detailChartRow(label, amount, goal || 1, `${formatNumber(amount)} / ${formatNumber(goal)} ${unit}`));
+                const amount = finiteNumber(actual);
+                const goal = finiteNumber(target);
+                const value = amount === null || goal === null ? "—" : `${formatNumber(amount)} / ${formatNumber(goal)} ${unit}`;
+                current.append(detailStat(`${label} · dzisiaj`, value));
+                if (amount !== null && goal !== null && goal > 0) chart.append(detailChartRow(label, amount, goal, value));
+                else chart.append(detailStat(label, "Brak danych"));
             });
             summary = "Bieżące spożycie z dziennika i cele zapisane w aktywnym planie DEV.";
         } else if (destination === "report") {
@@ -4152,9 +5226,12 @@
                 : `Plan jest aktualny${dueDate ? ` · następna aktualizacja ${formatDate(dueDate)}` : ""}.`;
             renderWeeklyUpdateContent();
         }
+        if (destination === "body-scan") renderBodyScanPhotoSlots();
         setText("progress-detail-summary", summary);
+        setText("progress-detail-back", destination === "body-scan" ? `‹ ${languageText("bodyScanBack")}` : `‹ ${languageText("routes").progress}`);
         buildProgressEntry(destination);
         const entryCard = document.getElementById("progress-detail-entry-card");
+        if (entryCard && destination === "body-scan") entryCard.hidden = true;
         if (destination === "check-in" && entryCard) chart.before(entryCard);
         else if (entryCard) current.after(chart);
     }
@@ -4263,37 +5340,48 @@
         if (!error && data?.user && data.user.id === activeUserId) await loadCommunityData(data.user);
     }
 
-    function setMealsView(view) {
+    function setMealsView(view, { updateHash = true, scroll = true } = {}) {
         activeMealsView = view === "diary" ? "diary" : "plan";
+        if (activeMealsView !== "diary") clearMealPhotoState();
         const planView = document.getElementById("meals-plan-view");
         const diaryView = document.getElementById("meals-diary-view");
+        const nutritionSummary = document.querySelector(".meals-daily-nutrition");
         if (planView) planView.hidden = activeMealsView !== "plan";
         if (diaryView) diaryView.hidden = activeMealsView !== "diary";
+        if (nutritionSummary) nutritionSummary.hidden = activeMealsView !== "plan";
         document.querySelectorAll("[data-meals-view]").forEach((button) => {
             const selected = button.dataset.mealsView === activeMealsView;
             button.classList.toggle("active", selected);
             button.setAttribute("aria-selected", String(selected));
+            button.tabIndex = selected ? 0 : -1;
             const check = button.querySelector("span");
             if (check) check.hidden = !selected;
         });
         if (activeMealsView === "diary") {
+            updateDiaryControls();
+            void loadDiaryHistoryWeek();
+            if (updateHash && window.location.hash !== "#meals/diary") window.history.pushState({ pwdRoute: "meals/diary" }, "", "#meals/diary");
+        } else if (updateHash && window.location.hash === "#meals/diary") {
+            window.history.replaceState({ pwdRoute: "meals" }, "", "#meals");
+        }
+        if (activeMealsView === "diary" && scroll) {
             document.getElementById("meals-diary-view")?.scrollIntoView({ block: "start", behavior: "smooth" });
         }
+        updateActiveShortcut();
     }
 
-    function renderTodayMeals(rows) {
+    function renderTodayMeals(rows, { readOnly = false } = {}) {
         const list = document.getElementById("today-meals-list");
         if (!list) return;
         list.replaceChildren();
         const meals = Array.isArray(rows) ? rows : [];
-        currentTodayMeals = meals;
+        if (!readOnly) currentTodayMeals = meals;
         setText("today-meals-count", formatNumber(meals.length));
         if (!meals.length) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
-            empty.textContent = "Nie zapisano dziś żadnego posiłku na koncie DEV.";
+            empty.textContent = languageText("diaryNoMeals");
             list.append(empty);
-            setText("meals-message", "Dziennik DEV jest pusty na dziś.");
             return;
         }
         meals.forEach((meal) => {
@@ -4306,17 +5394,20 @@
             const items = document.createElement("p");
             const actions = document.createElement("div");
             const kcal = document.createElement("strong");
-            const deleteButton = document.createElement("button");
             title.textContent = formatMealType(meal.meal_type);
             items.textContent = (Array.isArray(meal.items) ? meal.items : []).map((item) => item.name).join(", ") || "Bez listy składników";
             kcal.textContent = `${formatNumber(meal.calories)} kcal`;
             actions.className = "meal-log-actions";
-            deleteButton.type = "button";
-            deleteButton.textContent = "×";
-            deleteButton.setAttribute("aria-label", `Usuń ${formatMealType(meal.meal_type).toLowerCase()}`);
-            deleteButton.addEventListener("click", () => void deleteTodayMeal(String(meal.id || "")));
+            if (!readOnly) {
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.textContent = "×";
+                deleteButton.setAttribute("aria-label", `Usuń ${formatMealType(meal.meal_type).toLowerCase()}`);
+                deleteButton.addEventListener("click", () => void deleteTodayMeal(String(meal.id || "")));
+                actions.append(deleteButton);
+            }
             copy.append(title, items);
-            actions.append(kcal, deleteButton);
+            actions.prepend(kcal);
             top.append(copy, actions);
             const macros = document.createElement("div");
             macros.className = "meal-macros";
@@ -4333,7 +5424,138 @@
             card.append(top, macros);
             list.append(card);
         });
-        setText("meals-message", "Dzisiejszy dziennik pobrany z DEV.");
+    }
+
+    function updateDiaryControls() {
+        const today = userLocalToday();
+        const monday = mondayOfIsoDate(selectedDiaryDate);
+        const currentMonday = mondayOfIsoDate(today);
+        const readOnly = selectedDiaryDate !== today;
+        if (diaryDatePicker) {
+            diaryDatePicker.value = selectedDiaryDate;
+            diaryDatePicker.max = today;
+        }
+        if (diaryWeekNext) diaryWeekNext.disabled = monday >= currentMonday;
+        const start = formatIsoDate(monday, { day: "numeric", month: "long" });
+        const end = formatIsoDate(shiftIsoDate(monday, 6), { day: "numeric", month: "long", year: "numeric" });
+        setText("diary-week-range", `${languageText("diaryWeekLabel")} · ${start} – ${end}`);
+        setText("today-meals-heading", selectedDiaryDate === today ? languageText("diaryTitleToday") : languageText("diaryTitleOther"));
+        const addPanel = document.querySelector(".meals-add-section");
+        if (addPanel) addPanel.hidden = readOnly;
+        if (closeFoodDayButton) {
+            closeFoodDayButton.hidden = readOnly;
+            closeFoodDayButton.disabled = mealDraftBusy;
+            closeFoodDayButton.textContent = languageText("diaryClose");
+        }
+        setText("saved-today-heading", languageText("diaryLogTitle"));
+        document.querySelector(".meals-diary-heading > p")?.replaceChildren(document.createTextNode(readOnly ? languageText("diaryReadOnly") : languageText("diaryStatusOpen")));
+        updateMealPhotoControls();
+    }
+
+    function renderDiaryWeekDays() {
+        if (!diaryWeekDays) return;
+        const weekStart = mondayOfIsoDate(selectedDiaryDate);
+        const today = userLocalToday();
+        const rowsByDay = new Map();
+        const summariesByDay = new Map();
+        diaryHistoryWeek.forEach((meal) => {
+            const date = String(meal.eaten_date || "").slice(0, 10);
+            if (!date) return;
+            if (!rowsByDay.has(date)) rowsByDay.set(date, []);
+            rowsByDay.get(date).push(meal);
+        });
+        diaryHistoryWeek = [...diaryHistoryWeek].sort((a, b) => String(a.eaten_at).localeCompare(String(b.eaten_at)));
+        diaryDateSummaries.forEach((summary, day) => summariesByDay.set(day, summary));
+        diaryWeekDays.replaceChildren();
+        const weekdayFormatter = new Intl.DateTimeFormat(currentLocale(), { weekday: "short", timeZone: "UTC" });
+        for (let index = 0; index < 7; index += 1) {
+            const date = shiftIsoDate(weekStart, index);
+            const dayMeals = rowsByDay.get(date) || [];
+            const summary = summariesByDay.get(date);
+            const closed = summary?.food_log_complete === true;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "diary-week-day";
+            button.dataset.hasMeals = String(dayMeals.length > 0);
+            button.dataset.closed = String(closed);
+            button.setAttribute("role", "tab");
+            button.setAttribute("aria-selected", String(date === selectedDiaryDate));
+            button.disabled = date > today;
+            const label = document.createElement("span");
+            label.textContent = weekdayFormatter.format(new Date(`${date}T12:00:00Z`)).replace(/\.$/, "");
+            const dayNumber = document.createElement("b");
+            dayNumber.textContent = String(Number(date.slice(-2)));
+            button.append(label, dayNumber);
+            if (date <= today) button.addEventListener("click", () => {
+                selectedDiaryDate = date;
+                updateDiaryControls();
+                renderDiaryWeekDays();
+                renderSelectedDiaryDay();
+            });
+            diaryWeekDays.append(button);
+        }
+    }
+
+    function renderSelectedDiaryDay() {
+        const date = selectedDiaryDate;
+        const today = userLocalToday();
+        const meals = diaryHistoryWeek.filter((meal) => String(meal.eaten_date || "").slice(0, 10) === date);
+        const summary = diaryDateSummaries.get(date);
+        const isClosed = summary?.food_log_complete === true;
+        const state = document.getElementById("diary-day-state");
+        let stateText = languageText("diaryDayEmpty");
+        let stateName = "empty";
+        if (!diarySummaryAvailable) { stateText = languageText("diaryDayIncomplete"); stateName = "incomplete"; }
+        else if (isClosed) { stateText = languageText("diaryDayClosed"); stateName = "closed"; }
+        else if (meals.length) { stateText = languageText("diaryDayIncomplete"); stateName = "incomplete"; }
+        else if (date === today) { stateText = languageText("diaryDayOpen"); stateName = "empty"; }
+        if (state) { state.dataset.state = stateName; state.textContent = stateText; }
+        renderTodayMeals(meals, { readOnly: date !== today });
+        const totals = meals.reduce((result, meal) => ({
+            calories: result.calories + (finiteNumber(meal.calories) ?? 0),
+            protein: result.protein + (finiteNumber(meal.protein_g) ?? 0),
+            fat: result.fat + (finiteNumber(meal.fat_g) ?? 0),
+            carbs: result.carbs + (finiteNumber(meal.carbs_g) ?? 0)
+        }), { calories: 0, protein: 0, fat: 0, carbs: 0 });
+        const hasNutrition = meals.length > 0 || (isClosed && summary?.fasting_day === true);
+        setText("diary-day-calories", hasNutrition ? `${formatNumber(totals.calories)} kcal` : "—");
+        setText("diary-day-protein", hasNutrition ? `${formatMacro(totals.protein)} g` : "—");
+        setText("diary-day-fat", hasNutrition ? `${formatMacro(totals.fat)} g` : "—");
+        setText("diary-day-carbs", hasNutrition ? `${formatMacro(totals.carbs)} g` : "—");
+        setText("meals-message", isClosed ? languageText("diaryDayClosed") : meals.length ? languageText("diaryDayIncomplete") : languageText("diaryNoMeals"));
+        updateDiaryControls();
+    }
+
+    async function loadDiaryHistoryWeek() {
+        if (!client || !activeUserId) return;
+        const sequence = ++diaryHistorySequence;
+        const weekStart = mondayOfIsoDate(selectedDiaryDate);
+        const weekEnd = shiftIsoDate(weekStart, 6);
+        const throughDate = weekEnd > userLocalToday() ? userLocalToday() : weekEnd;
+        if (diaryDatePicker) diaryDatePicker.value = selectedDiaryDate;
+        if (diaryWeekDays) diaryWeekDays.setAttribute("aria-busy", "true");
+        setText("meals-message", languageText("diaryLoading"));
+        const [mealsResult, summaryResult] = await Promise.all([
+            client.rpc("get_meal_history", { p_start_date: weekStart, p_end_date: weekEnd }),
+            client.from("daily_summaries").select("summary_date,food_log_complete,fasting_day").gte("summary_date", weekStart).lte("summary_date", throughDate)
+        ]);
+        if (sequence !== diaryHistorySequence || !activeUserId) return;
+        if (diaryWeekDays) diaryWeekDays.removeAttribute("aria-busy");
+        if (mealsResult.error) {
+            diaryHistoryWeek = [];
+            diaryDateSummaries = new Map();
+            diarySummaryAvailable = false;
+            renderDiaryWeekDays();
+            renderSelectedDiaryDay();
+            setText("meals-message", languageText("diaryUnavailable"));
+            return;
+        }
+        diaryHistoryWeek = Array.isArray(mealsResult.data) ? mealsResult.data : [];
+        diarySummaryAvailable = !summaryResult.error;
+        diaryDateSummaries = new Map((summaryResult.error ? [] : Array.isArray(summaryResult.data) ? summaryResult.data : [])
+            .map((row) => [String(row.summary_date).slice(0, 10), row]));
+        renderDiaryWeekDays();
+        renderSelectedDiaryDay();
     }
 
     function mealPlanDay(dayIndex) {
@@ -4515,7 +5737,7 @@
         const logButton = planElement(
             "button",
             `meal-plan-log${eaten ? " complete" : ""}`,
-            mealPlanLoggingId === mealId ? "Dodawanie…" : eaten ? "✓ Dodano do dzisiaj" : "✓ Zjedzone — dodaj do dzisiaj"
+            mealPlanLoggingId === mealId ? "Dodawanie…" : eaten ? `✓ ${languageText("mealEaten")}` : languageText("mealAddToToday")
         );
         logButton.type = "button";
         logButton.dataset.logMeal = mealId;
@@ -4957,6 +6179,10 @@
 
     async function saveMealDraft() {
         if (!client || !activeUserId || !mealDraftItems.length || mealDraftBusy) return;
+        if (selectedDiaryDate !== userLocalToday()) {
+            setToolStatus("meal-draft-status", languageText("diaryReadOnly"), "error");
+            return;
+        }
         mealDraftBusy = true;
         renderMealDraft();
         setToolStatus("meal-draft-status", "Zapisuję posiłek w DEV…");
@@ -4985,6 +6211,7 @@
 
     async function deleteTodayMeal(mealId) {
         if (!client || !activeUserId || !mealId || mealDraftBusy) return;
+        if (selectedDiaryDate !== userLocalToday()) return;
         if (!window.confirm("Usunąć ten posiłek z dzisiejszego dziennika?")) return;
         mealDraftBusy = true;
         setText("meals-message", "Usuwam posiłek z dziennika DEV…");
@@ -5006,6 +6233,7 @@
 
     async function closeTodayFoodDay() {
         if (!client || !activeUserId || mealDraftBusy) return;
+        if (selectedDiaryDate !== userLocalToday()) return;
         if (!currentTodayMeals.length && !window.confirm("Nie zapisano dziś żadnego jedzenia. Czy był to celowy dzień postu?")) return;
         mealDraftBusy = true;
         if (closeFoodDayButton) {
@@ -5015,14 +6243,15 @@
         setText("meals-message", "Zamykam dzisiejszy dziennik DEV…");
         try {
             const { error } = await client.rpc("set_food_day_complete", { p_complete: true });
-            setText("meals-message", error ? friendlyDataError(error) : "Dzisiejszy dziennik został zamknięty w DEV.");
+            setText("meals-message", error ? friendlyDataError(error) : languageText("diaryClosed"));
+            if (!error) await loadDiaryHistoryWeek();
         } catch {
-            setText("meals-message", "Nie udało się zamknąć dzisiejszego dziennika DEV.");
+            setText("meals-message", languageText("diaryUnavailable"));
         } finally {
             mealDraftBusy = false;
             if (closeFoodDayButton) {
                 closeFoodDayButton.disabled = false;
-                closeFoodDayButton.textContent = "Zamknij dzisiejszy dziennik";
+                closeFoodDayButton.textContent = languageText("diaryClose");
             }
         }
     }
@@ -5358,9 +6587,10 @@
     function supportChatErrorMessage(error) {
         const code = String(error?.message || "");
         if (code === "authentication_required") return "Sesja wygasła. Zaloguj się ponownie.";
+        if (code === "premium_required") return languageText("supportChatLocked");
         if (code === "admin_required") return "To konto nie ma dostępu do skrzynki obsługi.";
         if (code === "invalid_message") return "Wiadomość musi mieć od 1 do 2000 znaków.";
-        return "Nie udało się połączyć z czatem DEV. Spróbuj ponownie za chwilę.";
+        return "Nie udało się połączyć z czatem. Spróbuj ponownie za chwilę.";
     }
 
     async function requestSupportChat(action, payload = {}) {
@@ -5455,7 +6685,10 @@
             console.warn("Support chat load failed", error?.message || "unknown_error");
             setText("support-chat-status", supportChatErrorMessage(error));
             renderSupportChatMessages([]);
-            supportChatForm.hidden = supportChatIsAdmin;
+            supportChatInbox.hidden = true;
+            supportChatForm.hidden = true;
+            supportChatConversationId = null;
+            supportChatSelectedConversation = null;
         } finally {
             if (sequence === supportChatLoadSequence && supportChatRefreshButton) {
                 supportChatRefreshButton.disabled = false;
@@ -5496,6 +6729,12 @@
         } catch (error) {
             console.warn("Support chat send failed", error?.message || "unknown_error");
             setText("support-chat-status", supportChatErrorMessage(error));
+            if (String(error?.message || "") === "premium_required") {
+                renderSupportChatMessages([]);
+                supportChatForm.hidden = true;
+                supportChatConversationId = null;
+                supportChatSelectedConversation = null;
+            }
         } finally {
             supportChatBusy = false;
             supportChatSendButton.disabled = false;
@@ -6305,6 +7544,10 @@
     }
 
     function updateClientPortalEntry() {
+        document.querySelectorAll('[data-route="client-portal"] span').forEach((element) => {
+            const copy = LANGUAGE_COPY[currentLanguage] || LANGUAGE_COPY.pl;
+            element.textContent = currentUserIsAdmin ? copy.routes.clients : copy.routes.myCoach;
+        });
         setText("profile-client-portal-title", currentUserIsAdmin ? languageText("clientsAdmin") : languageText("clientPanelTitle"));
         setText("profile-client-portal-subtitle", currentUserIsAdmin ? languageText("adminReportsSubtitle") : languageText("clientReportsSubtitle"));
         setText("profile-client-portal-tagline", languageText("individualCoaching"));
@@ -6336,6 +7579,7 @@
     function clientPortalDietLabel(value) {
         if (value === "keto") return "KETO";
         if (value === "low_carb") return "LOW CARB";
+        if (value === "balance_sport_pro") return "BALANCE SPORT PRO";
         if (value === "balance" || value === "balanced") return "BALANCE";
         return "—";
     }
@@ -6460,7 +7704,7 @@
         const field = (label, name, value, min, max, step = "0.1") => `<label class="client-portal-field">${languageText(label)}<input name="${name}" type="number" min="${min}" max="${max}" step="${step}" value="${value == null ? "" : clientPortalEscape(value)}" ${name === "weight_kg" ? "required" : ""}></label>`;
         return `<form class="client-portal-admin-form client-portal-admin-report-edit" data-client-portal-admin-form="edit-report" data-report-id="${clientPortalEscape(report.id)}">
             <h3>${languageText("adminReportEditTitle")}</h3>
-            <label class="client-portal-field">${languageText("dietLabel")}<select name="diet_type"><option value="keto" ${report.diet_type === "keto" ? "selected" : ""}>KETO</option><option value="low_carb" ${report.diet_type === "low_carb" ? "selected" : ""}>LOW CARB</option><option value="balance" ${["balance", "balanced"].includes(report.diet_type) ? "selected" : ""}>BALANCE</option></select></label>
+            <label class="client-portal-field">${languageText("dietLabel")}<select name="diet_type"><option value="keto" ${report.diet_type === "keto" ? "selected" : ""}>KETO</option><option value="low_carb" ${report.diet_type === "low_carb" ? "selected" : ""}>LOW CARB</option><option value="balance" ${["balance", "balanced"].includes(report.diet_type) ? "selected" : ""}>BALANCE</option><option value="balance_sport_pro" ${report.diet_type === "balance_sport_pro" ? "selected" : ""}>BALANCE SPORT PRO</option></select></label>
             ${field("weightLabel", "weight_kg", report.weight_kg, 35, 350)}
             <div class="client-portal-admin-plan-fields">${field("waistLabel", "waist_cm", report.waist_cm, 20, 300)}${field("hipsLabel", "hips_cm", report.hips_cm, 20, 300)}${field("chestLabel", "chest_cm", report.chest_cm, 20, 300)}${field("armLabel", "arm_cm", report.arm_cm, 10, 150)}${field("thighLabel", "thigh_cm", report.thigh_cm, 20, 200)}</div>
             <div class="client-portal-admin-plan-fields">${field("wellbeingLabel", "wellbeing_score", report.wellbeing_score, 1, 10, "1")}${field("energyLabel", "energy_score", report.energy_score, 1, 10, "1")}${field("strengthLabel", "strength_score", report.strength_score, 1, 10, "1")}</div>
@@ -6757,6 +8001,7 @@
                     <label><input type="radio" name="diet_type" value="keto"><span>KETO</span></label>
                     <label><input type="radio" name="diet_type" value="low_carb"><span>LOW CARB</span></label>
                     <label><input type="radio" name="diet_type" value="balance" checked><span>BALANCE</span></label>
+                    <label><input type="radio" name="diet_type" value="balance_sport_pro"><span>BALANCE SPORT PRO</span></label>
                 </fieldset>
                 <label class="client-portal-field">${languageText("weightLabel")} *<input name="weight_kg" type="text" inputmode="decimal" maxlength="7" placeholder="${languageText("weightExample")}" required></label>
                 <fieldset class="client-portal-measure-fields"><legend>${languageText("optionalMeasurements")}</legend>
@@ -7187,6 +8432,24 @@
         }
     }
 
+    async function loadUserWeightHistory(userId) {
+        const pageSize = 1000;
+        const maxRows = 10000;
+        const rows = [];
+        for (let offset = 0; offset < maxRows; offset += pageSize) {
+            const result = await client.from("weight_logs").select("id,weight_kg,measured_at,source")
+                .eq("user_id", userId)
+                .order("measured_at", { ascending: false })
+                .order("id", { ascending: true })
+                .range(offset, Math.min(offset + pageSize, maxRows) - 1);
+            if (result.error) return { data: null, error: result.error };
+            const page = Array.isArray(result.data) ? result.data : [];
+            rows.push(...page);
+            if (page.length < pageSize) return { data: rows, error: null };
+        }
+        return { data: rows, error: null };
+    }
+
     async function loadAccountData(user) {
         const sequence = ++dataLoadSequence;
         const preferredRoute = window.location.hash.slice(1) || "home";
@@ -7244,8 +8507,7 @@
                 client.from("weekly_checkins").select("period_end").eq("user_id", user.id)
                     .order("period_end", { ascending: false }).limit(1).maybeSingle(),
                 client.rpc("get_weekly_progress_report"),
-                client.from("weight_logs").select("id,weight_kg,measured_at,source").eq("user_id", user.id)
-                    .order("measured_at", { ascending: false }).limit(12),
+                loadUserWeightHistory(user.id),
                 client.from("daily_summaries").select("summary_date,steps,steps_recorded_at,water_ml,wellbeing_score")
                     .eq("user_id", user.id).order("summary_date", { ascending: false }).limit(30),
                 client.rpc("get_today_meals"),
@@ -7323,6 +8585,10 @@
             firstPlanDate: firstPlanResult.error ? null : firstPlanResult.data?.effective_from?.slice(0, 10) || null,
             latestCheckIn: checkInResult.error ? null : checkInResult.data
         };
+        if (diaryUserId !== user.id) {
+            diaryUserId = user.id;
+            selectedDiaryDate = userLocalToday();
+        }
 
         currentNutritionPlan = planResult.error ? null : planResult.data;
         currentPremiumSnapshot = premiumResult.error ? null : premiumResult.data;
@@ -7399,6 +8665,10 @@
         );
         if (activeProgressDestination) renderProgressDestination(activeProgressDestination);
         else setProgressSection(activeProgressSection);
+        if (currentAppRoute === "meals" && activeMealsView === "diary") {
+            updateDiaryControls();
+            void loadDiaryHistoryWeek();
+        }
         renderProfileAccess(
             currentPremiumSnapshot,
             dashboardResult.error ? null : dashboardResult.data,
@@ -7451,6 +8721,15 @@
         if (profileResetResult) profileResetResult.textContent = "";
         activeProgressSection = "hub";
         activeProgressDestination = null;
+        closeShortcutDrawer({ restoreFocus: false });
+        if (shortcutHandle) shortcutHandle.hidden = true;
+        clearBodyScanPhotos();
+        clearMealPhotoState();
+        selectedDiaryDate = localToday();
+        diaryHistoryWeek = [];
+        diaryDateSummaries = new Map();
+        diarySummaryAvailable = true;
+        diaryUserId = null;
         activeProfileSetupStep = 0;
         setProfileSetupStep(0);
         currentProgressData = { profile: null, daily: [], weights: [], measurements: [], event: null, firstPlanDate: null, latestCheckIn: null };
@@ -7474,6 +8753,7 @@
         renderUser(user);
         authView.hidden = true;
         appView.hidden = false;
+        if (shortcutHandle) shortcutHandle.hidden = false;
         if (shouldLoadData) {
             void loadAccountData(user);
         }
@@ -7491,25 +8771,35 @@
     }
 
     function navigateTo(route, updateHash = true) {
-        let requestedRoute = route === "community" ? "progress" : route;
+        const requestedPath = String(route || "home").replace(/^#/, "");
+        const isDiaryRoute = requestedPath === "meals/diary";
+        const isBodyScanRoute = requestedPath === "progress/body-scan";
+        const isSupportRoute = requestedPath === "support-chat";
+        let requestedRoute = isSupportRoute ? "coach" : requestedPath === "community" ? "progress" : requestedPath.split("/")[0];
+        if (currentAppRoute === "progress" && activeProgressDestination === "body-scan" && requestedPath !== "progress/body-scan") clearBodyScanPhotos();
         const profileGateActive = profileBootstrapState === "checking" || profileBootstrapState === "error" || profileSetupRequired;
         if (profileGateActive && requestedRoute !== "profile") requestedRoute = "profile";
-        if (route === "community") setProgressSection("community");
-        else if (requestedRoute === "progress") setProgressSection("hub");
+        if (requestedPath === "community") setProgressSection("community");
+        else if (requestedPath === "progress/challenges") setProgressSection("challenges");
+        else if (requestedPath === "progress/community") setProgressSection("community");
+        else if (requestedPath === "progress/przemala") setProgressSection("przemala");
+        else if (requestedRoute === "progress" && !isBodyScanRoute) setProgressSection("hub");
         const safeRoute = Object.hasOwn(routeLabels, requestedRoute) ? requestedRoute : "home";
+        if (currentAppRoute === "meals" && safeRoute !== "meals") clearMealPhotoState();
+        if (safeRoute === "coach") activeCoachSection = isSupportRoute ? "support" : "coach";
         const enteringCoach = safeRoute === "coach" && currentAppRoute !== "coach";
         const enteringClientPortal = safeRoute === "client-portal" && currentAppRoute !== "client-portal";
-        if (enteringCoach) {
-            activeCoachSection = "coach";
-            beginNewCoachChat();
+        if (safeRoute === "coach") {
+            if (enteringCoach && !isSupportRoute) beginNewCoachChat();
             document.querySelectorAll("[data-coach-section]").forEach((item) => {
-                const selected = item.dataset.coachSection === "coach";
+                const selected = item.dataset.coachSection === activeCoachSection;
                 item.classList.toggle("active", selected);
                 item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected ? 0 : -1;
             });
-            if (coachAiPanel) coachAiPanel.hidden = false;
-            if (supportChatPanel) supportChatPanel.hidden = true;
-            if (coachHeading) coachHeading.textContent = "AI Coach";
+            if (coachAiPanel) coachAiPanel.hidden = activeCoachSection !== "coach";
+            if (supportChatPanel) supportChatPanel.hidden = activeCoachSection !== "support";
+            if (coachHeading) coachHeading.textContent = activeCoachSection === "support" ? languageText("supportChat") : languageText("routes").coach;
         }
         if (currentAppRoute && safeRoute !== currentAppRoute && updateHash) appRouteHistory.push(currentAppRoute);
         currentAppRoute = safeRoute;
@@ -7517,6 +8807,7 @@
         appShell?.classList.toggle("meals-route-active", safeRoute === "meals");
         appShell?.classList.toggle("fridge-route-active", safeRoute === "fridge");
         appShell?.classList.toggle("coach-route-active", safeRoute === "coach");
+        appShell?.classList.toggle("training-route-active", safeRoute === "training");
         appShell?.classList.toggle("progress-route-active", safeRoute === "progress");
         appShell?.classList.toggle("client-portal-route-active", safeRoute === "client-portal");
         document.querySelectorAll(".route-page").forEach((page) => {
@@ -7534,12 +8825,21 @@
         }
         const pageTitle = safeRoute === "coach" && activeCoachSection === "support"
             ? languageText("supportChat")
-            : safeRoute === "client-portal" && !currentUserIsAdmin
-                ? languageText("clientPanel")
+            : safeRoute === "client-portal"
+                ? (LANGUAGE_COPY[currentLanguage] || LANGUAGE_COPY.pl).routes[currentUserIsAdmin ? "clients" : "myCoach"]
             : routeLabels[safeRoute];
         routeTitle.textContent = pageTitle;
         document.title = `${pageTitle} — Project Weight Drop`;
-        if (updateHash) window.history.replaceState(null, "", `#${safeRoute}`);
+        if (updateHash) {
+            const targetHash = `#${requestedPath}`;
+            if (["support-chat", "meals/diary", "progress/body-scan", "progress/challenges", "progress/przemala", "progress/community"].includes(requestedPath)) {
+                if (window.location.hash !== targetHash) window.history.pushState({ pwdRoute: requestedPath }, "", targetHash);
+            } else window.history.replaceState({ pwdRoute: requestedPath }, "", targetHash);
+        }
+        if (safeRoute === "meals") {
+            setMealsView(isDiaryRoute ? "diary" : "plan", { updateHash: false, scroll: false });
+        }
+        if (safeRoute === "progress" && isBodyScanRoute) renderProgressDestination("body-scan");
         if (safeRoute === "coach" && activeCoachSection === "support") {
             void loadSupportChat({ preserveScroll: true });
             startSupportChatRefresh();
@@ -7550,14 +8850,33 @@
             clientPortalSelectedMember = null;
             clientPortalSuccess = null;
             void loadClientPortalData();
+            window.PWD_TRAINING_WEB?.onClientPortal();
         }
+        window.PWD_TRAINING_WEB?.onNavigate(safeRoute);
         window.scrollTo({ top: 0, behavior: "auto" });
         document.querySelector(".app-workspace")?.scrollTo({ top: 0, behavior: "auto" });
+        updateActiveShortcut();
     }
 
     function goBackOneRoute() {
         if (profileBootstrapState === "checking" || profileBootstrapState === "error" || profileSetupRequired) {
             navigateTo("profile");
+            return;
+        }
+        if (currentAppRoute === "coach" && activeCoachSection === "support") {
+            navigateTo("coach");
+            return;
+        }
+        if (currentAppRoute === "meals" && activeMealsView === "diary") {
+            navigateTo("meals");
+            return;
+        }
+        if (currentAppRoute === "progress" && activeProgressDestination === "body-scan") {
+            navigateTo("progress");
+            return;
+        }
+        if (currentAppRoute === "progress" && activeProgressSection !== "hub") {
+            navigateTo("progress");
             return;
         }
         if (currentAppRoute === "progress" && activeProgressDestination) {
@@ -7611,7 +8930,9 @@
                 persistSession: true,
                 autoRefreshToken: true,
                 detectSessionInUrl: false,
-                storageKey: "project-weight-drop-web-prod-auth"
+                storageKey: config.environment === "DEV"
+                    ? `project-weight-drop-web-dev-auth-${REQUIRED_PROJECT_REF}`
+                    : "project-weight-drop-web-prod-auth"
             }
         });
 
@@ -7817,26 +9138,7 @@
     document.querySelectorAll("[data-coach-section]").forEach((button) => {
         button.addEventListener("click", () => {
             const isCoach = button.dataset.coachSection === "coach";
-            activeCoachSection = isCoach ? "coach" : "support";
-            document.querySelectorAll("[data-coach-section]").forEach((item) => {
-                const selected = item === button;
-                item.classList.toggle("active", selected);
-                item.setAttribute("aria-selected", String(selected));
-            });
-            coachAiPanel.hidden = !isCoach;
-            supportChatPanel.hidden = isCoach;
-            coachHeading.textContent = isCoach ? "AI Coach" : "Czat z Przemalą";
-            if (currentAppRoute === "coach") {
-                routeTitle.textContent = coachHeading.textContent;
-                document.title = `${coachHeading.textContent} — Project Weight Drop`;
-            }
-            if (isCoach) {
-                stopSupportChatRefresh();
-                beginNewCoachChat();
-            } else {
-                void loadSupportChat();
-                startSupportChatRefresh();
-            }
+            navigateTo(isCoach ? "coach" : "support-chat");
         });
     });
 
@@ -7871,7 +9173,10 @@
     document.querySelectorAll("[data-progress-section-button]").forEach((button) => {
         button.addEventListener("click", () => setProgressSection(button.dataset.progressSectionButton));
     });
-    document.getElementById("progress-detail-back")?.addEventListener("click", () => setProgressSection(activeProgressSection));
+    document.getElementById("progress-detail-back")?.addEventListener("click", () => {
+        if (activeProgressDestination === "body-scan") navigateTo("progress");
+        else setProgressSection(activeProgressSection);
+    });
     progressDetailEntryForm?.addEventListener("submit", (event) => void saveProgressEntry(event));
     progressDetailEntryForm?.addEventListener("click", (event) => {
         if (event.target.closest("[data-progress-event-delete]")) void deleteProgressEvent();
@@ -7881,6 +9186,11 @@
         if (!filter) return;
         checkInHistoryDays = Number(filter.dataset.checkinHistoryDays) === 30 ? 30 : 7;
         if (activeProgressDestination === "check-in") renderProgressDestination("check-in");
+    });
+    document.getElementById("progress-detail-chart")?.addEventListener("change", (event) => {
+        if (event.target.id !== "weight-chart-range") return;
+        activeWeightChartRange = Number(event.target.value) === 0 ? 0 : 30;
+        if (activeProgressDestination === "weight") renderProgressDestination("weight");
     });
     document.querySelectorAll("[data-challenge-view]").forEach((button) => {
         button.addEventListener("click", () => challengeTab(button.dataset.challengeView));
@@ -8047,6 +9357,24 @@
     document.querySelectorAll("[data-meals-view]").forEach((button) => {
         button.addEventListener("click", () => setMealsView(button.dataset.mealsView));
     });
+    diaryDatePicker?.addEventListener("change", () => {
+        const today = userLocalToday();
+        const selected = String(diaryDatePicker.value || today);
+        selectedDiaryDate = selected > today ? today : selected;
+        updateDiaryControls();
+        void loadDiaryHistoryWeek();
+    });
+    diaryWeekPrevious?.addEventListener("click", () => {
+        selectedDiaryDate = shiftIsoDate(selectedDiaryDate, -7);
+        updateDiaryControls();
+        void loadDiaryHistoryWeek();
+    });
+    diaryWeekNext?.addEventListener("click", () => {
+        const next = shiftIsoDate(selectedDiaryDate, 7);
+        selectedDiaryDate = next > userLocalToday() ? userLocalToday() : next;
+        updateDiaryControls();
+        void loadDiaryHistoryWeek();
+    });
     document.querySelectorAll("[data-open-meals-diary]").forEach((button) => {
         button.addEventListener("click", () => setMealsView("diary"));
     });
@@ -8060,6 +9388,34 @@
             });
         });
     });
+    mealPhotoOpenCameraButton?.addEventListener("click", () => void openMealPhotoCamera());
+    mealPhotoOpenGalleryButton?.addEventListener("click", () => {
+        if (mealPhotoBusy || mealPhotoSaving || !mealPhotoWritableToday()) return;
+        if (mealPhotoFileInput) { mealPhotoFileInput.value = ""; mealPhotoFileInput.click(); }
+    });
+    mealPhotoFileInput?.addEventListener("change", () => void prepareMealPhoto(mealPhotoFileInput.files?.[0]));
+    mealPhotoCaptureButton?.addEventListener("click", captureMealPhoto);
+    mealPhotoCameraCancelButton?.addEventListener("click", () => { stopMealPhotoCamera(); setToolStatus("meal-photo-status", ""); });
+    mealPhotoRemoveButton?.addEventListener("click", () => clearMealPhotoState());
+    mealPhotoConsent?.addEventListener("change", updateMealPhotoControls);
+    mealPhotoAnalyzeButton?.addEventListener("click", () => void analyzeMealPhoto());
+    mealPhotoReviewList?.addEventListener("input", (event) => {
+        const nameIndex = event.target.dataset.mealPhotoName;
+        const gramsIndex = event.target.dataset.mealPhotoGrams;
+        if (nameIndex !== undefined) mealPhotoEstimate[Number(nameIndex)].name = event.target.value;
+        if (gramsIndex !== undefined) mealPhotoEstimate[Number(gramsIndex)].grams = event.target.value;
+        renderMealPhotoTotals();
+    });
+    mealPhotoReviewList?.addEventListener("click", (event) => {
+        const remove = event.target.closest("[data-meal-photo-remove]");
+        if (!remove || mealPhotoSaving) return;
+        mealPhotoEstimate.splice(Number(remove.dataset.mealPhotoRemove), 1);
+        renderMealPhotoReview();
+    });
+    mealPhotoReviewSaveButton?.addEventListener("click", () => void saveAiEstimatedMeal());
+    [mealPhotoReviewCancelButton, mealPhotoReviewCloseButton].forEach((button) => button?.addEventListener("click", () => clearMealPhotoState()));
+    mealPhotoReviewDialog?.addEventListener("cancel", (event) => { event.preventDefault(); if (!mealPhotoSaving) clearMealPhotoState(); });
+    mealPhotoReviewDialog?.addEventListener("click", (event) => { if (event.target === mealPhotoReviewDialog && !mealPhotoSaving) clearMealPhotoState(); });
     mealGramsForm?.addEventListener("submit", (event) => {
         event.preventDefault();
         const grams = finiteNumber(mealGramsValue?.value);
@@ -8079,6 +9435,20 @@
     });
     saveMealDraftButton?.addEventListener("click", () => void saveMealDraft());
     closeFoodDayButton?.addEventListener("click", () => void closeTodayFoodDay());
+    bodyScanFileInput?.addEventListener("change", () => void processBodyScanFile(bodyScanFileInput.files?.[0], bodyScanPendingAngle));
+    bodyScanCaptureButton?.addEventListener("click", captureBodyScanPhoto);
+    bodyScanCameraCancelButton?.addEventListener("click", () => { stopBodyScanCamera(); setText("body-scan-status", ""); });
+    bodyScanClearButton?.addEventListener("click", () => { clearBodyScanPhotos(); setText("body-scan-status", ""); });
+    bodyScanConsent?.addEventListener("change", renderBodyScanPhotoSlots);
+    bodyScanAnalyzeButton?.addEventListener("click", () => void analyzeBodyScan());
+    shortcutHandle?.addEventListener("click", () => shortcutDrawer?.classList.contains("open")
+        ? closeShortcutDrawer()
+        : openShortcutDrawer());
+    shortcutScrim?.addEventListener("click", () => closeShortcutDrawer());
+    shortcutDrawer?.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-shortcut]");
+        if (button) activateShortcut(button.dataset.shortcut);
+    });
 
     document.querySelectorAll("[data-coach-prompt]").forEach((button) => {
         button.addEventListener("click", () => {
@@ -8207,6 +9577,21 @@
         if (event.target === profileResetModal) closeProfileReset();
     });
     document.addEventListener("keydown", (event) => {
+        if (shortcutDrawer?.classList.contains("open")) {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeShortcutDrawer();
+                return;
+            }
+            if (event.key === "Tab") {
+                const focusable = [...shortcutDrawer.querySelectorAll("button:not([disabled])")];
+                if (focusable.length) {
+                    const first = focusable[0], last = focusable.at(-1);
+                    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+                }
+            }
+        }
         if (event.key === "Escape" && !managedMondayModal?.hidden) {
             closeManagedMondayNotice();
             return;
@@ -8223,8 +9608,15 @@
         if (event.key === "Escape" && !deleteAccountModal?.hidden) closeDeleteAccount();
         if (event.key === "Escape" && !profileCompletionModal?.hidden) closeProfileCompletionOffer();
     });
+    window.addEventListener("popstate", (event) => {
+        if (!shortcutHistoryEntry) return;
+        if (event.state?.pwdShortcutOpen !== true) closeShortcutDrawer({ restoreFocus: true, clearHistory: false });
+    });
     window.addEventListener("hashchange", () => {
-        if (!appView.hidden) navigateTo(window.location.hash.slice(1), false);
+        if (!appView.hidden) {
+            closeShortcutDrawer({ restoreFocus: false, clearHistory: false });
+            navigateTo(window.location.hash.slice(1), false);
+        }
     });
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") {
