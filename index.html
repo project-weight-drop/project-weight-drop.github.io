@@ -117,6 +117,13 @@
 @media(max-width:600px){#kontakt .contact-panel{grid-template-columns:minmax(0,1fr);padding:20px}#kontakt .contact-copy h2{font-size:clamp(1.85rem,7vw,2.45rem)}}
 @media(max-width:520px){#onas .team-grid{grid-template-columns:minmax(0,1fr)}#onas .team-photo{aspect-ratio:1.65}#onas .team-copy{padding:16px 10px 12px}}
 @media(max-width:360px){#kontakt .contact-panel{padding:16px}#kontakt .contact-actions{gap:8px}#kontakt .contact-web .web-app-badge-mark{flex-basis:36px;width:36px;height:36px}#kontakt .contact-web .web-app-badge-copy{gap:2px}}
+</style><style>
+#onas .team-photo{background:#080b09}
+#onas .team-photo:before{content:"";position:absolute;inset:-10px;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;filter:blur(16px) brightness(.42) saturate(.82);transform:scale(1.06)}
+#onas #portrait-diet:before{background-image:url("assets/przemala.webp")}
+#onas #portrait-gym:before{background-image:url("assets/lukasz.webp")}
+#onas .team-photo img{position:relative;z-index:1;object-fit:contain;object-position:center;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+#onas .team-icon{z-index:2}
 </style></head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
