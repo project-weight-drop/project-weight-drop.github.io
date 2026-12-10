@@ -1044,13 +1044,26 @@
                         </div>
                         <div class="profile-setup-step" data-profile-setup-step="2" hidden>
                             <fieldset><legend>Styl żywienia</legend><div class="profile-setup-grid">
-                                <label>Dieta<select id="setup-diet" required><option value="keto">KETO</option><option value="low_carb">LOW CARB</option><option value="balanced">BALANCE</option><option value="balance_sport">BALANCE SPORT</option><option value="balance_sport_pro">BALANCE SPORT PRO</option><option value="low_gi">NISKI IG</option></select></label>
+                                <label>Dieta<select id="setup-diet" required><option value="keto">KETO</option><option value="low_carb">LOW CARB</option><option value="balanced">Zbilansowana</option><option value="balance_sport">BALANCE SPORT</option><option value="balance_sport_pro">BALANCE SPORT PRO</option><option value="low_gi">NISKI IG</option></select></label>
                             </div></fieldset>
                         </div>
                         <div class="profile-setup-step" data-profile-setup-step="3" hidden>
                             <fieldset><legend>Codzienna aktywność</legend><div class="profile-setup-grid">
                                 <label>Poziom aktywności<select id="setup-activity" required><option value="very_low">Bardzo niska</option><option value="low">Niska</option><option value="light">Lekka</option><option value="moderate" selected>Średnia</option><option value="high">Wysoka</option><option value="very_high">Bardzo wysoka</option></select></label>
-                            </div></fieldset>
+                            </div>
+                            <details class="profile-activity-help">
+                                <summary>Jak wybrać poziom aktywności?</summary>
+                                <p>To orientacyjny poziom codziennej aktywności używany jako punkt startowy do obliczeń. Wybierz opis pasujący do Twojego zwykłego tygodnia.</p>
+                                <ul>
+                                    <li><strong>Bardzo niska · PAL 1,20</strong> — praca siedząca, bardzo mało ruchu w ciągu dnia, brak regularnych treningów.</li>
+                                    <li><strong>Niska · PAL 1,30</strong> — mało ruchu, krótkie spacery, sporadyczna aktywność.</li>
+                                    <li><strong>Lekka · PAL 1,40</strong> — trochę ruchu na co dzień, regularne spacery lub lekkie treningi kilka razy w tygodniu.</li>
+                                    <li><strong>Średnia · PAL 1,50</strong> — regularna aktywność, więcej chodzenia, treningi kilka razy w tygodniu.</li>
+                                    <li><strong>Wysoka · PAL 1,60</strong> — dużo ruchu w ciągu dnia, aktywna praca albo częste treningi.</li>
+                                    <li><strong>Bardzo wysoka · PAL 1,70</strong> — bardzo aktywny tryb życia, ciężka praca fizyczna lub intensywne treningi prawie codziennie.</li>
+                                </ul>
+                            </details>
+                            </fieldset>
                         </div>
                         <div class="profile-setup-step" data-profile-setup-step="4" hidden>
                             <fieldset><legend>Ruch i trening</legend><div class="profile-setup-grid">

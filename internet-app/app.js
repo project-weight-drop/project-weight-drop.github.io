@@ -1052,15 +1052,18 @@
         "setup-diet": [
             { value: "keto", label: "KETO", description: "Niski cel węglowodanów" },
             { value: "low_carb", label: "LOW CARB", description: "Mniej węglowodanów bez ścisłego Keto" },
-            { value: "balanced", label: "BALANCE", description: "Zbilansowany rozkład makroskładników" }
+            { value: "balanced", label: "Zbilansowana", description: "Zbilansowany rozkład makroskładników" },
+            { value: "balance_sport", label: "Balance Sport", description: "2 g białka/kg · 0,8 g tłuszczu/kg · reszta węglowodany" },
+            { value: "balance_sport_pro", label: "Balance Sport Pro", description: "2,6 g białka/kg · 0,8 g tłuszczu/kg · reszta węglowodany" },
+            { value: "low_gi", label: "Niski IG", description: "Dieta o niskim indeksie glikemicznym" }
         ],
         "setup-activity": [
-            { value: "very_low", label: "Bardzo niska", description: "Praca siedząca, bardzo mało ruchu" },
-            { value: "low", label: "Niska", description: "Mało ruchu, krótkie spacery" },
-            { value: "light", label: "Lekka", description: "Regularne spacery lub lekkie treningi" },
-            { value: "moderate", label: "Średnia", description: "Regularna aktywność i treningi kilka razy w tygodniu" },
-            { value: "high", label: "Wysoka", description: "Aktywna praca albo częste treningi" },
-            { value: "very_high", label: "Bardzo wysoka", description: "Ciężka praca lub intensywne treningi prawie codziennie" }
+            { value: "very_low", label: "Bardzo niska", description: "Praca siedząca, mało ruchu", badge: "PAL 1,20" },
+            { value: "low", label: "Niska", description: "Mało ruchu, krótkie spacery", badge: "PAL 1,30" },
+            { value: "light", label: "Lekka", description: "Spacery lub lekkie treningi", badge: "PAL 1,40" },
+            { value: "moderate", label: "Średnia", description: "Regularny ruch i treningi", badge: "PAL 1,50" },
+            { value: "high", label: "Wysoka", description: "Aktywna praca lub częste treningi", badge: "PAL 1,60" },
+            { value: "very_high", label: "Bardzo wysoka", description: "Ciężka praca lub intensywne treningi", badge: "PAL 1,70" }
         ],
         "setup-strength-days": Array.from({ length: 8 }, (_, value) => ({ value: String(value), label: String(value), description: value === 1 ? "dzień / tydzień" : "dni / tydzień" })),
         "setup-meals": [2, 3, 4, 5].map((value) => ({ value: String(value), label: String(value), description: value === 1 ? "posiłek dziennie" : "posiłki dziennie" })),
@@ -3317,6 +3320,12 @@
                 const title = document.createElement("strong");
                 title.textContent = choice.label;
                 button.append(title);
+                if (choice.badge) {
+                    const badge = document.createElement("span");
+                    badge.className = "profile-setup-option-badge";
+                    badge.textContent = choice.badge;
+                    button.append(badge);
+                }
                 if (choice.description) {
                     const detail = document.createElement("small");
                     detail.textContent = choice.description;

@@ -1656,12 +1656,22 @@ body.modal-open { overflow: hidden; }
 .profile-setup-options[data-profile-choice-for="setup-goal-type"], .profile-setup-options[data-profile-choice-for="setup-diet"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .profile-setup-options[data-profile-choice-for="setup-sex"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .profile-setup-options[data-profile-choice-for="setup-meals"], .profile-setup-options[data-profile-choice-for="setup-strength-days"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.profile-setup-option { min-width: 0; min-height: 48px; display: grid; align-content: center; justify-items: start; gap: 5px; border: 1px solid rgba(255,255,255,.19); border-radius: 8px; padding: 10px 12px; background: rgba(20,20,20,.9); color: #eee; cursor: pointer; text-align: left; transition: border-color .18s, background .18s, transform .18s; }
+.profile-setup-option { position: relative; min-width: 0; min-height: 48px; display: grid; align-content: center; justify-items: start; gap: 5px; border: 1px solid rgba(255,255,255,.19); border-radius: 8px; padding: 10px 12px; background: rgba(20,20,20,.9); color: #eee; cursor: pointer; text-align: left; transition: border-color .18s, background .18s, transform .18s; }
 .profile-setup-option:hover { border-color: rgba(255,106,0,.7); transform: translateY(-1px); }
 .profile-setup-option[aria-checked="true"] { border-color: var(--orange); background: linear-gradient(140deg, rgba(255,106,0,.96), rgba(219,77,0,.92)); color: #111; box-shadow: 0 5px 16px rgba(255,106,0,.15); }
 .profile-setup-option strong { font-size: 12px; line-height: 1.35; }
 .profile-setup-option small { color: inherit; opacity: .78; font-size: 9px; line-height: 1.4; }
-.profile-setup-options[data-profile-choice-for="setup-activity"] .profile-setup-option { min-height: 68px; }
+.profile-setup-option-badge { position: absolute; top: 9px; right: 10px; border: 1px solid currentColor; border-radius: 999px; padding: 3px 6px; color: var(--orange); font-size: 8px; font-weight: 900; letter-spacing: .04em; }
+.profile-setup-option[aria-checked="true"] .profile-setup-option-badge { color: #17110b; }
+.profile-setup-options[data-profile-choice-for="setup-activity"] .profile-setup-option { min-height: 72px; padding-right: 76px; }
+.profile-setup-options[data-profile-choice-for="setup-activity"] .profile-setup-option strong { font-size: 13px; }
+.profile-setup-options[data-profile-choice-for="setup-activity"] .profile-setup-option small { font-size: 10px; line-height: 1.45; }
+.profile-activity-help { margin-top: 12px; border: 1px solid rgba(255,106,0,.28); border-radius: 8px; padding: 10px 12px; background: rgba(255,106,0,.045); }
+.profile-activity-help summary { color: #ff9a55; font-size: 11px; font-weight: 800; cursor: pointer; }
+.profile-activity-help p, .profile-activity-help li { color: #bdbdbd; font-size: 10px; line-height: 1.55; }
+.profile-activity-help p { margin: 9px 0 6px; }
+.profile-activity-help ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
+.profile-activity-help li strong { color: #eee; }
 .profile-setup-options[data-profile-choice-for="setup-main-challenge"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .profile-setup-review { padding: 17px; border: 1px solid rgba(255,106,0,.35); border-radius: 10px; background: rgba(12,12,12,.82); }
 .profile-setup-review .eyebrow { margin: 0 0 5px; color: var(--orange); font-size: 9px; font-weight: 900; letter-spacing: .14em; }
@@ -1732,7 +1742,7 @@ body.modal-open { overflow: hidden; }
     .profile-setup-intro { margin: 22px 0 18px; }
     .profile-setup-step fieldset { padding: 14px 12px; }
     .profile-setup-options[data-profile-choice-for="setup-goal-type"], .profile-setup-options[data-profile-choice-for="setup-diet"], .profile-setup-options[data-profile-choice-for="setup-activity"], .profile-setup-options[data-profile-choice-for="setup-main-challenge"] { grid-template-columns: 1fr; }
-    .profile-setup-options[data-profile-choice-for="setup-activity"] .profile-setup-option { min-height: 52px; }
+    .profile-setup-options[data-profile-choice-for="setup-activity"] .profile-setup-option { min-height: 66px; padding: 11px 78px 11px 12px; }
     .profile-setup-options[data-profile-choice-for="setup-strength-days"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .profile-setup-navigation { margin: 0 -4px; padding: 10px 4px; }
     .profile-setup-navigation button { min-width: 0; flex: 1; }
