@@ -2,23 +2,25 @@
 <html lang="pl" translate="no">
 <head>
     <meta charset="utf-8">
-    <script src="./desktop-viewport.js?v=web-parity-20261208"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="google" content="notranslate">
     <title>Project Weight Drop — aplikacja internetowa</title>
     <meta name="description" content="Zaloguj się do aplikacji internetowej Project Weight Drop i korzystaj ze swojego planu oraz zapisanych postępów.">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="theme-color" content="#101010">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob: https://otffqsoiqbscdvgnrrpb.supabase.co; connect-src 'self' https://otffqsoiqbscdvgnrrpb.supabase.co wss://otffqsoiqbscdvgnrrpb.supabase.co">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob: https://otffqsoiqbscdvgnrrpb.supabase.co; connect-src 'self' https://otffqsoiqbscdvgnrrpb.supabase.co wss://otffqsoiqbscdvgnrrpb.supabase.co https://fitnessvolt.com">
     <link rel="icon" href="/brand-logo.png" type="image/png">
     <link rel="preload" href="./assets/android-home-background.jpg" as="image">
-    <link rel="stylesheet" href="./styles.css?v=web-parity-20261208-v3">
-    <link rel="stylesheet" href="./training.css?v=web-parity-20261208-v3">
+    <link rel="stylesheet" href="./styles.css?v=web-full-parity-20261210-v51">
+    <link rel="stylesheet" href="./training.css?v=web-full-parity-20261210-v60">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js" defer></script>
     <script src="./config.js?v=20261006-prod-cutover" defer></script>
-    <script src="./i18n.js?v=20261026-trial-pro-parity-v1" defer></script>
-    <script src="./training.js?v=web-parity-20261208-v3" defer></script>
-    <script src="./app.js?v=web-parity-20261208-v3" defer></script>
+    <script src="./i18n.js?v=web-full-parity-20261210-v44" defer></script>
+    <script src="./training-media.js?v=web-full-parity-20261210-v56" defer></script>
+    <script src="./training.js?v=web-full-parity-20261210-v62" defer></script>
+    <script src="./training-intake.js?v=web-full-parity-20261210-v43" defer></script>
+    <script src="./app.js?v=web-full-parity-20261210-v54" defer></script>
 </head>
 <body>
 <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -26,6 +28,7 @@
     <symbol id="icon-meals" viewBox="0 0 24 24"><path d="M7 2v8M4 2v5.5A2.5 2.5 0 0 0 6.5 10H9a2 2 0 0 0 2-2V2M7 10v12M17 2v20M17 2c-3 2.5-3 8 0 9"/></symbol>
     <symbol id="icon-fridge" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="19" rx="2"/><path d="M5 10h14M9 6v2M9 13v3M8 21v1M16 21v1"/></symbol>
     <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M13 2c1.1 4.2-2.2 5.3-1.4 8.1.4 1.3 1.4 1.8 2.4 1.8 1.9 0 3-1.6 2.8-3.8 2.5 2.2 4.2 5.1 4.2 8.1A9 9 0 1 1 3 15c0-3.5 2-6.6 5.7-9.3-.3 3.4.8 4.8 2 4.8C13 10.5 10.9 6.6 13 2Z"/><path d="M12 14c1.8 2 2.6 3.1 2.6 4.5a2.6 2.6 0 1 1-5.2 0c0-1 .6-2.3 2.6-4.5Z"/></symbol>
+    <symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></symbol>
     <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C12 3.7 5.1 5.4 4 11.3c-.6 3.2 1.8 5.5 4.8 5 5.9-1 8-7.7 11.7-12.8Z"/><path d="M3 21c4.4-5.8 8.2-8.6 13-11"/></symbol>
     <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 11.2-8.8 11.2S3.2 13.8 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></symbol>
     <symbol id="icon-strength" viewBox="0 0 24 24"><path d="M2 9v6M6 6v12M18 6v12M22 9v6M6 12h12"/></symbol>
@@ -37,12 +40,16 @@
     <symbol id="icon-community" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="18" cy="9" r="2"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M15 14.5a4.5 4.5 0 0 1 6 4.25V20"/></symbol>
     <symbol id="icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 5H4v14h6M14 8l4 4-4 4M8 12h10"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.4-4.6a8.6 8.6 0 1 1 16.1-4.3Z"/><path d="M8 8.2c.4-.7.8-.7 1.1-.7h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4-.1.6.4.8 1.3 1.7 2.2 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.5-1.1-.2-2.5-.8-3.9-2.1-1.2-1.1-2-2.4-2.2-3.4-.2-.9.1-1.6.5-2.2Z"/></symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5M6.1 9A7 7 0 0 1 18.6 6.4L20 11M4 13l1.4 4.6A7 7 0 0 0 17.9 15"/></symbol>
     <symbol id="icon-water" viewBox="0 0 24 24"><path d="M12 2S5.5 9.1 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.1 12 2 12 2Z"/></symbol>
     <symbol id="icon-steps" viewBox="0 0 24 24"><path d="M8.5 3.5c1.7 0 3 1.4 3 3.1 0 2.6-1.8 5.9-4.1 7.5-1.3.9-3 .4-3.6-1-.8-1.8.6-3.1 1.5-4.5.9-1.5 1.2-5.1 3.2-5.1ZM16.5 10.5c1.8 0 3.2 1.5 3.2 3.3 0 2.8-1.9 6.4-4.4 8-1.4.9-3.2.4-3.9-1.1-.8-1.9.6-3.3 1.6-4.9 1-1.6 1.3-5.3 3.5-5.3Z"/></symbol>
+    <symbol id="icon-watch" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="10" rx="3"/><path d="M9 7 10 3h4l1 4M9 17l1 4h4l1-4M12 10v3l2 1"/></symbol>
     <symbol id="icon-weight" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9a4.5 4.5 0 0 1 8 0M12 9l2-2"/></symbol>
     <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m14 10 6-6M16 4h4v4"/></symbol>
     <symbol id="icon-measure" viewBox="0 0 24 24"><path d="M4 18 18 4l2 2L6 20zM14 8l2 2M11 11l2 2M8 14l2 2"/></symbol>
@@ -50,6 +57,7 @@
     <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></symbol>
     <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4M7 12h10"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
     <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 16-.8 4.8L8 20l11-11-4-4zM13.5 6.5l4 4"/></symbol>
     <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 6h7M15 6h5M4 12h3M11 12h9M4 18h8M16 18h4"/><circle cx="13" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
@@ -62,8 +70,7 @@
 <main id="auth-view" class="auth-layout">
     <section class="auth-visual" aria-labelledby="auth-brand-title">
         <a class="brand" href="/" aria-label="Project Weight Drop — strona główna">
-            <img src="/brand-logo.png" alt="" width="72" height="72">
-            <span><strong>PROJECT</strong><b id="auth-brand-title">WEIGHT <em>DROP</em></b></span>
+            <img src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="300" height="110">
         </a>
         <div class="dev-badge"><span></span> Aplikacja internetowa</div>
         <div class="auth-copy">
@@ -96,8 +103,7 @@
                 </div>
             </div>
             <div class="mobile-brand">
-                <img src="/brand-logo.png" alt="" width="48" height="48">
-                <span>Project <strong>Weight Drop</strong></span>
+                <img src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="220" height="90">
             </div>
             <div class="auth-heading">
                 <p class="eyebrow">APLIKACJA INTERNETOWA</p>
@@ -174,29 +180,26 @@
     </div>
     <aside class="sidebar" aria-label="Główna nawigacja aplikacji">
         <div class="sidebar-brand">
-            <img src="/brand-logo.png" alt="" width="52" height="52">
-            <span><small>PROJECT</small><strong>WEIGHT <em>DROP</em></strong></span>
+            <img src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="220" height="80">
         </div>
-        <div class="environment-pill"><span></span> WEB</div>
-
         <nav class="main-nav">
             <button class="nav-item active" type="button" data-route="home" aria-current="page">
-                <svg><use href="#icon-home"></use></svg><span>Home</span>
+                <img class="nav-artwork" src="./assets/brand_icon_home.png" alt=""><span>Home</span>
             </button>
             <button class="nav-item" type="button" data-route="meals">
-                <svg><use href="#icon-meals"></use></svg><span>Posiłki</span>
+                <img class="nav-artwork" src="./assets/brand_icon_meals.png" alt=""><span>Posiłki</span>
             </button>
             <button class="nav-item" type="button" data-route="training">
-                <svg><use href="#icon-strength"></use></svg><span>Trening</span>
+                <img class="nav-artwork" src="./assets/brand_icon_dumbbell.png" alt=""><span>Trening</span>
             </button>
             <button class="nav-item" type="button" data-route="progress">
-                <svg><use href="#icon-progress"></use></svg><span>Postępy</span>
-            </button>
-            <button class="nav-item" type="button" data-route="client-portal">
-                <svg><use href="#icon-community"></use></svg><span>Klienci</span>
+                <img class="nav-artwork" src="./assets/brand_icon_progress.png" alt=""><span>Progres</span>
             </button>
             <button class="nav-item" type="button" data-route="profile">
-                <svg><use href="#icon-profile"></use></svg><span>Profil</span>
+                <img class="nav-artwork" src="./assets/brand_icon_profile.png" alt=""><span>Profil</span>
+            </button>
+            <button class="nav-item" type="button" data-route="client-portal">
+                <img class="nav-artwork" src="./assets/brand_icon_coach.png" alt=""><span>Klienci</span>
             </button>
         </nav>
 
@@ -213,6 +216,7 @@
 
     <div class="app-workspace">
         <header class="app-header">
+            <img class="app-header-logo" src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="250" height="100">
             <div class="app-header-title-row">
                 <button id="back-home-button" class="back-home-button" type="button" aria-label="Wróć do poprzedniej zakładki" hidden>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Wróć</span>
@@ -248,25 +252,30 @@
             <section class="route-page active" data-page="home" aria-labelledby="home-heading">
                 <header class="home-brand-header">
                     <div class="home-brand-lockup">
-                        <img src="/brand-lockup-source.jpg" alt="Project Weight Drop — KETO, LOW CARB, BALANCE" width="300" height="169">
+                        <img src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="360" height="140">
                     </div>
                     <div class="home-brand-meta">
-                        <div class="language-switcher home-language-switcher" role="group" aria-label="Wybierz język">
-                            <button class="language-switch-button" type="button" data-language="pl" title="Polski" aria-label="Polski" aria-pressed="true">
-                                <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v20H0z"/><path fill="#dc143c" d="M0 20h60v20H0z"/></svg>
-                            </button>
-                            <button class="language-switch-button" type="button" data-language="en" title="English" aria-label="English" aria-pressed="false">
-                                <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="10" d="M0 0l60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="4" d="M0 0l60 40M60 0 0 40"/><path stroke="#fff" stroke-width="14" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>
-                            </button>
-                            <button class="language-switch-button" type="button" data-language="de" title="Deutsch" aria-label="Deutsch" aria-pressed="false">
-                                <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#000" d="M0 0h60v14H0z"/><path fill="#dd0000" d="M0 14h60v13H0z"/><path fill="#ffce00" d="M0 27h60v13H0z"/></svg>
-                            </button>
-                        </div>
-                        <span>Lepsza wersja Ciebie<br>każdego dnia</span>
-                        <div>
-                            <a class="website-home-link" href="https://www.projectweightdrop.com/" aria-label="Wróć do strony głównej Project Weight Drop" title="Strona główna Project Weight Drop">
-                                <svg aria-hidden="true"><use href="#icon-home"></use></svg>
-                            </a>
+                        <button id="home-brand-menu-button" type="button" aria-label="Menu" aria-haspopup="true" aria-controls="home-brand-menu" aria-expanded="false">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        </button>
+                        <nav id="home-brand-menu" class="home-brand-menu" aria-label="Menu aplikacji" hidden>
+                            <a class="home-brand-menu-item" href="https://www.projectweightdrop.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-globe"></use></svg><span data-home-menu-copy="homeMenuWebsite">Strona internetowa</span></a>
+                            <a class="home-brand-menu-item" href="https://www.instagram.com/przemala/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-instagram"></use></svg><span data-home-menu-copy="homeMenuInstagram">Instagram</span></a>
+                            <a class="home-brand-menu-item" href="https://www.instagram.com/garazzdrowia/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-instagram"></use></svg><span data-home-menu-copy="homeMenuInstagramGarage">Instagram Garaż Zdrowia</span></a>
+                            <a class="home-brand-menu-item" href="https://wa.me/353851383537" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-home-menu-copy="homeMenuPwdWhatsapp">Project Weight Drop</span></a>
+                            <a class="home-brand-menu-item" href="https://wa.me/48530568199" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span data-home-menu-copy="homeMenuGarageWhatsapp">Garaż Zdrowia</span></a>
+                            <a class="home-brand-menu-item" href="https://projectweightdrop.com/#o-mnie" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-profile"></use></svg><span data-home-menu-copy="homeMenuAbout">O nas</span></a>
+                            <div class="home-brand-menu-divider" aria-hidden="true"></div>
+                            <div class="language-switcher home-brand-menu-languages" role="group" aria-label="Wybierz język">
+                                <button class="language-switch-button" type="button" data-language="pl" title="Polski" aria-label="Polski" aria-pressed="true"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v20H0z"/><path fill="#dc143c" d="M0 20h60v20H0z"/></svg></button>
+                                <button class="language-switch-button" type="button" data-language="en" title="English" aria-label="English" aria-pressed="false"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="10" d="M0 0l60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="4" d="M0 0l60 40M60 0 0 40"/><path stroke="#fff" stroke-width="14" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button>
+                                <button class="language-switch-button" type="button" data-language="de" title="Deutsch" aria-label="Deutsch" aria-pressed="false"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#000" d="M0 0h60v14H0z"/><path fill="#dd0000" d="M0 14h60v13H0z"/><path fill="#ffce00" d="M0 27h60v13H0z"/></svg></button>
+                            </div>
+                            <div class="home-brand-menu-divider" aria-hidden="true"></div>
+                            <button class="home-brand-menu-item home-brand-menu-signout" type="button" data-sign-out><svg aria-hidden="true"><use href="#icon-logout"></use></svg><span data-home-menu-copy="logout">Wyloguj</span></button>
+                        </nav>
+                        <span data-home-menu-copy="homeMenuTagline">Lepsza wersja Ciebie<br>każdego dnia</span>
+                        <div class="home-brand-meta-date">
                             <time id="home-today-date">—</time>
                             <button id="home-refresh-button" type="button" aria-label="Odśwież dane Home"><svg><use href="#icon-refresh"></use></svg></button>
                         </div>
@@ -274,25 +283,12 @@
                 </header>
 
                 <div class="home-runtime-status" aria-live="polite">
-                    <span id="profile-status-card"><b id="home-profile-status">Ładowanie…</b><small id="home-profile-detail">Sprawdzanie profilu DEV</small></span>
+                    <span id="profile-status-card"><b id="home-profile-status">Ładowanie…</b><small id="home-profile-detail">Sprawdzanie profilu</small></span>
                     <span id="dashboard-status-card"><b id="home-data-status">Ładowanie…</b><small id="home-data-detail">Pobieranie danych dnia</small></span>
                 </div>
 
-                <section id="home-managed-plan" class="home-managed-plan" aria-labelledby="home-managed-plan-title" hidden>
-                    <p class="eyebrow" data-i18n="managedPlanTitle">Plan od Przemali</p>
-                    <h2 id="home-managed-plan-title" data-i18n="managedPlanHeading">Podopieczny jest prowadzony przez Przemysława</h2>
-                    <p data-i18n="managedPlanCopy">Indywidualne wyliczenia kalorii i makro są dobierane przez człowieka. Plan jest aktualizowany po pełnym miesiącu współpracy.</p>
-                    <div class="home-managed-plan-values">
-                        <span><small data-i18n="caloriesLabel">Kalorie</small><strong><i id="home-managed-plan-calories">—</i> kcal</strong></span>
-                        <span><small data-i18n="proteinLabel">Białko</small><strong><i id="home-managed-plan-protein">—</i> g</strong></span>
-                        <span><small data-i18n="fatLabel">Tłuszcz</small><strong><i id="home-managed-plan-fat">—</i> g</strong></span>
-                        <span><small data-i18n="carbsLabel">Węglowodany</small><strong><i id="home-managed-plan-carbs">—</i> g</strong></span>
-                    </div>
-                    <p class="home-managed-plan-footnote" data-i18n="managedPlanAuto">Zmiany zapisane przez Przemysława pojawią się tutaj automatycznie.</p>
-                </section>
-
                 <section class="dashboard-overview" aria-labelledby="home-heading" aria-busy="true" id="dashboard-overview">
-                    <div class="home-today-heading"><h2 id="home-heading">Dzisiaj</h2><i></i><p id="dashboard-message" role="status" aria-live="polite">Pobieranie danych DEV…</p></div>
+                    <div class="home-today-heading"><h2 id="home-heading">Dzisiaj</h2><i></i><p id="dashboard-message" role="status" aria-live="polite">Pobieranie danych…</p></div>
 
                     <article class="today-summary-card">
                         <div class="today-summary-top">
@@ -313,14 +309,32 @@
                         </div>
                     </article>
 
+                    <button class="home-coach-action" type="button" data-route-link="coach">
+                        <img src="./assets/brand_icon_coach.png" alt="">
+                        <span>Coach</span>
+                    </button>
+
                     <div class="home-quick-actions">
-                        <button class="primary" type="button" data-route-link="meals"><svg><use href="#icon-meals"></use></svg><span>Dodaj posiłek</span></button>
-                        <button id="open-weight-entry" type="button"><svg><use href="#icon-weight"></use></svg><span>Dodaj wagę</span></button>
+                        <button class="primary" type="button" data-route-link="meals"><img src="./assets/brand_icon_meals.png" alt=""><span>Dodaj posiłek</span></button>
+                        <button id="open-weight-entry" type="button"><img src="./assets/brand_icon_weight.png" alt=""><span>Dodaj wagę</span></button>
                     </div>
-                    <button class="home-body-scan-action" type="button" data-route-link="progress/body-scan"><svg><use href="#icon-measure"></use></svg><span>AI Body Scan</span></button>
+                    <button class="home-body-scan-action" type="button" data-route-link="progress/body-scan"><img src="./assets/brand_icon_measurements.png" alt=""><span>AI Body Scan</span></button>
+
+                    <section id="home-managed-plan" class="home-managed-plan" aria-labelledby="home-managed-plan-title" hidden>
+                        <p class="eyebrow" data-i18n="managedPlanTitle">Plan od Przemali</p>
+                        <h2 id="home-managed-plan-title" data-i18n="managedPlanHeading">Podopieczny jest prowadzony przez Przemysława</h2>
+                        <p data-i18n="managedPlanCopy">Indywidualne wyliczenia kalorii i makro są dobierane przez człowieka. Plan jest aktualizowany po pełnym miesiącu współpracy.</p>
+                        <div class="home-managed-plan-values">
+                            <span><small data-i18n="caloriesLabel">Kalorie</small><strong><i id="home-managed-plan-calories">—</i> kcal</strong></span>
+                            <span><small data-i18n="proteinLabel">Białko</small><strong><i id="home-managed-plan-protein">—</i> g</strong></span>
+                            <span><small data-i18n="fatLabel">Tłuszcz</small><strong><i id="home-managed-plan-fat">—</i> g</strong></span>
+                            <span><small data-i18n="carbsLabel">Węglowodany</small><strong><i id="home-managed-plan-carbs">—</i> g</strong></span>
+                        </div>
+                        <p class="home-managed-plan-footnote" data-i18n="managedPlanAuto">Zmiany zapisane przez Przemysława pojawią się tutaj automatycznie.</p>
+                    </section>
 
                     <article class="home-weight-card">
-                        <div class="home-weight-heading"><div><svg><use href="#icon-weight"></use></svg><strong>Aktualna waga</strong></div><button type="button" data-route-link="progress">Zobacz postępy <span>›</span></button></div>
+                        <div class="home-weight-heading"><div><img src="./assets/brand_icon_weight.png" alt=""><strong>Aktualna waga</strong></div><button type="button" data-route-link="progress">Zobacz postępy <span>›</span></button></div>
                         <div class="home-weight-main">
                             <div><strong><span id="home-current-weight">—</span> kg</strong><small>Najbliższy cel: <b id="home-next-milestone">—</b> kg</small></div>
                             <div><svg><use href="#icon-target"></use></svg><span>Cel <b id="home-goal-weight">—</b> kg<strong id="home-weight-progress">—</strong></span></div>
@@ -333,6 +347,12 @@
 
                 <section class="home-health-section" aria-labelledby="health-tools-heading">
                     <h2 id="health-tools-heading">Zdrowie i aktywność</h2>
+
+                    <button id="home-supplement-entry" class="home-supplement-entry" type="button" data-route-link="supplements" aria-label="Otwórz suplementację">
+                        <img src="./assets/brand_icon_supplements.png" alt="">
+                        <span><b id="home-supplement-title">Suplementacja na dziś</b><strong id="home-supplement-count">Ustaw swój harmonogram</strong><small id="home-supplement-detail">Dodaj suplementy i śledź dzienne porcje.</small></span>
+                        <i aria-hidden="true">›</i>
+                    </button>
 
                     <article id="health-consent-panel" class="health-consent-panel" hidden>
                         <div>
@@ -460,7 +480,7 @@
                                     <label for="max-cook-minutes">Maksymalny czas przygotowania<select id="max-cook-minutes"><option value="">Bez limitu</option><option value="10">10 minut</option><option value="15">15 minut</option><option value="20">20 minut</option><option value="30">30 minut</option><option value="45">45 minut</option><option value="60">60 minut</option></select></label>
                                     <fieldset>
                                         <legend>Produkty — wybierz neutralny, nielubiany lub preferowany</legend>
-                                        <div id="preference-food-list" class="preference-food-list"><p class="empty-history">Pobieranie katalogu DEV…</p></div>
+                                        <div id="preference-food-list" class="preference-food-list"><p class="empty-history">Pobieranie katalogu…</p></div>
                                     </fieldset>
                                     <p class="safety-warning">Przy alergii zawsze sprawdzaj etykietę konkretnego produktu i ostrzeżenia o zanieczyszczeniu krzyżowym. Zapisanie nowych wykluczeń może wyłączyć aktywny plan, jeżeli zawiera konflikt.</p>
                                     <button class="tool-primary-button wide" type="submit">Zapisz alergie i preferencje</button>
@@ -472,24 +492,26 @@
                 </section>
             </section>
 
+            <section class="route-page supplements-page" data-page="supplements" aria-labelledby="supplements-route-heading">
+                <h2 id="supplements-route-heading" class="visually-hidden">Suplementacja</h2>
+                <div id="supplements-screen-root"></div>
+            </section>
+
             <section class="route-page meals-screen" data-page="meals" aria-labelledby="meals-heading">
                 <h2 id="meals-heading" class="visually-hidden">Posiłki</h2>
 
-                <div class="meals-view-selector" role="tablist" aria-label="Widok posiłków">
-                    <button class="active" type="button" role="tab" aria-selected="true" data-meals-view="plan"><span aria-hidden="true">✓</span> Plan 7 dni</button>
-                    <button type="button" role="tab" aria-selected="false" data-meals-view="diary"><span aria-hidden="true" hidden>✓</span> Dziennik</button>
+                <div id="meals-entry-links" class="meals-entry-links">
+                    <button class="meals-entry-card fridge" type="button" data-route-link="fridge">
+                        <img src="./assets/brand_icon_fridge.png" alt="">
+                        <span><strong>Lodówka</strong><small>Ułóż posiłek z produktów, które masz</small></span>
+                        <b aria-hidden="true">›</b>
+                    </button>
+                    <button class="meals-entry-card diary" type="button" data-open-meals-diary>
+                        <img src="./assets/meal_entry_manual.png" alt="">
+                        <span><strong>Dziennik + dodawanie ręczne posiłków</strong><small>Dodaj posiłek ręcznie i przeglądaj historię</small></span>
+                        <b aria-hidden="true">›</b>
+                    </button>
                 </div>
-
-                <section class="meals-daily-nutrition" aria-labelledby="meals-today-heading">
-                    <h3 id="meals-today-heading">Dzisiejsze jedzenie</h3>
-                    <div class="meals-daily-calories"><strong id="meals-today-consumed">—</strong><span>/ <b id="meals-today-target">—</b> kcal</span></div>
-                    <div class="meals-daily-calorie-track" role="progressbar" aria-label="Dzisiejsze kalorie"><i id="meals-today-calorie-bar"></i></div>
-                    <div class="meals-daily-macros">
-                        <div><span>Białko</span><b id="meals-today-protein">—</b><div><i id="meals-today-protein-bar"></i></div></div>
-                        <div><span>Tłuszcz</span><b id="meals-today-fat">—</b><div><i id="meals-today-fat-bar"></i></div></div>
-                        <div><span>Węgle</span><b id="meals-today-carbs">—</b><div><i id="meals-today-carbs-bar"></i></div></div>
-                    </div>
-                </section>
 
                 <div id="meals-plan-view" class="meals-view-panel" role="tabpanel">
                     <section class="meal-plan-panel" aria-labelledby="meal-plan-heading">
@@ -497,9 +519,9 @@
                             <h3 id="meal-plan-heading">Plan 7 dni</h3>
                             <span class="plan-pro-badge">PRO</span>
                         </div>
-                        <p id="meal-plan-message" class="meal-plan-message" role="status" aria-live="polite">Pobieranie aktywnego planu DEV…</p>
+                        <p id="meal-plan-message" class="meal-plan-message" role="status" aria-live="polite">Pobieranie aktywnego planu…</p>
                         <div class="meal-plan-access">
-                            <div><strong id="meal-plan-access-title">Sprawdzanie dostępu…</strong><span id="meal-plan-access-copy">Plan korzysta z aktywnej diety, kalorii, makro i zabezpieczeń konta DEV.</span></div>
+                            <div><strong id="meal-plan-access-title">Sprawdzanie dostępu…</strong><span id="meal-plan-access-copy">Plan korzysta z aktywnej diety, kalorii, makro i zabezpieczeń konta.</span></div>
                             <span id="meal-plan-quota">—</span>
                         </div>
                         <div class="meal-week-selector">
@@ -508,22 +530,52 @@
                         </div>
                         <div class="meal-plan-list" id="meal-plan-list"><p class="empty-history">Pobieranie…</p></div>
                         <p id="meal-plan-action-status" class="meal-plan-action-status" role="status" aria-live="polite"></p>
+                        <dialog id="meal-no-allergies-dialog" class="meal-confirm-dialog" aria-labelledby="meal-no-allergies-title">
+                            <form method="dialog">
+                                <h3 id="meal-no-allergies-title">Bezpieczeństwo posiłków</h3>
+                                <p id="meal-no-allergies-copy">Czy masz alergie pokarmowe? Jeśli masz alergię, ustaw wykluczenia przed generowaniem. Jeśli nie masz alergii, potwierdź poniżej.</p>
+                                <div><button class="tool-secondary-button" value="cancel">Anuluj</button><button class="tool-primary-button" value="confirm">Nie mam alergii</button></div>
+                            </form>
+                        </dialog>
+                    </section>
+
+                </div>
+
+                <div id="meals-diary-view" class="meals-view-panel" role="tabpanel" hidden>
+                    <section class="meals-daily-nutrition" aria-labelledby="meals-today-heading">
+                        <h3 id="meals-today-heading">Dzisiejsze jedzenie</h3>
+                        <div class="meals-daily-calories"><strong id="meals-today-consumed">—</strong><span>/ <b id="meals-today-target">—</b> kcal</span></div>
+                        <div class="meals-daily-calorie-track" role="progressbar" aria-label="Dzisiejsze kalorie"><i id="meals-today-calorie-bar"></i></div>
+                        <div class="meals-daily-macros">
+                            <div><span>Białko</span><b id="meals-today-protein">—</b><div><i id="meals-today-protein-bar"></i></div></div>
+                            <div><span>Tłuszcz</span><b id="meals-today-fat">—</b><div><i id="meals-today-fat-bar"></i></div></div>
+                            <div><span>Węgle</span><b id="meals-today-carbs">—</b><div><i id="meals-today-carbs-bar"></i></div></div>
+                        </div>
+                    </section>
+                    <section class="meals-diary-heading" aria-labelledby="today-meals-heading">
+                        <div><h3 id="today-meals-heading">Dzisiejszy dziennik</h3><span id="today-meals-count">—</span></div>
+                        <p>Plan pozostaje bez zmian. Tutaj zapisujesz tylko zjedzone posiłki.</p>
                     </section>
 
                     <section class="meals-quick-entry" aria-labelledby="meals-quick-entry-heading">
                         <h3 id="meals-quick-entry-heading">Dodaj posiłek</h3>
                         <div>
-                            <button type="button" disabled title="Skaner jest dostępny w aplikacji Android"><svg><use href="#icon-scan"></use></svg><span>Skaner</span><small>Android</small></button>
-                            <button type="button" disabled title="Dodawanie głosem jest dostępne w aplikacji Android"><svg><use href="#icon-mic"></use></svg><span>Głos</span><small>Android</small></button>
-                            <button type="button" data-open-meals-diary><svg><use href="#icon-edit"></use></svg><span>Ręcznie</span><small>WWW</small></button>
+                            <button id="quick-scan-food" type="button"><svg><use href="#icon-scan"></use></svg><span id="quick-scan-food-label">Skanuj</span><small id="quick-scan-food-hint">Kod kreskowy</small></button>
+                            <button id="quick-voice-food" type="button"><svg><use href="#icon-mic"></use></svg><span id="quick-voice-food-label">Głosem</span></button>
+                            <button id="quick-photo-food" type="button"><svg><use href="#icon-camera"></use></svg><span id="quick-photo-food-label">Zdjęcie</span></button>
+                            <button id="quick-manual-food" type="button" data-open-meals-diary><svg><use href="#icon-edit"></use></svg><span id="quick-manual-food-label">Ręcznie</span></button>
                         </div>
                     </section>
-                </div>
 
-                <div id="meals-diary-view" class="meals-view-panel" role="tabpanel" hidden>
-                    <section class="meals-diary-heading" aria-labelledby="today-meals-heading">
-                        <div><h3 id="today-meals-heading">Dzisiejszy dziennik</h3><span id="today-meals-count">—</span></div>
-                        <p>Plan pozostaje bez zmian. Tutaj zapisujesz tylko zjedzone posiłki.</p>
+                    <section id="food-barcode-panel" class="food-barcode-panel" aria-labelledby="food-barcode-heading" hidden>
+                        <div class="food-browser-panel-heading"><div><h4 id="food-barcode-heading">Zeskanuj produkt</h4><p id="food-barcode-help">Zeskanuj kod kreskowy lub wpisz go ręcznie.</p></div><button id="food-barcode-close" class="tool-secondary-button" type="button" aria-label="Zamknij">×</button></div>
+                        <form id="food-barcode-form" class="food-barcode-form">
+                            <label for="food-barcode-input" id="food-barcode-label">Kod kreskowy</label>
+                            <div><input id="food-barcode-input" type="text" inputmode="numeric" autocomplete="off" minlength="4" maxlength="20" placeholder="np. 5901234123457" required><button id="food-barcode-lookup" class="tool-primary-button" type="submit">Szukaj</button></div>
+                        </form>
+                        <button id="food-barcode-camera-button" class="tool-secondary-button" type="button"><svg><use href="#icon-scan"></use></svg><span id="food-barcode-camera-label">Uruchom aparat</span></button>
+                        <div id="food-barcode-camera" class="body-scan-camera food-barcode-camera" hidden><video id="food-barcode-video" autoplay playsinline muted></video><button id="food-barcode-camera-cancel" class="tool-secondary-button" type="button">Zamknij aparat</button></div>
+                        <p id="food-barcode-status" class="tool-status" role="status" aria-live="polite"></p>
                     </section>
 
                     <section class="meals-add-section" aria-labelledby="food-search-heading">
@@ -534,8 +586,9 @@
                             <button type="button" role="radio" aria-checked="false" data-meal-type="dinner">Kolacja</button>
                             <button type="button" role="radio" aria-checked="false" data-meal-type="snack">Przekąska</button>
                         </div>
+                        <dialog id="meal-photo-entry-dialog" class="meal-photo-entry-dialog" aria-labelledby="meal-photo-heading">
                         <section class="meal-photo-entry" aria-labelledby="meal-photo-heading">
-                            <div class="meal-photo-entry-heading"><span class="progress-hub-icon green"><svg><use href="#icon-meals"></use></svg></span><div><h4 id="meal-photo-heading">Dodaj posiłek ze zdjęcia</h4><p id="meal-photo-intro">AI rozpozna widoczne składniki i oszacuje porcje. Sprawdź wynik przed zapisaniem — to przybliżenie, nie dokładny pomiar.</p></div></div>
+                            <div class="meal-photo-entry-heading"><span class="progress-hub-icon green"><svg><use href="#icon-meals"></use></svg></span><div><h4 id="meal-photo-heading">Dodaj posiłek ze zdjęcia</h4><p id="meal-photo-intro">AI rozpozna widoczne składniki i oszacuje porcje. Sprawdź wynik przed zapisaniem — to przybliżenie, nie dokładny pomiar.</p></div><button id="meal-photo-entry-close" class="tool-secondary-button" type="button" aria-label="Zamknij">×</button></div>
                             <div class="meal-photo-actions"><button id="meal-photo-open-camera" class="tool-secondary-button" type="button">Otwórz aparat</button><button id="meal-photo-open-gallery" class="tool-secondary-button" type="button">Wybierz z galerii</button></div>
                             <p id="meal-photo-camera-help" class="meal-photo-help">Aparat uruchomi się po Twoim wyborze. Jeśli przeglądarka odmówi dostępu lub go nie obsługuje, wybierz zdjęcie z galerii.</p>
                             <div id="meal-photo-camera" class="body-scan-camera meal-photo-camera" hidden><video id="meal-photo-camera-video" autoplay playsinline muted></video><div><button id="meal-photo-capture" class="tool-primary-button" type="button">Zrób zdjęcie</button><button id="meal-photo-camera-cancel" class="tool-secondary-button" type="button">Anuluj aparat</button></div></div>
@@ -546,6 +599,7 @@
                             <button id="meal-photo-analyze" class="tool-primary-button wide" type="button" disabled>Oszacuj składniki ze zdjęcia</button>
                             <p id="meal-photo-status" class="tool-status" role="status" aria-live="polite"></p>
                         </section>
+                        </dialog>
                         <dialog id="meal-photo-review-dialog" class="meal-photo-review-dialog" aria-labelledby="meal-photo-review-title">
                             <div class="meal-photo-review-heading"><div><p class="eyebrow" id="meal-photo-review-eyebrow">POSIŁEK ZE ZDJĘCIA</p><h2 id="meal-photo-review-title">Sprawdź szacunek AI</h2></div><button id="meal-photo-review-close" class="tool-secondary-button" type="button" aria-label="Anuluj">×</button></div>
                             <p id="meal-photo-review-help" class="meal-photo-review-help">Popraw nazwy i gramatury. Wartości odżywcze są przybliżone; zmiana nazwy nie przelicza ich automatycznie.</p>
@@ -554,14 +608,14 @@
                             <p id="meal-photo-review-status" class="tool-status" role="status" aria-live="polite"></p>
                             <div class="meal-photo-review-actions"><button id="meal-photo-review-save" class="tool-primary-button" type="button">Zapisz posiłek</button><button id="meal-photo-review-cancel" class="tool-secondary-button" type="button">Anuluj</button></div>
                         </dialog>
-                        <div class="meals-browser-note"><svg><use href="#icon-scan"></use></svg><span><strong>Skaner i głos</strong><small>Te dwie funkcje sprzętowe pozostają w aplikacji Android. W WWW dodajesz produkt ręcznie.</small></span></div>
                         <div class="manual-food-search">
                             <h4 id="food-search-heading">Dodaj ręcznie</h4>
                             <form class="food-search-form" id="food-search-form">
                                 <label for="food-search-input">Szukaj produktu</label>
-                                <div><input id="food-search-input" type="search" minlength="2" maxlength="80" autocomplete="off" placeholder="np. jajka, awokado"><button type="submit" aria-label="Szukaj produktu">Szukaj</button></div>
+                                <div><div class="food-search-input-wrap"><input id="food-search-input" type="search" minlength="2" maxlength="80" autocomplete="off" placeholder="np. jajka, awokado"><button id="food-search-voice" class="food-search-voice" type="button" aria-label="Wyszukaj głosem" title="Wyszukaj głosem"><svg><use href="#icon-mic"></use></svg></button></div><button id="food-search-submit" type="submit" aria-label="Szukaj produktu">Szukaj</button></div>
                             </form>
                             <p class="food-search-status" id="food-search-status" role="status" aria-live="polite">Wpisz co najmniej 2 znaki.</p>
+                            <p id="food-search-voice-status" class="food-search-voice-status" role="status" aria-live="polite"></p>
                             <div class="food-results" id="food-search-results"></div>
                         </div>
                         <div id="meal-draft-panel" class="meal-draft-panel" hidden>
@@ -591,7 +645,7 @@
                         <div class="meal-list" id="today-meals-list"><p class="empty-history">Pobieranie…</p></div>
                         <button id="close-food-day" class="close-food-day" type="button">Zamknij dzisiejszy dziennik</button>
                     </section>
-                    <p id="meals-message" class="meals-message" role="status" aria-live="polite">Pobieranie dziennika DEV…</p>
+                    <p id="meals-message" class="meals-message" role="status" aria-live="polite">Pobieranie dziennika…</p>
                 </div>
             </section>
 
@@ -652,10 +706,11 @@
                         <div class="composer-input-row">
                             <div class="fridge-input-wrap">
                                 <textarea id="fridge-products" minlength="3" maxlength="2000" rows="1" placeholder="Napisz, co masz w lodówce…" required></textarea>
-                                <button class="ghost-icon-button" type="button" aria-label="Dodaj produkty głosem" title="Wejście głosowe nie jest jeszcze dostępne w przeglądarce" disabled><svg><use href="#icon-mic"></use></svg></button>
+                                <button id="fridge-voice-button" class="ghost-icon-button" type="button" aria-label="Dodaj produkty głosem" title="Dodaj produkty głosem"><svg><use href="#icon-mic"></use></svg></button>
                             </div>
                             <button id="fridge-generate-button" class="send-icon-button" type="submit" aria-label="Wyślij do Przemali" disabled><svg><use href="#icon-arrow"></use></svg></button>
                         </div>
+                        <p id="fridge-voice-status" class="food-search-voice-status" role="status" aria-live="polite"></p>
                         <p>Oddziel produkty przecinkami, np. jajka, pomidor, ser.</p>
                     </form>
                 </div>
@@ -688,7 +743,7 @@
 
             <section class="route-page app-module-page coach-app-page" data-page="coach" aria-labelledby="coach-heading">
                 <header class="coach-brand-header">
-                    <div class="coach-brand-lockup"><img src="/brand-logo.png" alt="" width="42" height="42"><span><small>Project</small><strong>Weight <em>Drop</em></strong></span></div>
+                    <div class="coach-brand-lockup"><img src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="220" height="90"></div>
                     <div class="coach-brand-tagline"><span>LEPSZA TY KAŻDEGO DNIA</span><i></i></div>
                     <h2 id="coach-heading">AI Coach</h2>
                 </header>
@@ -732,11 +787,11 @@
                         <span><svg><use href="#icon-profile"></use></svg></span>
                         <div>
                             <div class="coach-context-title"><strong id="support-chat-title">Czat z Przemalą</strong><b id="support-chat-role">Kontakt z zespołem</b></div>
-                            <p id="support-chat-subtitle">Wiadomości zapisują się na Twoim koncie DEV.</p>
+                            <p id="support-chat-subtitle">Wiadomości zapisują się na Twoim koncie.</p>
                         </div>
                         <button id="support-chat-refresh" class="module-text-button" type="button">Odśwież</button>
                     </div>
-                    <div class="coach-topline"><span id="support-chat-status" role="status" aria-live="polite">Otwórz czat, aby pobrać historię.</span><small>Wiadomości tekstowe · DEV</small></div>
+                    <div class="coach-topline"><span id="support-chat-status" role="status" aria-live="polite">Otwórz czat, aby pobrać historię.</span><small>Wiadomości tekstowe</small></div>
                     <div id="support-chat-inbox" class="support-inbox" hidden>
                         <p class="support-inbox-intro">Wybierz rozmowę, aby odczytać wiadomości lub odpowiedzieć.</p>
                         <div id="support-chat-conversations" class="support-conversations"><p class="empty-history">Pobieranie rozmów…</p></div>
@@ -751,26 +806,22 @@
             </section>
 
             <section class="route-page" data-page="progress" aria-labelledby="progress-heading">
-                <nav id="progress-section-nav" class="progress-section-nav" role="group" aria-label="Postępy, wyzwania i społeczność">
-                    <button type="button" aria-pressed="false" data-progress-section-button="hub"><svg><use href="#icon-progress"></use></svg><span>Mój progres</span></button>
-                    <button type="button" aria-pressed="false" data-progress-section-button="challenges"><svg><use href="#icon-event"></use></svg><span>Wyzwanie 30 dni</span></button>
-                    <button type="button" aria-pressed="false" data-progress-section-button="community"><svg><use href="#icon-community"></use></svg><span>Społeczność</span></button>
-                    <button type="button" aria-pressed="false" data-progress-section-button="przemala"><svg><use href="#icon-event"></use></svg><span>Challenge Przemali</span></button>
-                </nav>
                 <div id="progress-hub-view" data-progress-section-view="hub">
                 <div class="progress-hero">
-                    <div class="progress-title"><span class="progress-title-icon"><svg><use href="#icon-progress"></use></svg></span><span><p class="eyebrow">WYNIKI I NAWYKI</p><h2 id="progress-heading">Postępy</h2><p>Wyniki i nawyki w jednym miejscu</p></span></div>
-                    <button class="progress-checkin-button" type="button" data-progress-open="check-in"><svg><use href="#icon-check"></use></svg>Check In</button>
+                    <div class="progress-title"><span class="progress-title-icon"><img src="./assets/brand_icon_progress.png" alt=""></span><span><h2 id="progress-heading">Progress</h2><p>Wyniki i nawyki w jednym miejscu</p></span></div>
+                    <button class="progress-checkin-button" type="button" data-progress-open="check-in"><span class="progress-checkin-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-2h5v2zm0-4H6v-2h5v2zm0-4H6V7h5v2zm7.5 6.5-3 3-2.5-2.5 1.41-1.41 1.09 1.09 1.59-1.59L18.5 15.5zM18 9h-5V7h5v2z"/></svg><i><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></i></span>Check In</button>
                 </div>
                 <p id="progress-action-notice" class="progress-action-notice" role="status" aria-live="polite" hidden></p>
                 <div class="progress-hub-grid" aria-label="Podsumowanie postępów">
-                    <button type="button" class="progress-hub-tile" data-progress-open="weight"><span class="progress-hub-icon orange"><svg><use href="#icon-weight"></use></svg></span><span><b>Waga</b><small id="progress-hub-weight">—</small></span><i>›</i></button>
-                    <button type="button" class="progress-hub-tile" data-progress-open="water"><span class="progress-hub-icon blue"><svg><use href="#icon-water"></use></svg></span><span><b>Nawodnienie</b><small id="progress-hub-water">—</small></span><i>›</i></button>
-                    <button type="button" class="progress-hub-tile" data-progress-open="steps"><span class="progress-hub-icon orange"><svg><use href="#icon-steps"></use></svg></span><span><b>Kroki</b><small id="progress-hub-steps">—</small></span><i>›</i></button>
-                    <button type="button" class="progress-hub-tile" data-progress-open="measurements"><span class="progress-hub-icon green"><svg><use href="#icon-measure"></use></svg></span><span><b>Obwody ciała</b><small id="progress-hub-body">—</small></span><i>›</i></button>
-                    <button type="button" class="progress-hub-tile" data-progress-open="macros"><span class="progress-hub-icon green"><svg><use href="#icon-flame"></use></svg></span><span><b>Kalorie i makro</b><small id="progress-hub-macros">—</small></span><i>›</i></button>
-                    <button type="button" class="progress-hub-tile" data-progress-open="report"><span class="progress-hub-icon green"><svg><use href="#icon-progress"></use></svg></span><span><b>Raport tygodniowy</b><small id="progress-hub-report">—</small></span><i>›</i></button>
-                    <button type="button" class="progress-hub-tile" data-progress-open="event"><span class="progress-hub-icon amber"><svg><use href="#icon-event"></use></svg></span><span><b>Cel z datą</b><small id="progress-hub-event">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile training-progress-hub-tile" data-progress-open="training-progress"><span class="progress-hub-icon green"><img src="./assets/brand_icon_progress.png" alt=""></span><span><b>Postęp treningowy</b><small id="progress-hub-training">Ładowanie treningów…</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile training-progress-hub-tile" data-progress-open="strength-records"><span class="progress-hub-icon orange"><img src="./assets/brand_icon_dumbbell.png" alt=""></span><span><b>Rekordy siłowe</b><small id="progress-hub-strength">Najlepsze wyniki</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="weight"><span class="progress-hub-icon blue"><img src="./assets/brand_icon_weight.png" alt=""></span><span><b>Waga</b><small id="progress-hub-weight">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="water"><span class="progress-hub-icon blue"><img src="./assets/brand_icon_water.png" alt=""></span><span><b>Nawodnienie</b><small id="progress-hub-water">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="steps"><span class="progress-hub-icon orange"><img src="./assets/brand_icon_steps.png" alt=""></span><span><b>Kroki</b><small id="progress-hub-steps">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="measurements"><span class="progress-hub-icon mint"><img src="./assets/brand_icon_measurements.png" alt=""></span><span><b>Obwody ciała</b><small id="progress-hub-body">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="macros"><span class="progress-hub-icon mint"><img src="./assets/brand_icon_progress.png" alt=""></span><span><b>Kalorie i makro</b><small id="progress-hub-macros">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="report"><span class="progress-hub-icon gold"><img src="./assets/meal_entry_manual.png" alt=""></span><span><b>Raport tygodniowy</b><small id="progress-hub-report">—</small></span><i>›</i></button>
+                    <button type="button" class="progress-hub-tile" data-progress-open="event"><span class="progress-hub-icon gold"><img src="./assets/brand_icon_event.png" alt=""></span><span><b>Cel z datą</b><small id="progress-hub-event">—</small></span><i>›</i></button>
                     <button id="progress-weekly-update" type="button" class="progress-hub-tile" data-progress-open="weekly-update" hidden><span class="progress-hub-icon orange"><svg><use href="#icon-refresh"></use></svg></span><span><b>Aktualizacja tygodnia</b><small>Sprawdzanie terminu…</small></span><i>›</i></button>
                 </div>
                 </div>
@@ -792,7 +843,7 @@
 
                 <div class="progress-tab-view" data-progress-section-view="community" hidden>
                 <div class="community-hero">
-                    <div><p class="eyebrow">RAZEM ŁATWIEJ</p><h2 id="community-heading">Społeczność</h2><p id="community-message" role="status" aria-live="polite">Pobieranie danych DEV…</p></div>
+                    <div><p class="eyebrow">RAZEM ŁATWIEJ</p><h2 id="community-heading">Społeczność</h2><p id="community-message" role="status" aria-live="polite">Pobieranie danych…</p></div>
                     <div class="community-stats"><span><small>Punkty</small><b id="community-points">—</b></span><span><small>Pozycja</small><b id="community-rank">—</b></span></div>
                 </div>
                 <form id="community-rules-form" class="community-rules-form" hidden>
@@ -826,15 +877,15 @@
                     </form>
                     <div class="community-posts" id="community-posts"><p class="empty-history">Pobieranie…</p></div>
                 </section>
-                <div class="capability-list"><div><strong>Wyzwania i rankingi</strong><span class="available-label">Zapis konta DEV</span></div><div><strong>Powiadomienia systemowe</strong><span>Tylko Android</span></div></div>
+                <div class="capability-list"><div><strong>Wyzwania i rankingi</strong><span class="available-label">Zapis konta</span></div><div><strong>Powiadomienia systemowe</strong><span>Tylko Android</span></div></div>
                 </div>
 
                 <div class="progress-tab-view" data-progress-section-view="przemala" hidden>
                     <div class="community-hero challenge-section-hero">
-                        <div><p class="eyebrow">WYZWANIA PRZEMALI</p><h2>Challenge Przemali</h2><p>Sprawdzaj zadania, swój wynik, ranking i zdobyte odznaki.</p></div>
+                        <div><p class="eyebrow">WYZWANIA CHALLENGE TEAM</p><h2>Challenge Team</h2><p>Sprawdzaj zadania, swój wynik, ranking i zdobyte odznaki.</p></div>
                         <div class="community-stats"><span><small>Punkty</small><b id="przemala-challenge-points">—</b></span><span><small>Miejsce</small><b id="przemala-challenge-rank">—</b></span></div>
                     </div>
-                    <div class="challenge-section-tabs" role="tablist" aria-label="Challenge Przemali">
+                    <div class="challenge-section-tabs" role="tablist" aria-label="Challenge Team">
                         <button type="button" class="active" role="tab" aria-selected="true" data-challenge-view="przemala-active">Aktywne</button>
                         <button type="button" role="tab" aria-selected="false" data-challenge-view="przemala-ranking">Ranking</button>
                         <button type="button" role="tab" aria-selected="false" data-challenge-view="przemala-achievements">Odznaki</button>
@@ -872,6 +923,7 @@
                             <div><b>Tłuszcz</b><span id="progress-report-fat-adherence">—</span></div>
                             <div><b>Węglowodany</b><span id="progress-report-carbs-adherence">—</span></div>
                         </div>
+                        <section id="progress-report-tips" class="progress-report-tips" aria-labelledby="progress-report-tips-title"></section>
                     </section>
                     <div id="progress-detail-current" class="progress-detail-current"></div>
                     <div id="progress-detail-chart" class="progress-detail-chart" aria-label="Historia postępu"></div>
@@ -902,10 +954,11 @@
             </section>
 
             <section class="route-page training-app-page" data-page="training" aria-labelledby="training-heading">
-                <header class="training-app-brand">
-                    <img src="/brand-lockup-source.jpg" alt="Project Weight Drop i Garaż Zdrowia" width="420" height="236">
-                    <div><p class="eyebrow">BIBLIOTEKA I PLAN TRENINGOWY</p><h2 id="training-heading">Trening</h2><p>Atlas, kalendarz, gotowe plany i historia w jednym miejscu.</p></div>
-                    <button id="training-refresh" class="training-refresh" type="button" aria-label="Odśwież trening"><svg><use href="#icon-refresh"></use></svg></button>
+                <header class="training-app-brand" aria-label="Trening">
+                    <button id="training-brand-back" class="training-brand-back" type="button" data-training-back aria-label="Wróć do poprzedniego ekranu"><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+                    <img src="/pwd-garaz-logo.png" alt="Project Weight Drop i Garaż Zdrowia" width="300" height="120">
+                    <h2 id="training-heading" class="training-visually-hidden">Trening</h2>
+                    <button id="training-refresh" class="training-refresh" type="button" data-training-header-action="refresh" aria-label="Odśwież trening"><span><svg aria-hidden="true"><use href="#icon-refresh"></use></svg></span></button>
                 </header>
                 <nav class="training-main-tabs" role="tablist" aria-label="Sekcje treningu">
                     <button type="button" role="tab" aria-selected="false" data-training-main="atlas"><svg><use href="#icon-strength"></use></svg><span>Atlas ćwiczeń</span></button>
@@ -929,14 +982,9 @@
                     <div><p class="eyebrow">PROJECT WEIGHT DROP</p><h2 id="profile-heading">Profil</h2><p id="profile-email">—</p></div>
                     <span id="profile-admin-badge" class="profile-admin-badge" hidden>ADMIN</span>
                 </div>
-                <button id="profile-client-portal-link" class="profile-client-portal-link" type="button">
-                    <span class="profile-client-portal-icon"><svg><use href="#icon-community"></use></svg></span>
-                    <span class="profile-client-portal-copy"><strong id="profile-client-portal-title">Panel podopiecznego</strong><small id="profile-client-portal-subtitle">Tygodniowe pomiary i raporty</small><em id="profile-client-portal-tagline" data-i18n="individualCoaching">Prowadzenie indywidualne</em></span>
-                    <svg class="profile-client-portal-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-                </button>
                 <section class="profile-access-card" aria-labelledby="profile-access-heading">
                     <span class="profile-access-icon"><svg><use href="#icon-health"></use></svg></span>
-                    <div><p class="eyebrow">DOSTĘP</p><h3 id="profile-access-heading">Project Weight Drop FREE</h3><p id="profile-access-detail">Sprawdzanie pakietu DEV…</p></div>
+                    <div><p class="eyebrow">DOSTĘP</p><h3 id="profile-access-heading">Project Weight Drop FREE</h3><p id="profile-access-detail">Sprawdzanie pakietu…</p></div>
                     <button id="profile-access-link" class="profile-access-link" type="button" aria-haspopup="dialog">Opcje PRO <span>›</span></button>
                 </section>
                 <section class="profile-plan-panel" aria-labelledby="profile-current-plan-heading">
@@ -950,7 +998,7 @@
                 </section>
                 <section class="profile-steps-card"><span class="progress-hub-icon orange"><svg><use href="#icon-steps"></use></svg></span><div><b>Dzisiejsze kroki</b><small>Aktualny zapis dzisiejszego dnia</small></div><strong id="profile-today-steps">—</strong></section>
                 <section class="profile-feature-card" aria-labelledby="profile-memory-heading">
-                    <div class="profile-section-title"><span class="progress-hub-icon amber"><svg><use href="#icon-coach"></use></svg></span><div><h3 id="profile-memory-heading">Pamięć Coacha</h3><p id="profile-memory-status">Pobieranie ustawień pamięci DEV…</p></div></div>
+                    <div class="profile-section-title"><span class="progress-hub-icon amber"><svg><use href="#icon-coach"></use></svg></span><div><h3 id="profile-memory-heading">Pamięć Coacha</h3><p id="profile-memory-status">Pobieranie ustawień pamięci…</p></div></div>
                     <div id="profile-memory-list" class="profile-memory-list"><p class="empty-history">Pobieranie…</p></div>
                 </section>
                 <section class="profile-feature-card profile-native-settings">
@@ -970,8 +1018,8 @@
                 </section>
                 <section id="profile-setup-panel" class="profile-setup-panel" aria-labelledby="profile-setup-heading" hidden>
                     <div class="profile-setup-progress-top">
-                        <span id="profile-setup-step-count">1 / 8</span>
-                        <div class="profile-setup-progress-track" role="progressbar" aria-label="Postęp uzupełniania profilu" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><i id="profile-setup-progress-fill"></i></div>
+                        <span id="profile-setup-step-count">1 / 10</span>
+                        <div class="profile-setup-progress-track" role="progressbar" aria-label="Postęp uzupełniania profilu" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i id="profile-setup-progress-fill"></i></div>
                     </div>
                     <header class="profile-setup-intro">
                         <p class="eyebrow">KONFIGURACJA STARTOWA</p>
@@ -996,7 +1044,7 @@
                         </div>
                         <div class="profile-setup-step" data-profile-setup-step="2" hidden>
                             <fieldset><legend>Styl żywienia</legend><div class="profile-setup-grid">
-                                <label>Dieta<select id="setup-diet" required><option value="keto">KETO</option><option value="low_carb">LOW CARB</option><option value="balanced">BALANCE</option><option value="balance_sport_pro">BALANCE SPORT PRO</option></select></label>
+                                <label>Dieta<select id="setup-diet" required><option value="keto">KETO</option><option value="low_carb">LOW CARB</option><option value="balanced">BALANCE</option><option value="balance_sport">BALANCE SPORT</option><option value="balance_sport_pro">BALANCE SPORT PRO</option><option value="low_gi">NISKI IG</option></select></label>
                             </div></fieldset>
                         </div>
                         <div class="profile-setup-step" data-profile-setup-step="3" hidden>
@@ -1032,12 +1080,34 @@
                                 </dl>
                             </section>
                             <label class="profile-setup-consent"><input id="profile-setup-health-consent" type="checkbox" required><span>Wyrażam zgodę na przetwarzanie danych potrzebnych do utworzenia profilu i planu zgodnie z <a href="/privacy.html?from=internet-app" target="_blank" rel="noopener">Polityką prywatności</a>.</span></label>
-                            <div class="profile-setup-submit"><strong>Na podstawie tych danych utworzymy Twój pierwszy plan w DEV.</strong></div>
+                            <div class="profile-setup-submit"><strong>Na podstawie tych danych utworzymy Twój pierwszy plan w aplikacji.</strong></div>
                         </div>
+                        <section class="profile-setup-step profile-intake-choice-step" data-profile-setup-step="8" hidden aria-labelledby="profile-intake-choice-heading">
+                            <p class="eyebrow">DALSZE DOPASOWANIE</p>
+                            <h3 id="profile-intake-choice-heading">Jak chcesz kontynuować?</h3>
+                            <p>Osiem wcześniejszych kart zawiera dane potrzebne do utworzenia diety. Dodatkowe 24 pytania są dobrowolne i pomogą trenerowi dopasować żywienie oraz trening.</p>
+                            <div class="profile-intake-choice-grid">
+                                <button class="profile-intake-choice diet" type="button" data-intake-flow="diet">
+                                    <svg aria-hidden="true"><use href="#icon-meals"></use></svg><span><strong>Utwórz samą dietę</strong><small>Pomiń dodatkowy formularz</small></span><b>›</b>
+                                </button>
+                                <button class="profile-intake-choice questionnaire" type="button" data-intake-flow="questionnaire">
+                                    <svg aria-hidden="true"><use href="#icon-strength"></use></svg><span><strong>Uzupełnij formularz · 24 pytania</strong><small>Odpowiedzi zobaczy trener w panelu Diety i Treningu</small></span><b>›</b>
+                                </button>
+                            </div>
+                        </section>
+                        <section class="profile-setup-step profile-intake-questionnaire-step" data-profile-setup-step="9" hidden aria-labelledby="profile-intake-heading">
+                            <div class="profile-intake-intro">
+                                <p class="eyebrow">FORMULARZ STARTOWY</p>
+                                <h3 id="profile-intake-heading">24 pytania o dietę i trening</h3>
+                                <p>Pytania opisowe możesz pominąć. Dane z wcześniejszych kart zostaną wykorzystane bez ponownego wpisywania.</p>
+                            </div>
+                            <div id="profile-training-intake-fields" class="profile-training-intake-fields"></div>
+                            <label class="profile-setup-consent profile-intake-sharing-consent"><input id="profile-training-intake-consent" type="checkbox"><span>Zgadzam się zapisać odpowiedzi i udostępnić je mojemu trenerowi w panelu Diety i Treningu. Pola opisowe mogę pozostawić puste. Formularz nie zastępuje konsultacji medycznej.</span></label>
+                        </section>
                         <div class="profile-setup-navigation">
                             <button id="profile-setup-previous" class="tool-secondary-button" type="button" hidden>WSTECZ</button>
                             <button id="profile-setup-next" class="tool-primary-button" type="button">DALEJ</button>
-                            <button id="profile-setup-submit" class="tool-primary-button" type="submit" hidden>GENERUJ MÓJ PLAN</button>
+                            <button id="profile-setup-submit" class="tool-primary-button" type="submit" hidden>GENERUJ PLAN I ZAPISZ FORMULARZ</button>
                         </div>
                         <p id="profile-setup-status" class="profile-setup-status" role="status" aria-live="polite"></p>
                     </form>
@@ -1045,7 +1115,7 @@
                 <div class="profile-data-panel" id="profile-data-panel" aria-busy="true">
                     <div class="section-heading">
                         <div><p class="eyebrow">DANE KONTA</p><h2>Ustawienia planu</h2></div>
-                        <p id="profile-data-message" role="status" aria-live="polite">Pobieranie własnego profilu DEV…</p>
+                        <p id="profile-data-message" role="status" aria-live="polite">Pobieranie własnego profilu…</p>
                     </div>
                     <dl class="profile-data-grid">
                         <div><dt>Status profilu</dt><dd id="profile-onboarding">—</dd></div>
@@ -1059,7 +1129,7 @@
                         <div><dt>Trening siłowy</dt><dd id="profile-strength">—</dd></div>
                         <div><dt>Średnia kroków</dt><dd id="profile-average-steps">—</dd></div>
                         <div><dt>Strefa czasowa</dt><dd id="profile-timezone">—</dd></div>
-                        <div><dt>Aktywny plan DEV</dt><dd id="profile-plan-status">—</dd></div>
+                        <div><dt>Aktywny plan</dt><dd id="profile-plan-status">—</dd></div>
                     </dl>
                 </div>
                 <section class="danger-zone" aria-labelledby="profile-reset-heading">
@@ -1072,11 +1142,20 @@
                     </div>
                     <button id="open-profile-reset" class="danger-button" type="button">Zresetuj profil i postępy</button>
                 </section>
+                <section class="danger-zone profile-training-reset-zone" aria-labelledby="profile-training-reset-heading">
+                    <div>
+                        <p class="eyebrow">TRENING</p>
+                        <h3 id="profile-training-reset-heading">Wyczyść dane treningowe</h3>
+                        <p>Usuń własne plany, terminy, historię sesji i rekordy treningowe. Dieta, konto i dane zdrowotne pozostaną bez zmian. Aktywne plany i kopia trenera zostaną zachowane.</p>
+                        <p id="profile-training-reset-result" class="profile-reset-result" role="status" aria-live="polite"></p>
+                    </div>
+                    <button id="open-training-data-reset" class="training-data-reset-button" type="button">Wyczyść treningi</button>
+                </section>
                 <section id="profile-delete-account-zone" class="danger-zone profile-delete-account-zone" aria-labelledby="profile-delete-account-heading" hidden>
                     <div>
                         <p class="eyebrow">KONTO</p>
                         <h3 id="profile-delete-account-heading">Usuń konto na stałe</h3>
-                        <p>Trwale usunie konto logowania i powiązane z nim dane Project Weight Drop DEV. Jeśli używasz tego samego konta w aplikacji Android DEV, utracisz dostęp do tych danych również tam.</p>
+                        <p>Trwale usunie konto logowania i powiązane z nim dane Project Weight Drop. Jeśli używasz tego samego konta w aplikacji Android, utracisz dostęp do tych danych również tam.</p>
                         <p class="delete-account-retained">Subskrypcję Google Play trzeba anulować osobno w ustawieniach Google Play.</p>
                     </div>
                     <button id="open-delete-account" class="delete-account-button" type="button">Trwale usuń konto i dane</button>
@@ -1117,17 +1196,216 @@
 </div>
 
 <div id="shortcut-scrim" class="shortcut-scrim" hidden></div>
-<button id="shortcut-handle" class="shortcut-handle" type="button" aria-label="Otwórz skróty" aria-controls="shortcut-drawer" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+<button id="shortcut-handle" class="shortcut-handle" type="button" aria-label="Otwórz skróty" aria-controls="shortcut-drawer" aria-expanded="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h12"/></svg></button>
 <aside id="shortcut-drawer" class="shortcut-drawer" aria-label="Skróty aplikacji" aria-hidden="true" inert>
     <p class="eyebrow">SKRÓTY</p>
-    <button type="button" data-shortcut="diary"><svg><use href="#icon-meals"></use></svg><span>Dziennik</span></button>
-    <button type="button" data-shortcut="fridge"><svg><use href="#icon-fridge"></use></svg><span>Lodówka</span></button>
-    <button type="button" data-shortcut="coach"><svg><use href="#icon-coach"></use></svg><span>Coach</span></button>
-    <button type="button" data-shortcut="support"><svg><use href="#icon-coach"></use></svg><span>Czat z Przemalą</span></button>
-    <button type="button" data-shortcut="challenges"><svg><use href="#icon-event"></use></svg><span>Wyzwanie 30 dni</span></button>
-    <button type="button" data-shortcut="przemala"><svg><use href="#icon-strength"></use></svg><span>Challenge Przemali</span></button>
-    <button type="button" data-shortcut="community"><svg><use href="#icon-community"></use></svg><span>Społeczność</span></button>
+    <div id="shortcut-main-links">
+        <button type="button" class="shortcut-row compact" data-shortcut="calculators" aria-expanded="false" aria-controls="shortcut-calculators"><span class="shortcut-icon-box"><svg><use href="#icon-calculator"></use></svg></span><span data-shortcut-label>Kalkulatory</span><b aria-hidden="true">›</b></button>
+        <button type="button" class="shortcut-row" data-shortcut="watch"><span class="shortcut-icon-box"><svg><use href="#icon-watch"></use></svg></span><span data-shortcut-label>Pomiary z zegarka</span><small>Health Connect</small><b aria-hidden="true">›</b></button>
+        <button type="button" class="shortcut-illustrated" data-shortcut="support"><img src="./assets/shortcut-brand-icon-coach.png" alt=""><span data-shortcut-label>Czat live</span></button>
+        <button type="button" class="shortcut-illustrated" data-shortcut="challenges"><img src="./assets/shortcut-brand-icon-event.png" alt=""><span data-shortcut-label>Wyzwanie 30 dni</span></button>
+        <button type="button" class="shortcut-illustrated" data-shortcut="team-challenge"><img src="./assets/shortcut-brand-icon-trophy.png" alt=""><span data-shortcut-label>Challenge Team</span></button>
+        <button type="button" class="shortcut-illustrated" data-shortcut="community"><img src="./assets/shortcut-brand-icon-profile.png" alt=""><span data-shortcut-label>Społeczność</span></button>
+    </div>
+    <section id="shortcut-calculators" class="shortcut-calculator-panel" aria-label="Kalkulatory" hidden>
+        <button class="shortcut-back-button" type="button" data-shortcut-back><svg><use href="#icon-arrow"></use></svg><span>Wróć do skrótów</span></button>
+        <p class="calculator-menu-caption">WYBIERZ KALKULATOR</p>
+        <button class="calculator-menu-item" type="button" data-open-calculator="energy"><span class="calculator-menu-icon">🔥</span><span><strong>Zapotrzebowanie kcal</strong><small>RMR i dzienne kcal</small></span><b>›</b></button>
+        <button class="calculator-menu-item" type="button" data-open-calculator="one-rm"><span class="calculator-menu-icon">🏋️</span><span><strong>Ciężar maksymalny</strong><small>1RM</small></span><b>›</b></button>
+        <button class="calculator-menu-item" type="button" data-open-calculator="strength"><span class="calculator-menu-icon">💪</span><span><strong>Poziom siły</strong><small>1RM, porównanie i historia</small></span><b>›</b></button>
+        <button class="calculator-menu-item" type="button" data-open-calculator="running"><span class="calculator-menu-icon">🏃</span><span><strong>Poziom biegowy</strong><small>Tempo, prognozy i porównanie</small></span><b>›</b></button>
+        <button class="calculator-menu-item" type="button" data-open-calculator="cycling"><span class="calculator-menu-icon">🚴</span><span><strong>Kalkulator kolarski</strong><small>Przejazd, moc i historia</small></span><b>›</b></button>
+        <button class="calculator-menu-item" type="button" data-open-calculator="swimming"><span class="calculator-menu-icon">🏊</span><span><strong>Kalkulator pływania</strong><small>Wynik, test CSS, postępy</small></span><b>›</b></button>
+    </section>
 </aside>
+
+<section id="web-watch-screen" class="web-watch-screen" hidden aria-modal="true" role="dialog" aria-labelledby="web-watch-title">
+    <button class="web-watch-scrim" type="button" data-watch-close aria-label="Zamknij pomiary z zegarka" tabindex="-1"></button>
+    <section class="web-watch-panel" role="document">
+        <header class="web-watch-heading">
+            <span class="web-watch-icon"><svg aria-hidden="true"><use href="#icon-watch"></use></svg></span>
+            <span><h2 id="web-watch-title" data-watch-copy="title">Pomiary z zegarka</h2><small data-watch-copy="subtitle">Dane udostępnione przez Health Connect</small></span>
+            <button type="button" class="web-watch-close" data-watch-close aria-label="Zamknij">×</button>
+        </header>
+        <div class="web-watch-metrics" aria-label="Odczyty z zegarka">
+            <article><span data-watch-copy="heartRate">Puls</span><strong>—</strong><small>bpm</small></article>
+            <article><span data-watch-copy="steps">Kroki dziś</span><strong>—</strong><small data-watch-copy="deviceData">z urządzenia</small></article>
+            <article><span data-watch-copy="activeCalories">Kalorie aktywne</span><strong>—</strong><small data-watch-copy="kcal">kcal</small></article>
+            <article><span data-watch-copy="lastReading">Ostatni odczyt</span><strong>—</strong><small data-watch-copy="noData">brak danych</small></article>
+            <article><span data-watch-copy="sleep">Sen</span><strong>—</strong><small data-watch-copy="noData">brak danych</small></article>
+            <article><span>SpO₂</span><strong>—</strong><small data-watch-copy="noData">brak danych</small></article>
+        </div>
+        <div class="web-watch-trends">
+            <section><h3 data-watch-copy="pulseTrend">Historia pulsu</h3><p data-watch-copy="noReadings">Brak odczytów z Health Connect.</p></section>
+            <section><h3 data-watch-copy="weeklySteps">Kroki w tym tygodniu</h3><p data-watch-copy="noReadings">Brak odczytów z Health Connect.</p></section>
+        </div>
+        <div class="web-watch-platform-note" role="status">
+            <strong data-watch-copy="browserTitle">Health Connect niedostępny w przeglądarce</strong>
+            <p data-watch-copy="browserBody">Strona nie może odczytywać danych z zegarka. Połączenie i automatyczne pomiary są dostępne w aplikacji Android.</p>
+        </div>
+        <button id="web-watch-manual-steps" class="web-watch-manual-button" type="button" data-watch-copy="manualSteps">Wpisz kroki ręcznie</button>
+    </section>
+</section>
+
+<section id="web-calculator-screen" class="web-calculator-screen" hidden aria-modal="true" role="dialog" aria-labelledby="web-calculator-title">
+    <header class="web-calculator-header">
+        <button id="web-calculator-back" class="web-calculator-back" type="button" aria-label="Wróć">‹</button>
+        <img src="./brand-logo.png" alt="Project Weight Drop &amp; Garaż Zdrowia">
+        <span id="web-calculator-title">Kalkulator</span>
+    </header>
+    <main class="web-calculator-body">
+        <section class="web-calculator-tool" data-calculator-tool="energy" hidden>
+            <p class="eyebrow">KALKULATORY</p><h1>Kalkulator zapotrzebowania</h1><p class="web-calculator-lead">Szacunek RMR i dziennego zapotrzebowania. Wynik nie zmienia celu kalorii ani jadłospisu.</p>
+            <form id="shortcut-energy-form" class="web-calculator-form" novalidate>
+                <label>Wiek<input name="age" type="number" min="18" max="100" inputmode="numeric" placeholder="18–100 lat"></label>
+                <label>Wzrost (cm)<input name="height" type="number" min="130" max="220" step="0.1" inputmode="decimal" placeholder="130–220 cm"></label>
+                <label>Masa (kg)<input name="weight" type="number" min="35" max="300" step="0.1" inputmode="decimal" placeholder="35–300 kg"></label>
+                <label>Płeć do wzoru<select name="sex"><option value="">Wybierz</option><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></label>
+                <label>Aktywność<select name="activity"><option value="1.2">Bardzo niska · 1,20</option><option value="1.3">Niska · 1,30</option><option value="1.4">Lekka · 1,40</option><option value="1.5" selected>Umiarkowana · 1,50</option><option value="1.6">Wysoka · 1,60</option><option value="1.7">Bardzo wysoka · 1,70</option></select></label>
+                <div class="shortcut-calculator-results" aria-live="polite"><span>Spoczynkowe RMR<strong id="shortcut-energy-rmr">—</strong></span><span>Dzienne zapotrzebowanie<strong id="shortcut-energy-tdee">—</strong></span></div>
+            </form>
+        </section>
+        <section class="web-calculator-tool" data-calculator-tool="one-rm" hidden>
+            <p class="eyebrow">KALKULATORY</p><h1>Kalkulator ciężaru maksymalnego</h1><p class="web-calculator-lead">Szacunkowe 1RM z wykonanego ciężaru i liczby powtórzeń.</p>
+            <form id="shortcut-1rm-form" class="web-calculator-form" novalidate>
+                <label>Ciężar (kg)<input id="shortcut-1rm-weight" type="text" inputmode="decimal" placeholder="np. 60"></label>
+                <label>Powtórzenia<input id="shortcut-1rm-reps" type="number" min="1" max="20" inputmode="numeric" placeholder="1–20"></label>
+                <div class="shortcut-calculator-results"><span>1RM Epley<strong id="shortcut-1rm-epley">—</strong></span><span>1RM Brzycki<strong id="shortcut-1rm-brzycki">—</strong></span></div>
+                <p id="shortcut-1rm-loads" class="shortcut-calculator-note" aria-live="polite">Wpisz ciężar i 1–20 powtórzeń.</p>
+            </form>
+        </section>
+        <section class="web-calculator-tool" data-calculator-tool="running" hidden>
+            <p class="eyebrow">KALKULATORY · BIEGANIE</p><h1>Kalkulator poziomu biegowego</h1><p class="web-calculator-lead">Tempo, prognozy czasu i porównanie z wynikami zawodów.</p>
+            <form id="web-running-form" class="web-calculator-form running-calculator-form" novalidate>
+                <label>Dystans<select name="distance"><option value="100">100 m</option><option value="200">200 m</option><option value="400">400 m</option><option value="800">800 m</option><option value="1000">1 km</option><option value="1500">1500 m</option><option value="1609.344">1 mila</option><option value="2000">2 km</option><option value="3000">3 km</option><option value="5000" selected>5 km</option><option value="10000">10 km</option><option value="21097.5">Półmaraton</option><option value="42195">Maraton</option><option value="custom">Własny dystans</option></select></label>
+                <label id="web-running-custom-wrap" hidden>Dystans własny (m)<input name="customDistance" type="number" min="100" max="100000" step="1" inputmode="numeric" placeholder="100–100 000 m"></label>
+                <fieldset><legend>Czas na dystansie</legend><div class="running-time-fields"><label>Godziny<input name="hours" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></label><label>Minuty<input name="minutes" type="number" min="0" max="59" inputmode="numeric" placeholder="min"></label><label>Sekundy<input name="seconds" type="number" min="0" max="59" inputmode="numeric" placeholder="sek"></label></div></fieldset>
+                <div class="running-input-grid"><label>Wiek<input name="age" type="number" min="18" max="100" inputmode="numeric" placeholder="18–100"></label><label>Płeć do porównania<select name="sex"><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></label></div>
+                <label>Rodzaj aktywności<select name="activity"><option value="race">Zawody</option><option value="max-test">Test maksymalny</option><option value="training">Trening</option><option value="treadmill">Bieżnia mechaniczna</option></select></label>
+                <label>Masa ciała (kg) · opcjonalnie<input name="weight" type="number" min="20" max="400" step="0.1" inputmode="decimal" placeholder="np. 75"></label>
+            </form>
+            <p id="web-running-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+            <section id="web-running-results" class="web-running-results" hidden aria-live="polite">
+                <div class="running-metric-grid"><article><span>Tempo / km</span><strong id="web-running-pace-km">—</strong></article><article><span>Prędkość</span><strong id="web-running-speed">—</strong></article><article><span>Tempo / mila</span><strong id="web-running-pace-mile">—</strong></article></div>
+                <article id="web-running-level-card" class="running-level-card" hidden><span>Poziom biegowy</span><strong id="web-running-level">—</strong><small id="web-running-percentile">—</small></article>
+                <article id="web-running-age-grade-card" class="running-info-card" hidden><strong>Age Grade</strong><span id="web-running-age-grade">—</span><small id="web-running-age-grade-note"></small></article>
+                <article class="running-forecast-card"><h2>Prognozy czasu · Riegel</h2><div id="web-running-forecasts" class="running-forecast-grid"></div></article>
+                <button id="web-running-save" class="web-calculator-primary" type="button">Zapisz wynik</button>
+                <section class="running-history-card"><h2>Ostatnie wyniki</h2><div id="web-running-history"><p class="shortcut-calculator-note">Zapisane wyniki będą widoczne na tym koncie.</p></div></section>
+            </section>
+            <p class="web-calculator-attribution">Dane zawodów: <a href="https://github.com/koolkam00/pace-notes/releases/tag/master-20261103b" target="_blank" rel="noopener">Pace Notes Master Half + Marathon Results Dataset</a>, CC BY 4.0. Normy Age Grade: <a href="https://github.com/AlanLyttonJones/Age-Grade-Tables/tree/master/2025%20Files" target="_blank" rel="noopener">WMA/USATF 2025</a>, CC0. Prognoza Riegla jest estymacją, nie gwarancją wyniku.</p>
+        </section>
+        <section class="web-calculator-tool" data-calculator-tool="strength" hidden>
+            <p class="eyebrow">KALKULATORY · TRENING SIŁOWY</p><h1>Poziom siły</h1><p class="web-calculator-lead">Oszacuj 1RM i porównaj wynik z osobami trenującymi na siłowni lub zawodnikami.</p>
+            <form id="web-strength-form" class="web-calculator-form" novalidate>
+                <label>Szukaj ćwiczenia z atlasu<input id="web-strength-search" type="search" autocomplete="off" placeholder="np. wyciskanie sztangi"><small id="web-strength-selected">Wybrane: Wyciskanie sztangi leżąc</small></label>
+                <div id="web-strength-exercise-options" class="strength-exercise-options" role="listbox" aria-label="Wyniki wyszukiwania ćwiczeń"></div>
+                <input id="web-strength-exercise-id" type="hidden" value="chest-press">
+                <div class="running-input-grid"><label>Ciężar z serii<input name="liftWeight" type="number" min="0.01" max="2204.62" step="any" inputmode="decimal" placeholder="kg"></label><label>Powtórzenia<input name="repetitions" type="number" min="1" max="20" step="1" value="1"></label></div>
+                <div class="running-input-grid"><label>Masa ciała<input name="bodyWeight" type="number" min="30" max="350" step="any" placeholder="kg"></label><label>Jednostka<select name="unit"><option value="kg">kg</option><option value="lb">lb</option></select></label></div>
+                <div class="running-input-grid"><label>Wiek · opcjonalnie<input name="age" type="number" min="18" max="100" placeholder="18–100"></label><label>Płeć do porównania<select name="sex"><option value="">Wybierz</option><option value="male">Mężczyzna</option><option value="female">Kobieta</option></select></label></div>
+                <p class="shortcut-calculator-note">Dla ćwiczeń z masą własnego ciała, hantlami i maszyną obliczamy 1RM wyłącznie z wpisanego obciążenia. Normy porównawcze są dostępne tylko dla dokładnie obsługiwanych ćwiczeń.</p>
+                <button id="web-strength-calculate" class="web-calculator-primary" type="button">Oblicz poziom siły</button>
+            </form>
+            <p id="web-strength-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+            <section id="web-strength-results" class="web-running-results" hidden>
+                <button id="web-strength-edit" class="strength-edit-button" type="button">Edytuj dane</button>
+                <article class="strength-result-hero"><span id="web-strength-exercise-name">—</span><div><p>1RM · Epley</p><strong id="web-strength-epley">—</strong></div><div><p>1RM · Brzycki</p><strong id="web-strength-brzycki">—</strong></div><small id="web-strength-relative"></small></article>
+                <article class="running-history-card strength-comparison-card"><h2>Porównanie z innymi</h2><p class="shortcut-calculator-note">Grupy odniesienia są liczone osobno; wyniki zawodów nie reprezentują wszystkich ćwiczących.</p>
+                    <nav class="web-calculator-tabs strength-population-tabs" role="tablist" aria-label="Grupa porównawcza"><button type="button" role="tab" aria-selected="true" data-strength-population="gym">Siłownia</button><button type="button" role="tab" aria-selected="false" data-strength-population="competition">Zawody</button></nav>
+                    <p id="web-strength-reference-status" class="web-calculator-status" role="status" aria-live="polite"></p><div id="web-strength-rank"></div><div id="web-strength-standards"></div>
+                    <a class="strength-attribution" href="https://fitnessvolt.com/strength-standards/strength-data/" target="_blank" rel="noopener">Powered by FitnessVolt · dane CC BY 4.0</a>
+                </article>
+                <button id="web-strength-save" class="web-calculator-primary" type="button">Zapisz wynik</button><p id="web-strength-save-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+            </section>
+            <section class="running-history-card strength-history-card"><h2>Historia wyników</h2><div id="web-strength-history"><p class="shortcut-calculator-note">Brak zapisanych wyników.</p></div></section>
+        </section>
+        <section class="web-calculator-tool" data-calculator-tool="cycling" hidden>
+            <p class="eyebrow">KALKULATORY · KOLARSTWO</p><h1>Kalkulator poziomu kolarskiego</h1><p class="web-calculator-lead">Wynik, tempo, moc i historia przejazdów. Obliczenia działają lokalnie.</p>
+            <nav class="web-calculator-tabs" role="tablist" aria-label="Kalkulator kolarski">
+                <button type="button" role="tab" aria-selected="true" data-cycling-tab="ride">Przejazd</button><button type="button" role="tab" aria-selected="false" data-cycling-tab="power">Moc i FTP</button><button type="button" role="tab" aria-selected="false" data-cycling-tab="history">Historia</button>
+            </nav>
+            <section data-cycling-panel="ride">
+                <form id="web-cycling-form" class="web-calculator-form" novalidate>
+                    <h2 class="cycling-section-title">Dane przejazdu</h2>
+                    <div class="running-input-grid"><label>Dystans<input name="distance" type="number" min="0.001" max="1000" step="any" inputmode="decimal" placeholder="np. 40"></label><label>Jednostka<select name="distanceUnit"><option value="km">km</option><option value="mi">mile</option></select></label></div>
+                    <fieldset><legend>Czas całkowity · wymagany</legend><div class="running-time-fields"><label>Godziny<input name="elapsedH" type="number" min="0" max="99" placeholder="0"></label><label>Minuty<input name="elapsedM" type="number" min="0" max="59" placeholder="min"></label><label>Sekundy<input name="elapsedS" type="number" min="0" max="59" placeholder="sek"></label></div></fieldset>
+                    <fieldset><legend>Czas w ruchu · opcjonalny</legend><div class="running-time-fields"><label>Godziny<input name="movingH" type="number" min="0" max="99" placeholder="0"></label><label>Minuty<input name="movingM" type="number" min="0" max="59" placeholder="min"></label><label>Sekundy<input name="movingS" type="number" min="0" max="59" placeholder="sek"></label></div></fieldset>
+                    <label>Czas do obliczeń<select name="timeBasis"><option value="elapsed">Czas całkowity</option><option value="moving">Czas w ruchu</option></select></label>
+                    <div class="running-input-grid"><label>Typ roweru<select name="bikeType"><option value="ROAD">Szosowy</option><option value="GRAVEL">Gravel</option><option value="MTB">MTB</option><option value="CITY">Miejski</option><option value="TRAINER">Trenażer</option><option value="E_BIKE">E-bike</option><option value="OTHER">Inny</option></select></label><label>Rodzaj przejazdu<select name="rideType"><option value="RACE">Zawody</option><option value="MAX_TEST" selected>Test maksymalny</option><option value="TRAINING">Trening</option></select></label></div>
+                    <div class="running-input-grid"><label>Profil trasy<select name="routeProfile"><option value="FLAT">Płaski</option><option value="HILLY">Pofałdowany</option><option value="MOUNTAIN">Górski</option><option value="INDOOR">W pomieszczeniu</option><option value="OTHER">Inny</option></select></label><label>Nazwa trasy · opcjonalnie<input name="routeName" maxlength="80" placeholder="np. pętla parkowa"></label></div>
+                    <label>Data<input name="date" type="date"></label>
+                    <div class="running-input-grid"><label>Wiek · opcjonalnie<input name="age" type="number" min="18" max="100" placeholder="18–100"></label><label>Płeć do porównania<select name="sex"><option value="M">Mężczyzna</option><option value="F">Kobieta</option></select></label></div>
+                    <div class="running-input-grid"><label>Masa ciała · opcjonalnie<input name="bodyWeight" type="number" min="1" max="500" step="any" placeholder="kg"></label><label>Przewyższenie · opcjonalnie<input name="ascent" type="number" min="0" max="20000" step="any" placeholder="metry"></label></div>
+                    <div class="running-input-grid"><label>Średnie nachylenie %<input name="grade" type="number" min="-30" max="30" step="any" value="0"></label><label>Wiatr · opcjonalnie<input name="wind" type="number" min="0" max="300" step="any" value="0"></label></div>
+                    <div class="running-input-grid"><label>Jednostka wiatru<select name="windUnit"><option value="kmh">km/h</option><option value="ms">m/s</option></select></label><label>Kierunek wiatru<select name="windDirection"><option value="CALM">Bez wiatru</option><option value="HEADWIND">Czołowy</option><option value="TAILWIND">Tylny</option></select></label></div>
+                    <label>Pogoda, nawierzchnia lub uwagi<input name="weatherNote" maxlength="140" placeholder="opcjonalnie"></label>
+                    <button class="web-calculator-primary" type="button" id="web-cycling-calculate">Oblicz wynik</button>
+                </form>
+                <p id="web-cycling-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+                <section id="web-cycling-results" class="web-running-results" hidden>
+                    <article class="cycling-result-card"><span>Twój wynik z jazdy</span><strong id="web-cycling-speed">—</strong><small id="web-cycling-result-meta"></small></article>
+                    <div class="running-metric-grid"><article><span>Tempo / km</span><strong id="web-cycling-pace-km">—</strong></article><article><span>Tempo / mila</span><strong id="web-cycling-pace-mi">—</strong></article><article><span>Dystans</span><strong id="web-cycling-distance-result">—</strong></article></div>
+                    <div id="web-cycling-comparison" class="running-info-card" hidden></div>
+                    <button id="web-cycling-save" class="web-calculator-primary" type="button">Zapisz wynik</button>
+                </section>
+            </section>
+            <section data-cycling-panel="power" hidden>
+                <form id="web-cycling-power-form" class="web-calculator-form" novalidate>
+                    <h2 class="cycling-section-title">Moc i FTP</h2><p class="web-calculator-lead">Moc zmierzona i modelowana to osobne wartości. FTP, VO₂max ani kalorii nie wyliczamy z samej prędkości.</p>
+                    <label>Moc z miernika (W) · opcjonalnie<input name="measuredPower" type="number" min="1" max="2500" step="any" placeholder="W"></label>
+                    <label>FTP zmierzone lub z aplikacji (W)<input name="measuredFtp" type="number" min="1" max="2000" step="any" placeholder="W"></label>
+                    <label>Średnia moc z maksymalnego testu 20 min (W)<input name="max20" type="number" min="1" max="2000" step="any" placeholder="W"></label>
+                    <p id="web-cycling-power-note" class="shortcut-calculator-note"></p>
+                    <div id="web-cycling-power-results" class="web-running-results" hidden></div>
+                    <h2 class="cycling-section-title">Orientacyjny model mocy</h2>
+                    <p class="web-calculator-lead">Szacunek stałej jazdy szosowej lub gravelowej, nie pomiar z miernika.</p>
+                    <div class="running-input-grid"><label>Masa roweru (kg)<input name="bikeMass" type="number" min="0.5" max="80" step="any" value="8"></label><label>Bagaż (kg)<input name="luggageMass" type="number" min="0" max="100" step="any" value="0"></label></div>
+                    <div class="running-input-grid"><label>Crr<input name="crr" type="number" min="0.0001" max="0.1" step="any" value="0.005"></label><label>Gęstość powietrza<input name="airDensity" type="number" min="0.5" max="2" step="any" value="1.226"></label></div>
+                    <div class="running-input-grid"><label>CdA (m²)<input name="cda" type="number" min="0.05" max="1.5" step="any" value="0.32"></label><label>Sprawność 0–1<input name="efficiency" type="number" min="0.5" max="1" step="any" value="0.97"></label></div>
+                    <p id="web-cycling-model-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+                    <div id="web-cycling-model-result" class="running-info-card" hidden></div>
+                </form>
+            </section>
+            <section data-cycling-panel="history" hidden class="running-history-card"><h2>Historia przejazdów</h2><div id="web-cycling-history"><p class="shortcut-calculator-note">Brak zapisanych wyników.</p></div></section>
+            <details class="cycling-method"><summary>Metoda i ograniczenia</summary><p>Tempo i prędkość wynikają z dystansu i wybranego czasu. FTP z testu 20 minut to 95% średniej mocy. Model mocy uwzględnia masę, nachylenie, wiatr, opory toczenia, opór aerodynamiczny i sprawność. To estymacja, a nie odczyt z miernika. Nie pokazujemy rankingu ani percentyla bez zweryfikowanej bazy porównawczej.</p></details>
+        </section>
+        <section class="web-calculator-tool" data-calculator-tool="swimming" hidden>
+            <p class="eyebrow">KALKULATORY · PŁYWANIE</p><h1>Kalkulator pływania</h1><p class="web-calculator-lead">Tempo, test CSS i lokalna historia wyników.</p>
+            <nav class="web-calculator-tabs" role="tablist" aria-label="Kalkulator pływania">
+                <button type="button" role="tab" aria-selected="true" data-swim-tab="result">Wynik</button><button type="button" role="tab" aria-selected="false" data-swim-tab="css">Test CSS</button><button type="button" role="tab" aria-selected="false" data-swim-tab="history">Postępy</button>
+            </nav>
+            <section data-swim-panel="result">
+                <form id="web-swim-result-form" class="web-calculator-form" novalidate>
+                    <label>Dystans<select name="distance"><option value="25">25 m</option><option value="50">50 m</option><option value="100" selected>100 m</option><option value="200">200 m</option><option value="400">400 m</option><option value="800">800 m</option><option value="1500">1500 m</option><option value="custom">Własny dystans</option></select></label>
+                    <label id="web-swim-custom-wrap" hidden>Dystans w metrach<input name="customDistance" type="number" min="1" max="100000" inputmode="numeric" placeholder="1–100 000 m"></label>
+                    <fieldset><legend>Czas</legend><div class="running-time-fields swim-time-fields"><label>Godziny<input name="hours" type="number" min="0" max="99" placeholder="0"></label><label>Minuty<input name="minutes" type="number" min="0" max="59" placeholder="min"></label><label>Sekundy<input name="seconds" type="number" min="0" max="59" placeholder="sek"></label><label>Setne<input name="hundredths" type="number" min="0" max="99" placeholder="00"></label></div></fieldset>
+                    <div class="running-input-grid"><label>Styl<select name="stroke"><option value="freestyle">Dowolny</option><option value="backstroke">Grzbietowy</option><option value="breaststroke">Klasyczny</option><option value="butterfly">Motylkowy</option><option value="individual_medley">Zmienny</option></select></label><label>Basen<select name="course"><option value="25">25 m</option><option value="50">50 m</option></select></label></div>
+                    <div class="running-input-grid"><label>Wiek · opcjonalnie<input name="age" type="number" min="1" max="120" placeholder="lata"></label><label>Masa (kg) · opcjonalnie<input name="weight" type="number" min="1" max="500" step="0.1" placeholder="kg"></label></div>
+                    <label>Rodzaj próby<select name="activity"><option value="race">Zawody</option><option value="max_test">Test maksymalny</option><option value="training">Trening</option></select></label>
+                </form>
+                <p id="web-swim-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+                <section id="web-swim-results" class="web-running-results" hidden>
+                    <div class="running-metric-grid"><article><span>Tempo / 100 m</span><strong id="web-swim-pace100">—</strong></article><article><span>Tempo / 50 m</span><strong id="web-swim-pace50">—</strong></article><article><span>Prędkość</span><strong id="web-swim-speed">—</strong></article></div>
+                    <article id="web-swim-laps" class="running-info-card" hidden></article>
+                    <article class="running-forecast-card"><h2>Projekcja tempa</h2><div id="web-swim-projections" class="running-forecast-grid"></div></article>
+                    <button id="web-swim-save" class="web-calculator-primary" type="button">Zapisz wynik</button>
+                </section>
+            </section>
+            <section data-swim-panel="css" hidden>
+                <form id="web-swim-css-form" class="web-calculator-form" novalidate>
+                    <p class="web-calculator-lead">Wprowadź maksymalne czasy na 200 m i 400 m. CSS = (czas 400 m − czas 200 m) / 2.</p>
+                    <fieldset><legend>Test 200 m</legend><div class="running-time-fields"><label>Godziny<input name="h200" type="number" min="0" max="99" placeholder="0"></label><label>Minuty<input name="m200" type="number" min="0" max="59" placeholder="min"></label><label>Sekundy<input name="s200" type="number" min="0" max="59" placeholder="sek"></label></div></fieldset>
+                    <fieldset><legend>Test 400 m</legend><div class="running-time-fields"><label>Godziny<input name="h400" type="number" min="0" max="99" placeholder="0"></label><label>Minuty<input name="m400" type="number" min="0" max="59" placeholder="min"></label><label>Sekundy<input name="s400" type="number" min="0" max="59" placeholder="sek"></label></div></fieldset>
+                </form>
+                <p id="web-swim-css-status" class="web-calculator-status" role="status" aria-live="polite"></p>
+                <section id="web-swim-css-results" class="web-running-results" hidden><div class="running-metric-grid"><article><span>Tempo CSS / 100 m</span><strong id="web-swim-css-pace">—</strong></article><article><span>Prędkość CSS</span><strong id="web-swim-css-speed">—</strong></article><article><span>Stosunek 400/200</span><strong id="web-swim-css-ratio">—</strong></article></div><p id="web-swim-css-note" class="shortcut-calculator-note"></p></section>
+            </section>
+            <section data-swim-panel="history" hidden class="running-history-card"><h2>Postępy pływackie</h2><div id="web-swim-history"><p class="shortcut-calculator-note">Brak zapisanych wyników.</p></div></section>
+            <p class="web-calculator-attribution">Aplikacja nie pokazuje percentyli ani punktów World Aquatics bez zweryfikowanych norm bazowych dla wybranego stylu, dystansu i długości basenu.</p>
+        </section>
+    </main>
+</section>
 
 <div id="managed-monday-modal" class="modal-backdrop" hidden>
     <section class="confirm-dialog managed-monday-dialog" role="dialog" aria-modal="true" aria-labelledby="managed-monday-title">
@@ -1145,7 +1423,7 @@
         <div class="weight-dialog-icon"><svg><use href="#icon-weight"></use></svg></div>
         <p class="eyebrow">POSTĘPY</p>
         <h2 id="weight-entry-title">Dodaj wagę</h2>
-        <p id="weight-entry-copy">Zapis będzie widoczny również w aplikacji Android DEV.</p>
+        <p id="weight-entry-copy">Zapis będzie widoczny również w aplikacji Android.</p>
         <form id="weight-entry-form" class="weight-entry-form">
             <label for="weight-entry-value">Aktualna waga</label>
             <div><input id="weight-entry-value" type="number" min="35" max="350" step="0.1" inputmode="decimal" required><span>kg</span></div>
@@ -1197,11 +1475,32 @@
     </section>
 </div>
 
+<div id="training-data-reset-modal" class="modal-backdrop" hidden>
+    <section class="confirm-dialog training-data-reset-dialog" role="dialog" aria-modal="true" aria-labelledby="training-data-reset-title" aria-describedby="training-data-reset-copy">
+        <p class="eyebrow">RESET TRENINGU</p>
+        <h2 id="training-data-reset-title">Wyczyścić dane treningowe?</h2>
+        <p id="training-data-reset-copy">Usuniemy Twoje własne plany, terminy, historię sesji i rekordy. Wcześniejsze treningi LIVE od trenera zostaną ukryte w Twoim dzienniku i rekordach, ale aktywne plany pozostaną dostępne, a trener zachowa swój zapis. Dieta, waga, pomiary, kroki i konto nie zostaną zmienione.</p>
+        <div class="reset-retained-note">
+            <strong>Zakres resetu</strong>
+            <span>Zmiana dotyczy tylko danych treningowych Twojego konta. Nie można jej cofnąć.</span>
+        </div>
+        <label class="reset-confirm-field" for="training-data-reset-confirmation">
+            <span>Aby potwierdzić, wpisz <strong>TRENING</strong></span>
+            <input id="training-data-reset-confirmation" type="text" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TRENING">
+        </label>
+        <p id="training-data-reset-status" class="profile-reset-status training-data-reset-status" role="status" aria-live="polite"></p>
+        <div class="confirm-dialog-actions">
+            <button id="cancel-training-data-reset" class="dialog-secondary-button" type="button">Anuluj</button>
+            <button id="confirm-training-data-reset" class="dialog-danger-button" type="button" disabled>Wyczyść treningi</button>
+        </div>
+    </section>
+</div>
+
 <div id="delete-account-modal" class="modal-backdrop" hidden>
     <section class="confirm-dialog delete-account-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-account-dialog-title" aria-describedby="delete-account-dialog-copy">
         <p class="eyebrow">NIEODWRACALNA OPERACJA</p>
         <h2 id="delete-account-dialog-title">Usunąć konto na stałe?</h2>
-        <p id="delete-account-dialog-copy">Usuniemy konto logowania oraz dane przypisane do niego w Project Weight Drop DEV, między innymi profil, plan, posiłki, pomiary, postępy i rozmowy. Jeśli korzystasz z Androida DEV na tym samym koncie, dane znikną również tam. Operacji nie można cofnąć.</p>
+        <p id="delete-account-dialog-copy">Usuniemy konto logowania oraz dane przypisane do niego w Project Weight Drop, między innymi profil, plan, posiłki, pomiary, postępy i rozmowy. Jeśli korzystasz z Androida na tym samym koncie, dane znikną również tam. Operacji nie można cofnąć.</p>
         <div class="delete-account-warning">
             <strong>Płatności PRO</strong>
             <span>Usunięcie konta nie anuluje subskrypcji Google Play — tę trzeba anulować osobno. Płatność Revolut na stronie nie odnawia się automatycznie.</span>
@@ -1265,7 +1564,7 @@
                 <p class="eyebrow">ROZSZERZENIE</p>
                 <h3 id="profile-completion-pro-heading">W PRO dodatkowo</h3>
                 <ul>
-                    <li>Jadłospis 7 dni: KETO, LOW CARB, BALANCE lub BALANCE SPORT PRO</li>
+                    <li>Jadłospis 7 dni: KETO, LOW CARB, BALANCE, BALANCE SPORT, BALANCE SPORT PRO lub NISKI IG</li>
                     <li>Regeneracje dni planu i zamiany posiłków</li>
                     <li>Lodówka, lista zakupów i AI Coach</li>
                     <li>Tygodniowa analiza i korekty planu</li>

@@ -17,6 +17,15 @@
     const LANGUAGE_COPY = Object.freeze({
         pl: {
             chooseLanguage: "Wybierz język",
+            homeMenuButton: "Menu",
+            homeMenuAria: "Menu aplikacji",
+            homeMenuWebsite: "Strona internetowa",
+            homeMenuInstagram: "Instagram",
+            homeMenuInstagramGarage: "Instagram Garaż Zdrowia",
+            homeMenuPwdWhatsapp: "Project Weight Drop",
+            homeMenuGarageWhatsapp: "Garaż Zdrowia",
+            homeMenuAbout: "O nas",
+            homeMenuTagline: "Lepsza wersja Ciebie<br>każdego dnia",
             backWebsite: "Wróć do strony głównej",
             webApp: "Aplikacja internetowa",
             signIn: "Logowanie",
@@ -47,7 +56,7 @@
             resetProfileProgress: "Zresetuj profil i postępy",
             adminActions: "Akcje administratora",
             readOnly: "Odczyt",
-            routes: { home: "Home", meals: "Posiłki", training: "Trening", fridge: "Lodówka", coach: "Coach", progress: "Progres", clients: "Klienci", myCoach: "Mój trener", profile: "Profil", "client-portal": "Klienci" },
+            routes: { home: "Home", meals: "Posiłki", training: "Trening", fridge: "Lodówka", coach: "Coach", progress: "Progres", clients: "Klienci", myCoach: "Mój trener", profile: "Profil", supplements: "Suplementacja", "client-portal": "Klienci" },
             supportChat: "Czat z Przemalą",
             clientPanel: "Panel podopiecznego",
             individualCoaching: "Prowadzenie indywidualne",
@@ -121,7 +130,7 @@
             reportUpcoming: "NIE TERAZ",
             clientPortalAccessEyebrow: "DOSTĘP DLA PODOPIECZNYCH",
             clientPortalOpenTitle: "Otwórz swój panel",
-            clientPortalPinPrompt: "Wpisz 6-cyfrowy PIN otrzymany od Przemali. Panel zostanie przypisany do Twojego konta.",
+            clientPortalPinPrompt: "Wpisz jeden 6-cyfrowy PIN od trenera, aby odblokować wspólny Panel Dieta i Panel Trening.",
             pinLabel: "PIN",
             pinNotStored: "PIN nie jest zapisywany w przeglądarce ani w profilu.",
             checkingPin: "SPRAWDZANIE PIN-U…",
@@ -215,6 +224,15 @@
         },
         en: {
             chooseLanguage: "Choose language",
+            homeMenuButton: "Menu",
+            homeMenuAria: "App menu",
+            homeMenuWebsite: "Website",
+            homeMenuInstagram: "Instagram",
+            homeMenuInstagramGarage: "Instagram Garage Zdrowia",
+            homeMenuPwdWhatsapp: "Project Weight Drop",
+            homeMenuGarageWhatsapp: "Garage Zdrowia",
+            homeMenuAbout: "About us",
+            homeMenuTagline: "A better you,<br>every day",
             backWebsite: "Back to the website",
             webApp: "Web application",
             signIn: "Sign in",
@@ -245,7 +263,7 @@
             resetProfileProgress: "Reset profile and progress",
             adminActions: "Administrator actions",
             readOnly: "View",
-            routes: { home: "Home", meals: "Meals", training: "Training", fridge: "Fridge", coach: "Coach", progress: "Progress", clients: "Clients", myCoach: "My coach", profile: "Profile", "client-portal": "Clients" },
+            routes: { home: "Home", meals: "Meals", training: "Training", fridge: "Fridge", coach: "Coach", progress: "Progress", clients: "Clients", myCoach: "My coach", profile: "Profile", supplements: "Supplements", "client-portal": "Clients" },
             supportChat: "Chat with Przemala",
             clientPanel: "Client panel",
             individualCoaching: "Individual coaching",
@@ -319,7 +337,7 @@
             reportUpcoming: "NOT DUE",
             clientPortalAccessEyebrow: "CLIENT ACCESS",
             clientPortalOpenTitle: "Open your panel",
-            clientPortalPinPrompt: "Enter the six-digit PIN provided by Przemala. The panel will be linked to your account.",
+            clientPortalPinPrompt: "Enter your coach's 6-digit PIN once to unlock both the Nutrition and Training panels.",
             pinLabel: "PIN",
             pinNotStored: "The PIN is not stored in your browser or profile.",
             checkingPin: "CHECKING PIN…",
@@ -413,6 +431,15 @@
         },
         de: {
             chooseLanguage: "Sprache wählen",
+            homeMenuButton: "Menü",
+            homeMenuAria: "App-Menü",
+            homeMenuWebsite: "Website",
+            homeMenuInstagram: "Instagram",
+            homeMenuInstagramGarage: "Instagram Garaż Zdrowia",
+            homeMenuPwdWhatsapp: "Project Weight Drop",
+            homeMenuGarageWhatsapp: "Garaż Zdrowia",
+            homeMenuAbout: "Über uns",
+            homeMenuTagline: "Jeden Tag eine<br>bessere Version von dir",
             backWebsite: "Zurück zur Website",
             webApp: "Web-Anwendung",
             signIn: "Anmelden",
@@ -443,7 +470,7 @@
             resetProfileProgress: "Profil und Fortschritt zurücksetzen",
             adminActions: "Administratoraktionen",
             readOnly: "Ansicht",
-            routes: { home: "Start", meals: "Mahlzeiten", training: "Training", fridge: "Kühlschrank", coach: "Coach", progress: "Fortschritt", clients: "Kunden", myCoach: "Mein Trainer", profile: "Profil", "client-portal": "Kunden" },
+            routes: { home: "Start", meals: "Mahlzeiten", training: "Training", fridge: "Kühlschrank", coach: "Coach", progress: "Fortschritt", clients: "Kunden", myCoach: "Mein Trainer", profile: "Profil", supplements: "Supplemente", "client-portal": "Kunden" },
             supportChat: "Chat mit Przemala",
             clientPanel: "Klientenbereich",
             individualCoaching: "Individuelle Betreuung",
@@ -517,7 +544,7 @@
             reportUpcoming: "NOCH NICHT",
             clientPortalAccessEyebrow: "KLIENTENZUGANG",
             clientPortalOpenTitle: "Bereich öffnen",
-            clientPortalPinPrompt: "Gib die sechsstellige PIN von Przemala ein. Der Bereich wird deinem Konto zugeordnet.",
+            clientPortalPinPrompt: "Gib einmal die 6-stellige PIN deines Trainers ein, um Ernährungs- und Trainingsbereich freizuschalten.",
             pinLabel: "PIN",
             pinNotStored: "Die PIN wird weder im Browser noch im Profil gespeichert.",
             checkingPin: "PIN WIRD GEPRÜFT…",
@@ -613,8 +640,8 @@
 
     const WEB_UX_COPY = Object.freeze({
         pl: {
-            shortcutsTitle: "Skróty", openShortcuts: "Otwórz skróty", closeShortcuts: "Zamknij skróty",
-            shortcutDiary: "Dziennik", shortcutSupport: "Czat z Przemalą", shortcutChallenges: "Wyzwanie 30 dni", shortcutPrzemala: "Challenge Przemali", shortcutBodyScan: "AI Body Scan", shortcutCommunity: "Społeczność",
+            shortcutsTitle: "Skróty", calculatorTitle: "Kalkulatory", shortcutBack: "Wróć do skrótów", openShortcuts: "Otwórz skróty", closeShortcuts: "Zamknij skróty",
+            shortcutCalculators: "Kalkulatory", shortcutDiary: "Dziennik", shortcutTrainingJournal: "Dziennik treningowy", shortcutAtlas: "Atlas ćwiczeń", shortcutFridge: "Lodówka", shortcutBodyScan: "AI Body Scan", shortcutCoach: "Coach", shortcutWatch: "Pomiary z zegarka", shortcutLiveChat: "Czat live", shortcutChallenges: "Wyzwanie 30 dni", shortcutTeamChallenge: "Challenge Team", shortcutCommunity: "Społeczność", watchNoHealthConnect: "Przeglądarka WWW nie łączy się z Health Connect. Kroki możesz wpisać ręcznie.",
             diaryDayEmpty: "Brak wpisów", diaryDayOpen: "Dzień otwarty", diaryDayClosed: "Dzień zamknięty", diaryDayIncomplete: "Niepełne dane",
             diaryLoading: "Wczytuję historię…", diaryUnavailable: "Nie udało się pobrać historii. Spróbuj ponownie.",
             diaryNoMeals: "Brak zapisanych posiłków w tym dniu.", diaryWeekLabel: "Tydzień", diaryWeekComplete: "dni zamknięte", diaryWeekEntries: "dni z wpisami",
@@ -631,11 +658,11 @@
             bodyScanResultConfidence: "Pewność analizy: bardzo niska. Wynik ma charakter informacyjny.", bodyScanUnavailable: "Nie udało się przeprowadzić analizy. Spróbuj ponownie później.",
             bodyScanCameraLabel: "Podgląd aparatu", bodyScanErrorImage: "Wybierz poprawne zdjęcie JPG, PNG lub WebP.",
             bodyScanClear: "Wyczyść zdjęcia", bodyScanMuscle: "Widoczny zarys mięśni", bodyScanFat: "Orientacyjny zakres tkanki tłuszczowej",
-            bodyScanHydration: "Nawodnienie", bodyScanSummary: "Podsumowanie", bodyScanIntro: "Dodaj zdjęcie przodu, boku i tyłu. Wynik jest orientacyjny i nie zastępuje pomiarów ani konsultacji medycznej.", bodyScanPrivacy: "Zdjęcia zostaną przesłane do usługi analizy AI tylko po Twoim zatwierdzeniu. Nie zapisujemy ich w historii konta.", bodyScanConsent: "Rozumiem, że wybrane zdjęcia zostaną jednorazowo wysłane do analizy AI i nie będą zapisywane w aplikacji.", bodyScanAnalyze: "Analizuj sylwetkę", bodyScanCapture: "Zrób zdjęcie", bodyScanCancelCamera: "Anuluj aparat", bodyScanBack: "Wróć do progresu", bodyScanPlaceholder: "Dodaj zdjęcie", bodyScanNeedsHttps: "Aparat wymaga bezpiecznego połączenia. Wybierz zdjęcie z galerii.", bodyScanMeasurements: "Użyj zapisanych obwodów jako kontekstu"
+            bodyScanHydration: "Nawodnienie", bodyScanSummary: "Podsumowanie", bodyScanIntro: "Dodaj zdjęcie przodu, boku i tyłu. Wynik jest orientacyjny i nie zastępuje pomiarów ani konsultacji medycznej.", bodyScanPrivacy: "Zdjęcia zostaną przesłane do usługi analizy AI tylko po Twoim zatwierdzeniu. Nie zapisujemy ich w historii konta.", bodyScanConsent: "Rozumiem, że wybrane zdjęcia zostaną jednorazowo wysłane do analizy AI i nie będą zapisywane w aplikacji.", bodyScanAnalyze: "Analizuj sylwetkę", bodyScanCapture: "Zrób zdjęcie", bodyScanCancelCamera: "Anuluj aparat", bodyScanBack: "Wróć do progresu", bodyScanBackHome: "Wróć do Home", bodyScanPlaceholder: "Dodaj zdjęcie", bodyScanNeedsHttps: "Aparat wymaga bezpiecznego połączenia. Wybierz zdjęcie z galerii.", bodyScanMeasurements: "Użyj zapisanych obwodów jako kontekstu"
         },
         en: {
-            shortcutsTitle: "Shortcuts", openShortcuts: "Open shortcuts", closeShortcuts: "Close shortcuts",
-            shortcutDiary: "Diary", shortcutSupport: "Chat with Przemala", shortcutChallenges: "30-day challenge", shortcutPrzemala: "Przemala Challenge", shortcutBodyScan: "AI Body Scan", shortcutCommunity: "Community",
+            shortcutsTitle: "Shortcuts", calculatorTitle: "Calculators", shortcutBack: "Back to shortcuts", openShortcuts: "Open shortcuts", closeShortcuts: "Close shortcuts",
+            shortcutCalculators: "Calculators", shortcutDiary: "Diary", shortcutTrainingJournal: "Training journal", shortcutAtlas: "Exercise atlas", shortcutFridge: "Fridge", shortcutBodyScan: "AI Body Scan", shortcutCoach: "Coach", shortcutWatch: "Watch measurements", shortcutLiveChat: "Live chat", shortcutChallenges: "30-day challenge", shortcutTeamChallenge: "Team Challenge", shortcutCommunity: "Community", watchNoHealthConnect: "The browser does not connect to Health Connect. You can enter your steps manually.",
             diaryDayEmpty: "No entries", diaryDayOpen: "Day open", diaryDayClosed: "Day closed", diaryDayIncomplete: "Incomplete data",
             diaryLoading: "Loading history…", diaryUnavailable: "Could not load history. Try again.",
             diaryNoMeals: "No meals recorded for this day.", diaryWeekLabel: "Week", diaryWeekComplete: "days closed", diaryWeekEntries: "days with entries",
@@ -652,11 +679,11 @@
             bodyScanResultConfidence: "Analysis confidence: very low. This result is informational.", bodyScanUnavailable: "Analysis failed. Please try again later.",
             bodyScanCameraLabel: "Camera preview", bodyScanErrorImage: "Choose a valid JPG, PNG or WebP image.",
             bodyScanClear: "Clear photos", bodyScanMuscle: "Visible muscle definition", bodyScanFat: "Approximate body-fat range",
-            bodyScanHydration: "Hydration", bodyScanSummary: "Summary", bodyScanIntro: "Add front, side and back photos. Results are informational and do not replace measurements or medical advice.", bodyScanPrivacy: "Photos are sent to the AI analysis service only after you confirm. They are not saved to your account history.", bodyScanConsent: "I understand the selected photos will be sent once for AI analysis and will not be saved in the app.", bodyScanAnalyze: "Analyze body scan", bodyScanCapture: "Take photo", bodyScanCancelCamera: "Close camera", bodyScanBack: "Back to Progress", bodyScanPlaceholder: "Add a photo", bodyScanNeedsHttps: "Camera access requires a secure connection. Choose a photo from your gallery.", bodyScanMeasurements: "Use saved measurements as context"
+            bodyScanHydration: "Hydration", bodyScanSummary: "Summary", bodyScanIntro: "Add front, side and back photos. Results are informational and do not replace measurements or medical advice.", bodyScanPrivacy: "Photos are sent to the AI analysis service only after you confirm. They are not saved to your account history.", bodyScanConsent: "I understand the selected photos will be sent once for AI analysis and will not be saved in the app.", bodyScanAnalyze: "Analyze body scan", bodyScanCapture: "Take photo", bodyScanCancelCamera: "Close camera", bodyScanBack: "Back to Progress", bodyScanBackHome: "Back to Home", bodyScanPlaceholder: "Add a photo", bodyScanNeedsHttps: "Camera access requires a secure HTTPS connection. Choose a photo from your gallery.", bodyScanMeasurements: "Use saved measurements as context"
         },
         de: {
-            shortcutsTitle: "Kurzbefehle", openShortcuts: "Kurzbefehle öffnen", closeShortcuts: "Kurzbefehle schließen",
-            shortcutDiary: "Tagebuch", shortcutSupport: "Chat mit Przemala", shortcutChallenges: "30-Tage-Challenge", shortcutPrzemala: "Przemala-Challenge", shortcutBodyScan: "AI Body Scan", shortcutCommunity: "Community",
+            shortcutsTitle: "Kurzbefehle", calculatorTitle: "Rechner", shortcutBack: "Zurück zu Kurzbefehlen", openShortcuts: "Kurzbefehle öffnen", closeShortcuts: "Kurzbefehle schließen",
+            shortcutCalculators: "Rechner", shortcutDiary: "Tagebuch", shortcutTrainingJournal: "Trainingsprotokoll", shortcutAtlas: "Übungsatlas", shortcutFridge: "Kühlschrank", shortcutBodyScan: "AI Body Scan", shortcutCoach: "Coach", shortcutWatch: "Uhrmesswerte", shortcutLiveChat: "Live-Chat", shortcutChallenges: "30-Tage-Challenge", shortcutTeamChallenge: "Team Challenge", shortcutCommunity: "Community", watchNoHealthConnect: "Der Browser verbindet sich nicht mit Health Connect. Schritte kannst du manuell eintragen.",
             diaryDayEmpty: "Keine Einträge", diaryDayOpen: "Tag offen", diaryDayClosed: "Tag abgeschlossen", diaryDayIncomplete: "Unvollständige Daten",
             diaryLoading: "Verlauf wird geladen…", diaryUnavailable: "Der Verlauf konnte nicht geladen werden. Bitte erneut versuchen.",
             diaryNoMeals: "Für diesen Tag sind keine Mahlzeiten gespeichert.", diaryWeekLabel: "Woche", diaryWeekComplete: "Tage abgeschlossen", diaryWeekEntries: "Tage mit Einträgen",
@@ -673,7 +700,7 @@
             bodyScanResultConfidence: "Analyse-Sicherheit: sehr niedrig. Das Ergebnis dient nur der Information.", bodyScanUnavailable: "Die Analyse ist fehlgeschlagen. Bitte später erneut versuchen.",
             bodyScanCameraLabel: "Kameravorschau", bodyScanErrorImage: "Wähle ein gültiges JPG-, PNG- oder WebP-Bild.",
             bodyScanClear: "Fotos entfernen", bodyScanMuscle: "Sichtbare Muskelkontur", bodyScanFat: "Ungefährer Körperfettbereich",
-            bodyScanHydration: "Flüssigkeitshaushalt", bodyScanSummary: "Zusammenfassung", bodyScanIntro: "Füge Fotos von vorn, von der Seite und von hinten hinzu. Das Ergebnis ist informativ und ersetzt keine Messungen oder ärztliche Beratung.", bodyScanPrivacy: "Die Fotos werden erst nach deiner Bestätigung an den KI-Analysedienst gesendet. Sie werden nicht im Kontoverlauf gespeichert.", bodyScanConsent: "Ich verstehe, dass die ausgewählten Fotos einmalig zur KI-Analyse gesendet und nicht in der App gespeichert werden.", bodyScanAnalyze: "Körperscan analysieren", bodyScanCapture: "Foto aufnehmen", bodyScanCancelCamera: "Kamera schließen", bodyScanBack: "Zurück zum Fortschritt", bodyScanPlaceholder: "Foto hinzufügen", bodyScanNeedsHttps: "Der Kamerazugriff erfordert eine sichere Verbindung. Wähle ein Galeriefoto.", bodyScanMeasurements: "Gespeicherte Messungen als Kontext verwenden"
+            bodyScanHydration: "Flüssigkeitshaushalt", bodyScanSummary: "Zusammenfassung", bodyScanIntro: "Füge Fotos von vorn, von der Seite und von hinten hinzu. Das Ergebnis ist informativ und ersetzt keine Messungen oder ärztliche Beratung.", bodyScanPrivacy: "Die Fotos werden erst nach deiner Bestätigung an den KI-Analysedienst gesendet. Sie werden nicht im Kontoverlauf gespeichert.", bodyScanConsent: "Ich verstehe, dass die ausgewählten Fotos einmalig zur KI-Analyse gesendet und nicht in der App gespeichert werden.", bodyScanAnalyze: "Körperscan analysieren", bodyScanCapture: "Foto aufnehmen", bodyScanCancelCamera: "Kamera schließen", bodyScanBack: "Zurück zum Fortschritt", bodyScanBackHome: "Zurück zum Start", bodyScanPlaceholder: "Foto hinzufügen", bodyScanNeedsHttps: "Der Kamerazugriff erfordert eine sichere Verbindung. Wähle ein Galeriefoto.", bodyScanMeasurements: "Gespeicherte Messungen als Kontext verwenden"
         }
     });
 
@@ -694,6 +721,67 @@
 
     function languageText(key) {
         return WEB_UX_COPY[currentLanguage]?.[key] ?? LANGUAGE_COPY[currentLanguage]?.[key] ?? LANGUAGE_COPY.pl[key] ?? key;
+    }
+
+    const WATCH_PANEL_COPY = Object.freeze({
+        pl: { title: "Pomiary z zegarka", subtitle: "Dane udostępnione przez Health Connect", heartRate: "Puls", steps: "Kroki dziś", activeCalories: "Kalorie aktywne", kcal: "kcal", lastReading: "Ostatni odczyt", noData: "brak danych", deviceData: "z urządzenia", sleep: "Sen", pulseTrend: "Historia pulsu", weeklySteps: "Kroki w tym tygodniu", noReadings: "Brak odczytów z Health Connect.", browserTitle: "Health Connect niedostępny w przeglądarce", browserBody: "Strona nie może odczytywać danych z zegarka. Połączenie i automatyczne pomiary są dostępne w aplikacji Android.", manualSteps: "Wpisz kroki ręcznie", close: "Zamknij pomiary z zegarka" },
+        en: { title: "Watch measurements", subtitle: "Data shared through Health Connect", heartRate: "Heart rate", steps: "Steps today", activeCalories: "Active calories", kcal: "kcal", lastReading: "Last reading", noData: "no data", deviceData: "from device", sleep: "Sleep", pulseTrend: "Heart rate history", weeklySteps: "Steps this week", noReadings: "No Health Connect readings.", browserTitle: "Health Connect is unavailable in this browser", browserBody: "This website cannot read watch data. Watch connection and automatic measurements are available in the Android app.", manualSteps: "Enter steps manually", close: "Close watch measurements" },
+        de: { title: "Uhrmesswerte", subtitle: "Über Health Connect bereitgestellte Daten", heartRate: "Puls", steps: "Schritte heute", activeCalories: "Aktive Kalorien", kcal: "kcal", lastReading: "Letzter Messwert", noData: "keine Daten", deviceData: "vom Gerät", sleep: "Schlaf", pulseTrend: "Pulsverlauf", weeklySteps: "Schritte diese Woche", noReadings: "Keine Health-Connect-Messwerte.", browserTitle: "Health Connect ist im Browser nicht verfügbar", browserBody: "Diese Website kann keine Uhrdaten lesen. Die Verbindung und automatische Messungen sind in der Android-App verfügbar.", manualSteps: "Schritte manuell eintragen", close: "Uhrmesswerte schließen" }
+    });
+
+    function renderWatchPanelCopy() {
+        const copy = WATCH_PANEL_COPY[currentLanguage] || WATCH_PANEL_COPY.pl;
+        document.querySelectorAll("[data-watch-copy]").forEach((element) => {
+            const value = copy[element.dataset.watchCopy];
+            if (value) element.textContent = value;
+        });
+        document.querySelectorAll("[data-watch-close]").forEach((element) => {
+            element.setAttribute("aria-label", copy.close);
+        });
+    }
+
+    const MEAL_BROWSER_COPY = Object.freeze({
+        pl: {
+            quickScan: "Skanuj", quickScanHint: "Kod kreskowy", quickVoice: "Głosem", quickPhoto: "Zdjęcie", quickManual: "Ręcznie", scanTitle: "Zeskanuj produkt", scanHelp: "Zeskanuj kod kreskowy lub wpisz go ręcznie.", cameraReady: "Aparat gotowy. Ustaw kod kreskowy w kadrze.", barcodeLabel: "Kod kreskowy", barcodePlaceholder: "np. 5901234123457", search: "Szukaj", cameraStart: "Uruchom aparat", cameraStop: "Zamknij aparat", cameraUnsupported: "Ta przeglądarka nie obsługuje skanowania aparatem. Wpisz kod ręcznie.", cameraSecure: "Skanowanie wymaga strony HTTPS. Wpisz kod kreskowy ręcznie.", cameraDenied: "Brak dostępu do aparatu. Sprawdź uprawnienia lub wpisz kod ręcznie.", cameraError: "Nie udało się uruchomić aparatu. Wpisz kod ręcznie.", barcodeInvalid: "Wpisz poprawny kod kreskowy (4–20 cyfr).", barcodeLoading: "Szukam produktu…", barcodeMissing: "Nie znaleziono produktu z kompletnymi wartościami odżywczymi. Wyszukaj nazwę produktu.", barcodeFailed: "Nie udało się pobrać produktu. Spróbuj ponownie lub wyszukaj go po nazwie.", barcodeFound: "Produkt znaleziony. Podaj gramaturę.", foodSearchTitle: "Dodaj ręcznie", foodSearchLabel: "Szukaj produktu", foodSearchPlaceholder: "np. jajka, awokado", foodSearchIdle: "Wpisz co najmniej 2 znaki.", foodSearchLoading: "Szukam w katalogu i Open Food Facts…", foodSearchFailed: "Nie udało się wyszukać produktów.", foodSearchEmpty: "Brak produktów pasujących do wyszukiwania.", foodSearchCount: "Znaleziono: {count}.", foodSearchRemotePartial: "Znaleziono: {count}. Zewnętrzna baza jest chwilowo niedostępna.", foodAdd: "Dodaj", foodVoiceAria: "Wyszukaj głosem", voiceStart: "Nasłuchuję…", voiceUnsupported: "Dyktowanie nie jest obsługiwane w tej przeglądarce. Wpisz tekst ręcznie.", voiceDenied: "Brak dostępu do mikrofonu. Sprawdź uprawnienia przeglądarki.", voiceError: "Nie udało się rozpoznać mowy. Spróbuj ponownie lub wpisz tekst.", voiceEmpty: "Nie rozpoznano wypowiedzi. Spróbuj ponownie.", voiceSearchDone: "Rozpoznano: {text}", fridgeVoiceAria: "Dodaj produkty głosem", fridgeVoiceTitle: "Podyktuj produkty do Lodówki", barcodeClose: "Zamknij"
+        },
+        en: {
+            quickScan: "Scan", quickScanHint: "Barcode", quickVoice: "Voice", quickPhoto: "Photo", quickManual: "Manual", scanTitle: "Scan a product", scanHelp: "Scan a barcode or enter it manually.", cameraReady: "Camera ready. Position the barcode in the frame.", barcodeLabel: "Barcode", barcodePlaceholder: "e.g. 5901234123457", search: "Search", cameraStart: "Open camera", cameraStop: "Close camera", cameraUnsupported: "This browser cannot scan with the camera. Enter the barcode manually.", cameraSecure: "Camera scanning requires HTTPS. Enter the barcode manually.", cameraDenied: "Camera access was denied. Check browser permissions or enter the barcode manually.", cameraError: "The camera could not be started. Enter the barcode manually.", barcodeInvalid: "Enter a valid barcode (4–20 digits).", barcodeLoading: "Looking up product…", barcodeMissing: "No product with complete nutrition data was found. Search by product name.", barcodeFailed: "Could not load the product. Try again or search by name.", barcodeFound: "Product found. Enter the amount.", foodSearchTitle: "Add manually", foodSearchLabel: "Search food", foodSearchPlaceholder: "e.g. eggs, avocado", foodSearchIdle: "Enter at least 2 characters.", foodSearchLoading: "Searching the catalogue and Open Food Facts…", foodSearchFailed: "Could not search for products.", foodSearchEmpty: "No matching products found.", foodSearchCount: "Found: {count}.", foodSearchRemotePartial: "Found: {count}. The external catalogue is temporarily unavailable.", foodAdd: "Add", foodVoiceAria: "Search by voice", voiceStart: "Listening…", voiceUnsupported: "Dictation is not supported in this browser. Type your text instead.", voiceDenied: "Microphone access was denied. Check browser permissions.", voiceError: "Speech could not be recognized. Try again or type your text.", voiceEmpty: "No speech was recognized. Please try again.", voiceSearchDone: "Recognized: {text}", fridgeVoiceAria: "Add products by voice", fridgeVoiceTitle: "Dictate products for the Fridge", barcodeClose: "Close"
+        },
+        de: {
+            quickScan: "Scannen", quickScanHint: "Strichcode", quickVoice: "Sprache", quickPhoto: "Foto", quickManual: "Manuell", scanTitle: "Produkt scannen", scanHelp: "Scanne den Strichcode oder gib ihn manuell ein.", cameraReady: "Kamera bereit. Positioniere den Strichcode im Bild.", barcodeLabel: "Strichcode", barcodePlaceholder: "z. B. 5901234123457", search: "Suchen", cameraStart: "Kamera öffnen", cameraStop: "Kamera schließen", cameraUnsupported: "Dieser Browser unterstützt kein Scannen mit der Kamera. Gib den Strichcode manuell ein.", cameraSecure: "Das Scannen mit der Kamera erfordert HTTPS. Gib den Strichcode manuell ein.", cameraDenied: "Kein Zugriff auf die Kamera. Prüfe die Browserberechtigungen oder gib den Strichcode manuell ein.", cameraError: "Die Kamera konnte nicht gestartet werden. Gib den Strichcode manuell ein.", barcodeInvalid: "Gib einen gültigen Strichcode ein (4–20 Ziffern).", barcodeLoading: "Produkt wird gesucht…", barcodeMissing: "Kein Produkt mit vollständigen Nährwerten gefunden. Suche nach dem Produktnamen.", barcodeFailed: "Das Produkt konnte nicht geladen werden. Versuche es erneut oder suche nach dem Namen.", barcodeFound: "Produkt gefunden. Gib die Menge ein.", foodSearchTitle: "Manuell hinzufügen", foodSearchLabel: "Produkt suchen", foodSearchPlaceholder: "z. B. Eier, Avocado", foodSearchIdle: "Gib mindestens 2 Zeichen ein.", foodSearchLoading: "Suche im Katalog und bei Open Food Facts…", foodSearchFailed: "Produkte konnten nicht gesucht werden.", foodSearchEmpty: "Keine passenden Produkte gefunden.", foodSearchCount: "Gefunden: {count}.", foodSearchRemotePartial: "Gefunden: {count}. Der externe Katalog ist vorübergehend nicht verfügbar.", foodAdd: "Hinzufügen", foodVoiceAria: "Per Sprache suchen", voiceStart: "Höre zu…", voiceUnsupported: "Diktieren wird in diesem Browser nicht unterstützt. Gib den Text manuell ein.", voiceDenied: "Kein Zugriff auf das Mikrofon. Prüfe die Browserberechtigungen.", voiceError: "Die Sprache konnte nicht erkannt werden. Versuche es erneut oder gib den Text ein.", voiceEmpty: "Es wurde keine Sprache erkannt. Bitte versuche es erneut.", voiceSearchDone: "Erkannt: {text}", fridgeVoiceAria: "Produkte per Sprache hinzufügen", fridgeVoiceTitle: "Produkte für den Kühlschrank diktieren", barcodeClose: "Schließen"
+        }
+    });
+
+    function mealBrowserText(key) {
+        return MEAL_BROWSER_COPY[currentLanguage]?.[key] ?? MEAL_BROWSER_COPY.pl[key] ?? key;
+    }
+
+    function applyMealBrowserLanguage() {
+        const set = (id, key) => setText(id, mealBrowserText(key));
+        set("quick-scan-food-label", "quickScan");
+        set("quick-scan-food-hint", "quickScanHint");
+        set("quick-voice-food-label", "quickVoice");
+        set("quick-photo-food-label", "quickPhoto");
+        set("quick-manual-food-label", "quickManual");
+        set("food-barcode-heading", "scanTitle");
+        set("food-barcode-help", "scanHelp");
+        set("food-barcode-label", "barcodeLabel");
+        set("food-barcode-lookup", "search");
+        set("food-barcode-camera-label", "cameraStart");
+        set("food-barcode-camera-cancel", "cameraStop");
+        document.getElementById("food-barcode-close")?.setAttribute("aria-label", mealBrowserText("barcodeClose"));
+        set("food-search-heading", "foodSearchTitle");
+        const foodLabel = document.querySelector("label[for='food-search-input']");
+        if (foodLabel) foodLabel.textContent = mealBrowserText("foodSearchLabel");
+        set("food-search-submit", "search");
+        foodSearchInput?.setAttribute("placeholder", mealBrowserText("foodSearchPlaceholder"));
+        foodSearchInput?.setAttribute("aria-label", mealBrowserText("foodSearchLabel"));
+        if (!foodSearchInput?.value.trim()) setText("food-search-status", mealBrowserText("foodSearchIdle"));
+        document.getElementById("food-barcode-input")?.setAttribute("placeholder", mealBrowserText("barcodePlaceholder"));
+        document.getElementById("food-search-voice")?.setAttribute("aria-label", mealBrowserText("foodVoiceAria"));
+        document.getElementById("food-search-voice")?.setAttribute("title", mealBrowserText("foodVoiceAria"));
+        document.getElementById("fridge-voice-button")?.setAttribute("aria-label", mealBrowserText("fridgeVoiceAria"));
+        document.getElementById("fridge-voice-button")?.setAttribute("title", mealBrowserText("fridgeVoiceTitle"));
     }
 
     function languageTemplate(key, values = {}) {
@@ -731,6 +819,19 @@
     const profileDataPanel = document.getElementById("profile-data-panel");
     const foodSearchForm = document.getElementById("food-search-form");
     const foodSearchInput = document.getElementById("food-search-input");
+    const foodSearchVoiceButton = document.getElementById("food-search-voice");
+    const quickScanFoodButton = document.getElementById("quick-scan-food");
+    const quickVoiceFoodButton = document.getElementById("quick-voice-food");
+    const quickPhotoFoodButton = document.getElementById("quick-photo-food");
+    const foodBarcodePanel = document.getElementById("food-barcode-panel");
+    const foodBarcodeForm = document.getElementById("food-barcode-form");
+    const foodBarcodeInput = document.getElementById("food-barcode-input");
+    const foodBarcodeCameraButton = document.getElementById("food-barcode-camera-button");
+    const foodBarcodeCameraPanel = document.getElementById("food-barcode-camera");
+    const foodBarcodeVideo = document.getElementById("food-barcode-video");
+    const foodBarcodeCameraCancelButton = document.getElementById("food-barcode-camera-cancel");
+    const foodBarcodeCloseButton = document.getElementById("food-barcode-close");
+    const fridgeVoiceButton = document.getElementById("fridge-voice-button");
     const fridgeForm = document.getElementById("fridge-form");
     const fridgeProducts = document.getElementById("fridge-products");
     const fridgeGenerateButton = document.getElementById("fridge-generate-button");
@@ -759,11 +860,11 @@
     const supportChatSendButton = document.getElementById("support-chat-send");
     const supportChatRefreshButton = document.getElementById("support-chat-refresh");
     const profileResetModal = document.getElementById("profile-reset-modal");
+    const trainingDataResetModal = document.getElementById("training-data-reset-modal");
     const profileCompletionModal = document.getElementById("profile-completion-modal");
     const profileCompletionCloseButton = document.getElementById("profile-completion-close");
     const profileCompletionContinueButton = document.getElementById("profile-completion-continue-free");
     const profileAccessLink = document.getElementById("profile-access-link");
-    const profileClientPortalLink = document.getElementById("profile-client-portal-link");
     const managedMondayModal = document.getElementById("managed-monday-modal");
     const managedMondayCloseButton = document.getElementById("managed-monday-close");
     const clientPortalContent = document.getElementById("client-portal-content");
@@ -772,7 +873,21 @@
     const profileAdminUsersRefreshButton = document.getElementById("profile-admin-users-refresh");
     const shortcutHandle = document.getElementById("shortcut-handle");
     const shortcutDrawer = document.getElementById("shortcut-drawer");
+    const shortcutMainLinks = document.getElementById("shortcut-main-links");
+    const shortcutCalculatorPanel = document.getElementById("shortcut-calculators");
+    const shortcutEnergyForm = document.getElementById("shortcut-energy-form");
     const shortcutScrim = document.getElementById("shortcut-scrim");
+    const webWatchScreen = document.getElementById("web-watch-screen");
+    const webCalculatorScreen = document.getElementById("web-calculator-screen");
+    const webCalculatorBackButton = document.getElementById("web-calculator-back");
+    const webRunningForm = document.getElementById("web-running-form");
+    const webRunningResults = document.getElementById("web-running-results");
+    const webRunningStatus = document.getElementById("web-running-status");
+    const webSwimResultForm = document.getElementById("web-swim-result-form");
+    const webSwimCssForm = document.getElementById("web-swim-css-form");
+    const webCyclingForm = document.getElementById("web-cycling-form");
+    const webCyclingPowerForm = document.getElementById("web-cycling-power-form");
+    const webStrengthForm = document.getElementById("web-strength-form");
     const diaryDatePicker = document.getElementById("diary-date-picker");
     const diaryWeekPrevious = document.getElementById("diary-week-previous");
     const diaryWeekNext = document.getElementById("diary-week-next");
@@ -781,6 +896,8 @@
     const diaryManualEntry = document.querySelector(".meals-add-section");
     const diaryCloseDayButton = document.getElementById("close-food-day");
     const mealPhotoOpenCameraButton = document.getElementById("meal-photo-open-camera");
+    const mealPhotoEntryDialog = document.getElementById("meal-photo-entry-dialog");
+    const mealPhotoEntryCloseButton = document.getElementById("meal-photo-entry-close");
     const mealPhotoOpenGalleryButton = document.getElementById("meal-photo-open-gallery");
     const mealPhotoCameraPanel = document.getElementById("meal-photo-camera");
     const mealPhotoCameraVideo = document.getElementById("meal-photo-camera-video");
@@ -819,6 +936,12 @@
     const profileResetConfirmation = document.getElementById("profile-reset-confirmation");
     const profileResetStatus = document.getElementById("profile-reset-status");
     const profileResetResult = document.getElementById("profile-reset-result");
+    const openTrainingDataResetButton = document.getElementById("open-training-data-reset");
+    const cancelTrainingDataResetButton = document.getElementById("cancel-training-data-reset");
+    const confirmTrainingDataResetButton = document.getElementById("confirm-training-data-reset");
+    const trainingDataResetConfirmation = document.getElementById("training-data-reset-confirmation");
+    const trainingDataResetStatus = document.getElementById("training-data-reset-status");
+    const profileTrainingResetResult = document.getElementById("profile-training-reset-result");
     const deleteAccountModal = document.getElementById("delete-account-modal");
     const openDeleteAccountButton = document.getElementById("open-delete-account");
     const cancelDeleteAccountButton = document.getElementById("cancel-delete-account");
@@ -849,6 +972,8 @@
     const preferencesForm = document.getElementById("preferences-form");
     const preferenceFoodList = document.getElementById("preference-food-list");
     const homeRefreshButton = document.getElementById("home-refresh-button");
+    const homeBrandMenuButton = document.getElementById("home-brand-menu-button");
+    const homeBrandMenu = document.getElementById("home-brand-menu");
     const weightEntryModal = document.getElementById("weight-entry-modal");
     const openWeightEntryButton = document.getElementById("open-weight-entry");
     const cancelWeightEntryButton = document.getElementById("cancel-weight-entry");
@@ -892,6 +1017,7 @@
         home: "Home",
         meals: "Posiłki",
         training: "Trening",
+        supplements: "Suplementacja",
         fridge: "Lodówka",
         coach: "AI Coach",
         progress: "Progres",
@@ -907,7 +1033,9 @@
         { title: "Ruch i trening", description: "Te dane pomagają dobrać startowe białko i aktywność." },
         { title: "Ile posiłków Ci odpowiada?", description: "Plan ma pasować do Twojego dnia, a nie odwrotnie." },
         { title: "Dopasujmy plan do życia", description: "Wybierz największą trudność, żeby plan i Coach lepiej pasowały do Twojej codzienności." },
-        { title: "Twój profil startowy", description: "Sprawdź dane. Następnie wygenerujemy pierwszy plan." }
+        { title: "Twój profil startowy", description: "Sprawdź dane, a potem wybierz sposób kontynuacji." },
+        { title: "Wybierz dalszą ścieżkę", description: "Możesz od razu utworzyć dietę albo dobrowolnie uzupełnić dodatkowy formularz." },
+        { title: "Formularz startowy · 24 pytania", description: "Odpowiedzi zostaną udostępnione trenerowi po wyrażeniu zgody." }
     ];
 
     const profileSetupChoiceCatalog = {
@@ -957,6 +1085,7 @@
     let coachBusy = false;
     let currentAppRoute = null;
     let appRouteHistory = [];
+    let bodyScanOpenedFromHome = window.history.state?.pwdBodyScanReturnHome === true;
     let activeCoachSection = "coach";
     let supportChatIsAdmin = false;
     let supportChatConversationId = null;
@@ -980,6 +1109,7 @@
     let adminProBusyUserId = null;
     let clientPortalSelectedMember = null;
     let clientPortalMemberHistory = [];
+    let clientPortalTrainingIntake = null;
     let clientPortalPin = "";
     let clientPortalError = null;
     let clientPortalSuccess = null;
@@ -994,6 +1124,8 @@
     let authMode = "sign-in";
     let profileResetBusy = false;
     let profileResetPreviousFocus = null;
+    let trainingDataResetBusy = false;
+    let trainingDataResetPreviousFocus = null;
     let profileCompletionPreviousFocus = null;
     let deleteAccountBusy = false;
     let deleteAccountPreviousFocus = null;
@@ -1010,12 +1142,14 @@
         userId: () => activeUserId,
         isAdmin: () => currentUserIsAdmin,
         selectedClientId: () => clientPortalSelectedMember?.user_id || null,
+        clientTrainingIntakeSummary: () => window.PWD_TRAINING_INTAKE?.renderSummary(clientPortalTrainingIntake?.intake) || "",
         navigate: (route) => navigateTo(route)
     };
     let currentPremiumSnapshot = null;
     let premiumSnapshotUnavailable = false;
     let premiumSnapshotRefreshPromise = null;
     let premiumSnapshotRefreshedAt = 0;
+    let profileCompletionOfferMode = "plan";
     let currentNutritionPlan = null;
     let mealPlanGenerating = false;
     let mealPlanSwappingId = null;
@@ -1030,6 +1164,8 @@
     let activeProgressSection = "hub";
     let activeProgressDestination = null;
     let checkInHistoryDays = 7;
+    let trainingProgressRangeDays = 30;
+    let strengthRecordDraft = null;
     let currentProgressData = { profile: null, daily: [], weights: [], measurements: [], event: null, firstPlanDate: null, latestCheckIn: null };
     let currentCommunitySnapshots = { community: null, system: null, przemala: null };
     let communityImagePreviewUrl = null;
@@ -1039,12 +1175,18 @@
     let coachMemorySavingId = null;
     let weightEntryBusy = false;
     let weightEntryPreviousFocus = null;
+    let weightEntryHistoryEntry = false;
     let activeMealsView = "plan";
     let selectedManualMealType = "breakfast";
     let mealDraftItems = [];
     let selectedFoodForGrams = null;
     let mealDraftBusy = false;
     let mealGramsPreviousFocus = null;
+    let mealVoiceRecognition = null;
+    let foodBarcodeStream = null;
+    let foodBarcodeFrame = 0;
+    let foodBarcodeLookupBusy = false;
+    let foodSearchSequence = 0;
     let currentTodayMeals = [];
     let selectedDiaryDate = localToday();
     let diaryHistoryWeek = [];
@@ -1068,6 +1210,19 @@
     let activeWeightChartRange = 30;
     let shortcutPreviousFocus = null;
     let shortcutHistoryEntry = false;
+    let watchPanelHistoryEntry = false;
+    let activeWebCalculator = null;
+    let webCalculatorHistoryEntry = false;
+    let runningDatasetsPromise = null;
+    let runningLastResult = null;
+    let swimmingLastResult = null;
+    let cyclingLastResult = null;
+    let cyclingHasCalculated = false;
+    let strengthExercises = [];
+    let strengthCurrentResult = null;
+    let strengthRankData = null;
+    let strengthStandardsData = null;
+    let strengthPopulation = "gym";
     let activeFridgeMode = "remaining";
     let currentFridgeProposal = null;
     let currentFridgeProducts = "";
@@ -1192,16 +1347,23 @@
         const copy = LANGUAGE_COPY[currentLanguage];
         const locale = currentLocale();
         document.documentElement.lang = currentLanguage;
+        renderWatchPanelCopy();
         numberFormatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
         weightFormatter = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
         macroFormatter = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         Object.assign(routeLabels, copy.routes);
+        renderSupplementHomeSummary();
+        if (currentAppRoute === "supplements") renderSupplementScreen();
         shortcutHandle?.setAttribute("aria-label", languageText(shortcutDrawer?.classList.contains("open") ? "closeShortcuts" : "openShortcuts"));
-        shortcutDrawer?.setAttribute("aria-label", languageText("shortcutsTitle"));
-        if (shortcutDrawer?.querySelector(".eyebrow")) shortcutDrawer.querySelector(".eyebrow").textContent = languageText("shortcutsTitle").toLocaleUpperCase(locale);
+        const calculatorMode = shortcutDrawer?.classList.contains("calculator-mode");
+        const currentDrawerTitle = languageText(calculatorMode ? "calculatorTitle" : "shortcutsTitle");
+        shortcutDrawer?.setAttribute("aria-label", currentDrawerTitle);
+        if (shortcutDrawer?.querySelector(":scope > .eyebrow")) shortcutDrawer.querySelector(":scope > .eyebrow").textContent = currentDrawerTitle.toLocaleUpperCase(locale);
+        const shortcutBackLabel = shortcutDrawer?.querySelector("[data-shortcut-back] span");
+        if (shortcutBackLabel) shortcutBackLabel.textContent = languageText("shortcutBack");
         document.querySelectorAll("[data-shortcut]").forEach((button) => {
-            const labels = { diary: "shortcutDiary", support: "shortcutSupport", challenges: "shortcutChallenges", przemala: "shortcutPrzemala", "body-scan": "shortcutBodyScan", community: "shortcutCommunity" };
-            const label = button.querySelector("span");
+            const labels = { calculators: "shortcutCalculators", diary: "shortcutDiary", "training-journal": "shortcutTrainingJournal", "training-atlas": "shortcutAtlas", fridge: "shortcutFridge", "body-scan": "shortcutBodyScan", coach: "shortcutCoach", watch: "shortcutWatch", support: "shortcutLiveChat", challenges: "shortcutChallenges", "team-challenge": "shortcutTeamChallenge", community: "shortcutCommunity" };
+            const label = button.querySelector("[data-shortcut-label]");
             if (label && labels[button.dataset.shortcut]) label.textContent = languageText(labels[button.dataset.shortcut]);
         });
         setText("saved-today-heading", languageText("diaryLogTitle"));
@@ -1226,6 +1388,7 @@
         setText("meal-photo-open-gallery", languageText("mealPhotoOpenGallery"));
         setText("meal-photo-capture", languageText("mealPhotoCapture"));
         setText("meal-photo-camera-cancel", languageText("mealPhotoCancelCamera"));
+        applyMealBrowserLanguage();
         setText("meal-photo-remove", languageText("mealPhotoRemove"));
         setText("meal-photo-note-label", languageText("mealPhotoNote"));
         setText("meal-photo-consent-copy", languageText("mealPhotoConsent"));
@@ -1271,6 +1434,12 @@
         document.querySelectorAll(".language-switcher").forEach((group) => {
             group.setAttribute("aria-label", copy.chooseLanguage);
         });
+        document.querySelectorAll("[data-home-menu-copy]").forEach((element) => {
+            const key = element.dataset.homeMenuCopy;
+            if (copy[key]) element.innerHTML = copy[key];
+        });
+        homeBrandMenuButton?.setAttribute("aria-label", copy.homeMenuButton);
+        homeBrandMenu?.setAttribute("aria-label", copy.homeMenuAria);
         document.querySelectorAll("[data-language]").forEach((button) => {
             const active = button.dataset.language === currentLanguage;
             button.classList.toggle("active", active);
@@ -1489,6 +1658,7 @@
         adminProBusyUserId = null;
         clientPortalSelectedMember = null;
         clientPortalMemberHistory = [];
+        clientPortalTrainingIntake = null;
         clientPortalPin = "";
         clientPortalError = null;
         clientPortalSuccess = null;
@@ -1552,10 +1722,10 @@
         if (mealGramsModal) mealGramsModal.hidden = true;
         dashboardOverview?.setAttribute("aria-busy", "true");
         profileDataPanel?.setAttribute("aria-busy", "true");
-        setText("dashboard-message", "Pobieranie danych DEV…");
-        setText("profile-data-message", "Pobieranie własnego profilu DEV…");
+        setText("dashboard-message", "Pobieranie danych…");
+        setText("profile-data-message", "Pobieranie własnego profilu…");
         setText("home-profile-status", "Ładowanie…");
-        setText("home-profile-detail", "Sprawdzanie własnego rekordu DEV");
+        setText("home-profile-detail", "Sprawdzanie własnego rekordu");
         setText("home-data-status", "Ładowanie…");
         setText("home-data-detail", "Bez danych przykładowych.");
         setStatusCard("profile-status-card", "loading");
@@ -1588,8 +1758,8 @@
         document.getElementById("profile-admin-badge")?.setAttribute("hidden", "");
         document.getElementById("profile-access-link")?.removeAttribute("hidden");
         setText("profile-access-heading", "Project Weight Drop FREE");
-        setText("profile-access-detail", "Sprawdzanie pakietu DEV…");
-        setText("profile-memory-status", "Sprawdzanie dostępu DEV…");
+        setText("profile-access-detail", "Sprawdzanie pakietu…");
+        setText("profile-memory-status", "Sprawdzanie dostępu…");
         document.getElementById("profile-memory-list")?.replaceChildren();
         const progressNotice = document.getElementById("progress-action-notice");
         if (progressNotice) { progressNotice.hidden = true; progressNotice.textContent = ""; }
@@ -1599,7 +1769,7 @@
             "home-weight-progress-bar", "fridge-target-bar"
         ].forEach((id) => setProgress(id, 0, 100));
         document.getElementById("progress-summary")?.setAttribute("aria-busy", "true");
-        setText("progress-message", "Pobieranie raportu DEV…");
+        setText("progress-message", "Pobieranie raportu…");
         const weightHistory = document.getElementById("weight-history-list");
         const stepsHistory = document.getElementById("steps-history-list");
         const todayMeals = document.getElementById("today-meals-list");
@@ -1611,15 +1781,15 @@
         document.getElementById("meal-day-tabs")?.replaceChildren();
         document.getElementById("food-search-results")?.replaceChildren();
         if (foodSearchInput) foodSearchInput.value = "";
-        setText("meals-message", "Pobieranie dziennika DEV…");
+        setText("meals-message", "Pobieranie dziennika…");
         setText("today-meals-count", "—");
         setText("meal-plan-generated-count", "0 z 7");
-        setText("meal-plan-message", "Pobieranie aktywnego planu DEV…");
+        setText("meal-plan-message", "Pobieranie aktywnego planu…");
         setText("meal-plan-access-title", "Sprawdzanie dostępu…");
-        setText("meal-plan-access-copy", "Plan korzysta z aktywnej diety, kalorii, makro i zabezpieczeń konta DEV.");
+        setText("meal-plan-access-copy", "Plan korzysta z aktywnej diety, kalorii, makro i zabezpieczeń konta.");
         setText("meal-plan-quota", "—");
         setToolStatus("meal-plan-action-status", "");
-        setText("food-search-status", "Wpisz co najmniej 2 znaki.");
+        setText("food-search-status", mealBrowserText("foodSearchIdle"));
         setMealsView("plan");
         renderMealDraft();
         if (fridgeProducts) fridgeProducts.value = "";
@@ -1661,7 +1831,7 @@
         if (coachHeading) coachHeading.textContent = "AI Coach";
         setText("support-chat-title", "Czat z Przemalą");
         setText("support-chat-role", "Kontakt z zespołem");
-        setText("support-chat-subtitle", "Wiadomości zapisują się na Twoim koncie DEV.");
+        setText("support-chat-subtitle", "Wiadomości zapisują się na Twoim koncie.");
         setText("support-chat-status", "Otwórz czat, aby pobrać historię.");
         setText("coach-limit", "Limit sprawdzany przy wysłaniu");
         setText("coach-access-badge", "PRO");
@@ -1669,7 +1839,7 @@
         setText("coach-context-macros", "B — g · T — g · W — g");
         ["community-points", "community-rank", "leaderboard-count", "posts-count", "system-challenge-points", "system-challenge-rank", "przemala-challenge-points", "przemala-challenge-rank"]
             .forEach((id) => setText(id, "—"));
-        setText("community-message", "Pobieranie danych DEV…");
+        setText("community-message", "Pobieranie danych…");
         ["system-challenge-list", "system-leaderboard-list", "system-achievements-list", "przemala-challenge-list", "przemala-leaderboard-list", "przemala-achievements-list", "leaderboard-list", "community-posts"]
             .forEach((id) => {
                 const list = document.getElementById(id);
@@ -1687,7 +1857,7 @@
         setToolStatus("profile-setup-status", "");
         if (eventDeleteButton) eventDeleteButton.hidden = true;
         if (eventProjection) eventProjection.hidden = true;
-        if (preferenceFoodList) preferenceFoodList.innerHTML = '<p class="empty-history">Pobieranie katalogu DEV…</p>';
+        if (preferenceFoodList) preferenceFoodList.innerHTML = '<p class="empty-history">Pobieranie katalogu…</p>';
         if (healthConsentCheckbox) healthConsentCheckbox.checked = false;
         if (healthConsentButton) healthConsentButton.disabled = true;
         if (progressHealthConsentCheckbox) progressHealthConsentCheckbox.checked = false;
@@ -1707,10 +1877,10 @@
 
     function friendlyDataError(error) {
         const message = String(error?.message || error?.details || "").toLowerCase();
-        if (message.includes("profile_not_found")) return "Najpierw dokończ konfigurację profilu DEV.";
+        if (message.includes("profile_not_found")) return "Najpierw dokończ konfigurację profilu.";
         if (message.includes("authentication_required") || message.includes("jwt")) return "Sesja wygasła. Zaloguj się ponownie.";
-        if (message.includes("failed to fetch") || message.includes("network")) return "Nie udało się połączyć z danymi DEV.";
-        return "Nie udało się pobrać danych DEV. Spróbuj ponownie później.";
+        if (message.includes("failed to fetch") || message.includes("network")) return "Nie udało się połączyć z danymi.";
+        return "Nie udało się pobrać danych. Spróbuj ponownie później.";
     }
 
     async function edgeFunctionErrorPayload(error, data) {
@@ -1857,6 +2027,74 @@
         profileResetPreviousFocus = null;
     }
 
+    function setTrainingDataResetStatus(message = "", kind = "error") {
+        if (!trainingDataResetStatus) return;
+        trainingDataResetStatus.textContent = message;
+        trainingDataResetStatus.classList.toggle("success", kind === "success");
+    }
+
+    function setTrainingDataResetBusy(busy) {
+        trainingDataResetBusy = busy;
+        if (trainingDataResetConfirmation) trainingDataResetConfirmation.disabled = busy;
+        if (cancelTrainingDataResetButton) cancelTrainingDataResetButton.disabled = busy;
+        if (confirmTrainingDataResetButton) {
+            confirmTrainingDataResetButton.disabled = busy || trainingDataResetConfirmation?.value !== "TRENING";
+            confirmTrainingDataResetButton.textContent = busy ? "Czyszczenie…" : "Wyczyść treningi";
+        }
+    }
+
+    function openTrainingDataReset() {
+        if (!trainingDataResetModal || !activeUserId) return;
+        trainingDataResetPreviousFocus = document.activeElement;
+        trainingDataResetConfirmation.value = "";
+        setTrainingDataResetStatus();
+        setTrainingDataResetBusy(false);
+        trainingDataResetModal.hidden = false;
+        document.body.classList.add("modal-open");
+        window.setTimeout(() => trainingDataResetConfirmation?.focus(), 0);
+    }
+
+    function closeTrainingDataReset() {
+        if (!trainingDataResetModal || trainingDataResetBusy) return;
+        trainingDataResetModal.hidden = true;
+        document.body.classList.remove("modal-open");
+        trainingDataResetConfirmation.value = "";
+        setTrainingDataResetStatus();
+        if (trainingDataResetPreviousFocus instanceof HTMLElement) trainingDataResetPreviousFocus.focus();
+        trainingDataResetPreviousFocus = null;
+    }
+
+    async function clearTrainingData() {
+        if (!activeUserId) {
+            setTrainingDataResetStatus("Sesja wygasła. Zaloguj się ponownie.");
+            return;
+        }
+        if (trainingDataResetConfirmation?.value !== "TRENING") {
+            setTrainingDataResetStatus("Wpisz dokładnie TRENING, aby potwierdzić.");
+            trainingDataResetConfirmation?.focus();
+            return;
+        }
+        setTrainingDataResetBusy(true);
+        setTrainingDataResetStatus("Czyszczę własne dane treningowe…", "success");
+        try {
+            const result = await window.PWD_TRAINING_WEB?.clearPrivateTrainingData?.();
+            if (!result?.localCleared) throw new Error("Nie udało się wyczyścić danych treningowych w tej przeglądarce.");
+            const message = result.cloudCleaned
+                ? "Dane treningowe zostały wyczyszczone. Dieta i konto pozostały bez zmian."
+                : "Dane treningowe na tym urządzeniu zostały wyczyszczone, ale serwer nie potwierdził synchronizacji. Sprawdź połączenie przed ponownym użyciem dziennika.";
+            const kind = result.cloudCleaned ? "success" : "error";
+            setTrainingDataResetBusy(false);
+            setTrainingDataResetStatus(message, kind);
+            document.querySelectorAll("#training-data-reset-result, #profile-training-reset-result").forEach((trainingResetResult) => {
+                trainingResetResult.textContent = message;
+                trainingResetResult.classList.toggle("error", !result.cloudCleaned);
+            });
+        } catch (error) {
+            setTrainingDataResetBusy(false);
+            setTrainingDataResetStatus(error?.message || "Nie udało się wyczyścić danych treningowych.");
+        }
+    }
+
     function quotaText(remaining, limit, hasAccess) {
         if (currentUserIsAdmin) return "Bez limitu (ADMIN)";
         if (premiumSnapshotUnavailable || !currentPremiumSnapshot) return "Nie udało się pobrać limitu";
@@ -1882,6 +2120,17 @@
         const premium = currentPremiumSnapshot;
         const trialActive = premium?.coach_trial_active === true;
         const paidPro = !currentUserIsAdmin && premium?.is_pro === true && !trialActive;
+        const heading = document.getElementById("profile-completion-heading");
+        const intro = document.getElementById("profile-completion-copy");
+        if (profileCompletionOfferMode === "access") {
+            if (heading) heading.textContent = "Dostęp do Project Weight Drop PRO";
+            if (intro) intro.textContent = premiumSnapshotUnavailable
+                ? "Nie udało się potwierdzić statusu PRO. Odśwież stronę i sprawdź dostęp ponownie przed aktywacją."
+                : "Ta część aplikacji wymaga aktywnego dostępu PRO. Możesz sprawdzić dostępne opcje albo wrócić do darmowego panelu.";
+        } else {
+            if (heading) heading.textContent = "Twój plan jest gotowy";
+            if (intro) intro.textContent = "To punkt startowy. Plan będzie później dopasowywany na podstawie zapisanych postępów.";
+        }
         const trialHeading = document.getElementById("profile-completion-trial-heading");
         const trialCopy = document.getElementById("profile-completion-trial-copy");
 
@@ -1955,11 +2204,12 @@
         }
 
         const offer = document.getElementById("profile-pro-offer");
-        if (offer) offer.hidden = paidPro;
+        if (offer) offer.hidden = paidPro || (profileCompletionOfferMode === "access" && premiumSnapshotUnavailable);
     }
 
-    function openProfileCompletionOffer() {
+    function openProfileCompletionOffer(mode = "plan") {
         if (!profileCompletionModal || !activeUserId) return;
+        profileCompletionOfferMode = mode === "access" ? "access" : "plan";
         profileCompletionPreviousFocus = document.activeElement;
         renderProfileCompletionOffer();
         profileCompletionModal.hidden = false;
@@ -1987,8 +2237,8 @@
         }
     }
 
-    function openWeightEntry() {
-        if (!weightEntryModal) return;
+    function openWeightEntry({ pushHistory = true } = {}) {
+        if (!weightEntryModal || !weightEntryModal.hidden) return;
         weightEntryPreviousFocus = document.activeElement;
         const currentWeight = finiteNumber(currentDashboardSnapshot?.current_weight_kg);
         if (weightEntryValue) weightEntryValue.value = currentWeight === null ? "" : String(currentWeight);
@@ -1996,19 +2246,28 @@
         setWeightEntryBusy(false);
         weightEntryModal.hidden = false;
         document.body.classList.add("modal-open");
+        if (pushHistory) {
+            weightEntryHistoryEntry = true;
+            window.history.pushState({ ...(window.history.state || {}), pwdOverlay: "weight-entry" }, "", window.location.href);
+        } else {
+            weightEntryHistoryEntry = window.history.state?.pwdOverlay === "weight-entry";
+        }
         window.setTimeout(() => {
             weightEntryValue?.focus();
             weightEntryValue?.select();
         }, 0);
     }
 
-    function closeWeightEntry() {
+    function closeWeightEntry({ clearHistory = true } = {}) {
         if (!weightEntryModal || weightEntryBusy) return;
+        const hadHistoryEntry = weightEntryHistoryEntry;
+        weightEntryHistoryEntry = false;
         weightEntryModal.hidden = true;
         document.body.classList.remove("modal-open");
         setToolStatus("weight-entry-status", "");
         if (weightEntryPreviousFocus instanceof HTMLElement) weightEntryPreviousFocus.focus();
         weightEntryPreviousFocus = null;
+        if (clearHistory && hadHistoryEntry && window.history.state?.pwdOverlay === "weight-entry") window.history.back();
     }
 
     async function saveWeightEntry() {
@@ -2021,14 +2280,14 @@
         }
 
         setWeightEntryBusy(true);
-        setToolStatus("weight-entry-status", "Zapisywanie w DEV…");
+        setToolStatus("weight-entry-status", "Zapisywanie w aplikacji…");
         const { error } = await client.rpc("log_weight", {
             p_weight_kg: value,
             p_measured_at: new Date().toISOString()
         });
         if (error) {
             setWeightEntryBusy(false);
-            setToolStatus("weight-entry-status", healthWriteError(error, "Nie udało się zapisać wagi w DEV."), "error");
+            setToolStatus("weight-entry-status", healthWriteError(error, "Nie udało się zapisać wagi w aplikacji."), "error");
             return;
         }
 
@@ -2044,7 +2303,7 @@
             reset_confirmation_required: "Wpisz dokładnie RESET, aby potwierdzić.",
             self_profile_reset_failed: "Nie udało się zresetować danych. Spróbuj ponownie później."
         };
-        return messages[code] || "Nie udało się zresetować danych DEV. Spróbuj ponownie.";
+        return messages[code] || "Nie udało się zresetować danych. Spróbuj ponownie.";
     }
 
     async function resetOwnProfile() {
@@ -2059,7 +2318,7 @@
         }
 
         setProfileResetBusy(true);
-        setProfileResetStatus("Trwa bezpieczne resetowanie danych DEV…", "success");
+        setProfileResetStatus("Trwa bezpieczne resetowanie danych…", "success");
         const { data, error } = await client.functions.invoke("reset-my-profile", {
             body: { confirmation: "RESET", understands_data_loss: true }
         });
@@ -2097,7 +2356,7 @@
             daily_quota_exhausted: "Dzisiejszy limit generowania został wykorzystany.",
             pro_fridge_daily_limit_reached: "Dzisiejszy limit generowania posiłków z Lodówki został wykorzystany.",
             pro_meal_photo_analysis_daily_limit_reached: "Dzisiejszy limit analiz zdjęć posiłków został wykorzystany.",
-            fridge_service_unavailable: "Lodówka DEV jest chwilowo niedostępna.",
+            fridge_service_unavailable: "Lodówka jest chwilowo niedostępna.",
             generation_quota_unavailable: "Nie udało się sprawdzić limitu generowania.",
             coach_daily_quota_exhausted: "Dzisiejszy limit AI Coacha został wykorzystany.",
             coach_free_quota_exhausted: "Wykorzystano dostępny limit AI Coacha.",
@@ -2105,18 +2364,18 @@
             premium_state_unavailable: "Nie udało się sprawdzić dostępu PRO.",
             coach_context_unavailable: "Dane potrzebne Coachowi są chwilowo niedostępne.",
             coach_meal_context_unavailable: "Dziennik posiłków jest chwilowo niedostępny dla Coacha.",
-            ai_service_error: "Usługa AI DEV nie odpowiedziała poprawnie. Spróbuj ponownie.",
+            ai_service_error: "Usługa AI nie odpowiedziała poprawnie. Spróbuj ponownie.",
             invalid_message: "Wiadomość jest pusta albo zbyt długa.",
             premium_required: "Generowanie planu posiłków wymaga aktywnego dostępu PRO.",
             meal_preferences_required: "Najpierw zapisz alergie i preferencje na Home — również wtedy, gdy nie masz alergii.",
-            meal_preferences_unavailable: "Nie udało się pobrać alergii i preferencji DEV.",
-            profile_not_found: "Najpierw dokończ profil Project Weight Drop DEV.",
+            meal_preferences_unavailable: "Nie udało się pobrać alergii i preferencji.",
+            profile_not_found: "Najpierw dokończ profil Project Weight Drop.",
             active_plan_not_found: "Brak aktywnego planu kalorii i makro. Najpierw dokończ konfigurację planu.",
             meal_plan_unavailable: "Nie udało się pobrać aktualnego planu posiłków.",
             invalid_day_index: "Wybrano nieprawidłowy dzień planu.",
-            keto_target_not_validated: "Cel KETO wymaga ponownej walidacji w aplikacji DEV.",
-            low_carb_target_not_validated: "Cel LOW CARB wymaga ponownej walidacji w aplikacji DEV.",
-            balanced_target_not_validated: "Cel BALANCE wymaga ponownej walidacji w aplikacji DEV.",
+            keto_target_not_validated: "Cel KETO wymaga ponownej walidacji w aplikacji.",
+            low_carb_target_not_validated: "Cel LOW CARB wymaga ponownej walidacji w aplikacji.",
+            balanced_target_not_validated: "Cel BALANCE wymaga ponownej walidacji w aplikacji.",
             meal_day_regeneration_quota_exhausted: "Dzisiejszy limit ponownego generowania dni został wykorzystany.",
             pro_day_regeneration_daily_limit_reached: "Dzisiejszy limit ponownego generowania dni został wykorzystany.",
             meal_swap_quota_exhausted: "Dzisiejszy limit zamian posiłków został wykorzystany.",
@@ -2137,9 +2396,9 @@
             keto_day_validation_failed: "Wygenerowany dzień KETO nie przeszedł kontroli kalorii, makro lub składników. Spróbuj ponownie.",
             food_store_failed: "Nie udało się zapisać produktów wygenerowanego dnia.",
             day_store_failed: "Nie udało się zapisać wygenerowanego dnia.",
-            meal_planner_not_configured: "Generator planów DEV jest chwilowo niedostępny."
+            meal_planner_not_configured: "Generator planów jest chwilowo niedostępny."
         };
-        return messages[normalizedCode] || `Nie udało się uruchomić funkcji ${feature} w DEV.`;
+        return messages[normalizedCode] || `Nie udało się uruchomić funkcji ${feature} w aplikacji.`;
     }
 
     function setToolStatus(id, message, kind = "neutral") {
@@ -2229,11 +2488,11 @@
     function healthWriteError(error, fallback) {
         const message = String(error?.message || error?.details || error?.hint || "").toLowerCase();
         if (message.includes("authentication_required") || message.includes("jwt")) return "Sesja wygasła. Zaloguj się ponownie.";
-        if (message.includes("profile_not_found")) return "Najpierw dokończ profil w aplikacji Android DEV.";
+        if (message.includes("profile_not_found")) return "Najpierw dokończ profil w aplikacji Android.";
         if (message.includes("checkin_not_due")) return "Aktualizacja tygodnia nie jest jeszcze dostępna. Odśwież dane i sprawdź termin.";
         if (message.includes("weekly_recalibration_pro_required")) return "Cotygodniowa aktualizacja wymaga aktywnego PRO.";
         if (message.includes("health_data_consent_required")) return "Najpierw zapisz zgodę na przetwarzanie danych zdrowotnych.";
-        if (message.includes("invalid_app_version")) return "Wersja aplikacji DEV jest nieprawidłowa. Odśwież stronę i spróbuj ponownie.";
+        if (message.includes("invalid_app_version")) return "Wersja aplikacji jest nieprawidłowa. Odśwież stronę i spróbuj ponownie.";
         if (message.includes("invalid_water_amount")) return "Wpisz od 50 do 2000 ml.";
         if (message.includes("invalid_steps")) return "Wpisz liczbę kroków od 0 do 200 000.";
         if (message.includes("body_measurement_required")) return "Wpisz przynajmniej jeden obwód.";
@@ -2247,7 +2506,7 @@
         if (message.includes("community_rules_version_required")) return "Zasady Społeczności uległy zmianie. Odśwież stronę i zaakceptuj aktualną wersję.";
         if (message.includes("community_rules_required")) return "Najpierw zaakceptuj zasady i ustaw pseudonim w zakładce Społeczność.";
         if (message.includes("profile_required")) return "Najpierw dokończ profil i konfigurację startową.";
-        if (message.includes("failed to fetch") || message.includes("network")) return "Brak połączenia z bazą DEV.";
+        if (message.includes("failed to fetch") || message.includes("network")) return "Brak połączenia z bazą.";
         return fallback;
     }
 
@@ -2355,7 +2614,7 @@
             profileSetupConsent.disabled = healthConsentGranted || profileSetupBusy;
         }
         if (error) {
-            setToolStatus("health-consent-status", "Nie udało się sprawdzić zgody DEV. Odśwież stronę.", "error");
+            setToolStatus("health-consent-status", "Nie udało się sprawdzić zgody. Odśwież stronę.", "error");
         } else {
             setToolStatus("health-consent-status", "");
         }
@@ -2448,7 +2707,7 @@
         if (!foods.length) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
-            empty.textContent = "Katalog produktów DEV jest chwilowo niedostępny.";
+            empty.textContent = "Katalog produktów jest chwilowo niedostępny.";
             preferenceFoodList.append(empty);
             return;
         }
@@ -2525,7 +2784,7 @@
         if (!client || !activeUserId || !checkbox?.checked || !button) return;
         button.disabled = true;
         button.textContent = "Zapisywanie…";
-        setToolStatus(statusId, "Zapisywanie zgody w DEV…");
+        setToolStatus(statusId, "Zapisywanie zgody w aplikacji…");
         const { data, error } = await client.rpc("record_explicit_health_data_consent", {
             p_policy_version: CURRENT_PRIVACY_POLICY_VERSION,
             p_app_version: CONSENT_APP_VERSION,
@@ -2534,7 +2793,7 @@
         button.textContent = "Zapisz zgodę";
         if (error || data?.recorded !== true) {
             button.disabled = false;
-            setToolStatus(statusId, healthWriteError(error, "Nie udało się zapisać zgody DEV."), "error");
+            setToolStatus(statusId, healthWriteError(error, "Nie udało się zapisać zgody."), "error");
             return;
         }
         healthConsentGranted = true;
@@ -2558,7 +2817,7 @@
             return;
         }
         setToolFormBusy(waterForm, true);
-        setToolStatus("water-form-status", "Zapisywanie wody w DEV…");
+        setToolStatus("water-form-status", "Zapisywanie wody w aplikacji…");
         const { error } = await client.rpc("log_water", { p_amount_ml: amount });
         if (error) {
             setToolFormBusy(waterForm, false);
@@ -2578,7 +2837,7 @@
             return;
         }
         setToolFormBusy(stepsForm, true);
-        setToolStatus("steps-form-status", "Zapisywanie kroków w DEV…");
+        setToolStatus("steps-form-status", "Zapisywanie kroków w aplikacji…");
         const { error } = await client.rpc("log_steps", { p_steps: steps });
         if (error) {
             setToolFormBusy(stepsForm, false);
@@ -2616,7 +2875,7 @@
             return;
         }
         setToolFormBusy(measurementsForm, true);
-        setToolStatus("measurements-form-status", "Zapisywanie obwodów w DEV…");
+        setToolStatus("measurements-form-status", "Zapisywanie obwodów w aplikacji…");
         const { error } = await client.rpc("save_body_measurements", values);
         if (error) {
             setToolFormBusy(measurementsForm, false);
@@ -2647,7 +2906,7 @@
             return;
         }
         setToolFormBusy(eventForm, true);
-        setToolStatus("event-form-status", "Zapisywanie wydarzenia w DEV…");
+        setToolStatus("event-form-status", "Zapisywanie wydarzenia w aplikacji…");
         const { error } = await client.rpc("save_event_goal", { p_event_name: name, p_event_date: date });
         if (error) {
             setToolFormBusy(eventForm, false);
@@ -2665,7 +2924,7 @@
     async function deleteEventGoal() {
         if (!requireHealthWrite("event-form-status")) return;
         setToolFormBusy(eventForm, true);
-        setToolStatus("event-form-status", "Usuwanie wydarzenia z DEV…");
+        setToolStatus("event-form-status", "Usuwanie wydarzenia z aplikacji…");
         const { error } = await client.rpc("delete_event_goal");
         if (error) {
             setToolFormBusy(eventForm, false);
@@ -2680,7 +2939,7 @@
     async function saveSafetyProfile() {
         if (!requireHealthWrite("safety-form-status")) return;
         setToolFormBusy(safetyForm, true);
-        setToolStatus("safety-form-status", "Zapisywanie profilu bezpieczeństwa w DEV…");
+        setToolStatus("safety-form-status", "Zapisywanie profilu bezpieczeństwa w aplikacji…");
         const { data, error } = await client.rpc("save_safety_profile", {
             p_pregnant: triStateValue("safety-pregnant"),
             p_breastfeeding: triStateValue("safety-breastfeeding"),
@@ -2709,7 +2968,7 @@
         const cookValue = document.getElementById("max-cook-minutes")?.value || "";
         const maxCook = cookValue ? Number(cookValue) : null;
         setToolFormBusy(preferencesForm, true);
-        setToolStatus("preferences-form-status", "Zapisywanie alergii i preferencji w DEV…");
+        setToolStatus("preferences-form-status", "Zapisywanie alergii i preferencji w aplikacji…");
         const { data, error } = await client.rpc("save_meal_preferences", {
             p_allergen_keys: allergens,
             p_disliked_food_ids: disliked,
@@ -2729,7 +2988,7 @@
     }
 
     function formatDiet(value) {
-        const labels = { keto: "KETO", low_carb: "LOW CARB", balanced: "BALANCE", balance_sport_pro: "BALANCE SPORT PRO" };
+        const labels = { keto: "KETO", low_carb: "LOW CARB", balanced: "BALANCE", balance_sport: "BALANCE SPORT", balance_sport_pro: "BALANCE SPORT PRO", low_gi: "NISKI IG" };
         return labels[String(value || "").toLowerCase()] || "—";
     }
 
@@ -2813,6 +3072,10 @@
                 updateCoachContextCard();
                 renderProfileAccess(currentPremiumSnapshot, currentDashboardSnapshot, currentNutritionPlan);
                 if (profileCompletionModal && !profileCompletionModal.hidden) renderProfileCompletionOffer();
+                if (!hasFullMealsAccess() && (currentAppRoute === "meals" || currentAppRoute === "fridge")) {
+                    returnHomeAfterMealsAccessLoss();
+                    openProfileCompletionOffer("access");
+                }
             };
             try {
                 const { data, error } = await client.rpc("get_premium_snapshot");
@@ -3003,9 +3266,9 @@
         updateFridgeTargetCard();
         updateFridgeQuota();
         updateCoachContextCard();
-        setText("dashboard-message", "Dane obliczone przez ten sam silnik Project Weight Drop co w aplikacji Android.");
+        setText("dashboard-message", "");
         setText("home-data-status", "Połączono");
-        setText("home-data-detail", "Aktualne dane własnego konta DEV");
+        setText("home-data-detail", "Aktualne dane własnego konta");
         setStatusCard("dashboard-status-card", "ready");
         renderManagedPlanCard();
     }
@@ -3108,8 +3371,10 @@
         if (profileSetupHeading && stepSpec) profileSetupHeading.textContent = stepSpec.title;
         if (profileSetupDescription && stepSpec) profileSetupDescription.textContent = stepSpec.description;
         if (profileSetupPrevious) profileSetupPrevious.hidden = activeProfileSetupStep === 0;
-        if (profileSetupNext) profileSetupNext.hidden = activeProfileSetupStep === steps.length - 1;
+        if (profileSetupNext) profileSetupNext.hidden = activeProfileSetupStep >= steps.length - 2;
         if (profileSetupSubmit) profileSetupSubmit.hidden = activeProfileSetupStep !== steps.length - 1;
+        if (profileSetupProgressTrack) profileSetupProgressTrack.setAttribute("aria-valuemax", String(steps.length));
+        window.PWD_TRAINING_INTAKE?.syncInheritedAnswers?.();
         renderProfileSetupSummary();
         if (scrollIntoView) profileSetupPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -3140,7 +3405,7 @@
         profileSetupForm?.querySelectorAll("input, select, button, .profile-setup-options button").forEach((control) => {
             control.disabled = busy;
         });
-        if (profileSetupSubmit) profileSetupSubmit.textContent = busy ? "WYLICZANIE PLANU…" : "GENERUJ MÓJ PLAN";
+        if (profileSetupSubmit) profileSetupSubmit.textContent = busy ? "ZAPISUJĘ I TWORZĘ PLAN…" : "GENERUJ PLAN I ZAPISZ FORMULARZ";
         if (profileSetupConsent) profileSetupConsent.disabled = busy || healthConsentGranted;
         syncProfileSetupGoal();
     }
@@ -3155,7 +3420,7 @@
         return requiredNumbers.every((value) => finiteNumber(value) !== null && finiteNumber(value) > 0) &&
             requiredNonnegativeNumbers.every((value) => finiteNumber(value) !== null && finiteNumber(value) >= 0) &&
             ["male", "female"].includes(profile.sex_for_calculations) &&
-            ["keto", "low_carb", "balanced", "balance_sport_pro"].includes(profile.diet_type) &&
+            ["keto", "low_carb", "balanced", "balance_sport", "balance_sport_pro", "low_gi"].includes(profile.diet_type) &&
             ["reduction", "maintenance", "gain"].includes(profile.goal_type) &&
             ["very_low", "low", "light", "moderate", "high", "very_high"].includes(profile.activity_level) &&
             typeof profile.main_challenge === "string" && profile.main_challenge.trim().length > 0;
@@ -3203,8 +3468,8 @@
         setProfileSetupBusy(false);
         setProfileSetupStep(activeProfileSetupStep);
         setToolStatus("profile-setup-status", profile
-            ? "Uzupełnij brakujące dane i utwórz aktywny plan DEV."
-            : "Uzupełnij wszystkie pola. Po zatwierdzeniu utworzymy profil i aktywny plan DEV.");
+            ? "Uzupełnij brakujące dane i utwórz aktywny plan."
+            : "Uzupełnij wszystkie pola. Po zatwierdzeniu utworzymy profil i aktywny plan.");
         return true;
     }
 
@@ -3219,7 +3484,7 @@
             invalid_height: "Wzrost musi mieścić się w zakresie 120–230 cm.",
             invalid_weight: "Aktualna waga musi mieścić się w zakresie 35–350 kg.",
             invalid_goal: "Waga docelowa musi mieścić się w zakresie 35–350 kg.",
-            invalid_diet: "Wybierz KETO, LOW CARB, BALANCE albo BALANCE SPORT PRO.",
+            invalid_diet: "Wybierz KETO, LOW CARB, BALANCE, BALANCE SPORT, BALANCE SPORT PRO albo NISKI IG.",
             invalid_activity: "Wybierz poziom codziennej aktywności.",
             invalid_meals: "Wybierz od 2 do 5 posiłków dziennie.",
             invalid_training: "Podaj od 0 do 7 treningów siłowych tygodniowo.",
@@ -3227,13 +3492,15 @@
             invalid_energy_adjustment: "Wybierz 10%, 15% albo 20%.",
             safety_lock: "Tego planu nie można utworzyć automatycznie ze względów bezpieczeństwa. Sprawdź dane i nie obniżaj samodzielnie kalorii.",
             macro_target_conflict: "Nie udało się bezpiecznie dopasować makro do podanych danych.",
+            balance_sport_macro_target_conflict: "Cel kalorii jest zbyt niski, aby wyliczyć dodatnią ilość węglowodanów dla BALANCE SPORT.",
             balance_sport_pro_macro_target_conflict: "Cel kalorii jest zbyt niski, aby wyliczyć dodatnią ilość węglowodanów dla BALANCE SPORT PRO.",
+            low_gi_macro_target_conflict: "Cel kalorii jest zbyt niski, aby wyliczyć dodatnią ilość węglowodanów dla diety o niskim IG.",
             keto_target_service_unavailable: "Wyliczenie celu KETO jest chwilowo niedostępne.",
             low_carb_target_service_unavailable: "Wyliczenie celu LOW CARB jest chwilowo niedostępne.",
             balanced_target_service_unavailable: "Wyliczenie celu BALANCE jest chwilowo niedostępne.",
-            nutrition_plan_unavailable: "Nie udało się utworzyć aktywnego planu DEV."
+            nutrition_plan_unavailable: "Nie udało się utworzyć aktywnego planu."
         };
-        return messages[normalized] || "Nie udało się utworzyć profilu i planu DEV. Spróbuj ponownie.";
+        return messages[normalized] || "Nie udało się utworzyć profilu i planu. Spróbuj ponownie.";
     }
 
     function initialProfilePayload() {
@@ -3268,7 +3535,7 @@
             Number.isFinite(payload.height_cm) && payload.height_cm >= 120 && payload.height_cm <= 230 &&
             Number.isFinite(payload.current_weight_kg) && payload.current_weight_kg >= 35 && payload.current_weight_kg <= 350 &&
             Number.isFinite(payload.goal_weight_kg) && payload.goal_weight_kg >= 35 && payload.goal_weight_kg <= 350 &&
-            ["keto", "low_carb", "balanced", "balance_sport_pro"].includes(payload.diet_type) &&
+            ["keto", "low_carb", "balanced", "balance_sport", "balance_sport_pro", "low_gi"].includes(payload.diet_type) &&
             Number.isInteger(payload.meals_per_day) && payload.meals_per_day >= 2 && payload.meals_per_day <= 5 &&
             ["very_low", "low", "light", "moderate", "high", "very_high"].includes(payload.activity_level) &&
             Number.isInteger(payload.strength_training_days) && payload.strength_training_days >= 0 && payload.strength_training_days <= 7 &&
@@ -3301,8 +3568,9 @@
         return { errorCode: lastCode };
     }
 
-    async function submitInitialProfile() {
+    async function submitInitialProfile({ includeTrainingIntake = activeProfileSetupStep === profileSetupSteps.length - 1 } = {}) {
         if (!client || !activeUserId || profileSetupBusy) return;
+        if (includeTrainingIntake && !window.PWD_TRAINING_INTAKE?.validate?.()) return;
         if (!profileSetupForm?.reportValidity()) return;
         const payload = initialProfilePayload();
         if (!validInitialProfilePayload(payload)) {
@@ -3315,7 +3583,9 @@
         }
 
         setProfileSetupBusy(true);
-        setToolStatus("profile-setup-status", "Zapisywanie zgody i wyliczanie planu DEV. To może potrwać kilkadziesiąt sekund…");
+        setToolStatus("profile-setup-status", includeTrainingIntake
+            ? "Zapisuję formularz i wyliczam plan. To może potrwać kilkadziesiąt sekund…"
+            : "Zapisywanie zgody i wyliczanie planu. To może potrwać kilkadziesiąt sekund…");
         if (!healthConsentGranted) {
             const consentResult = await client.rpc("record_explicit_health_data_consent", {
                 p_policy_version: CURRENT_PRIVACY_POLICY_VERSION,
@@ -3324,12 +3594,22 @@
             });
             if (consentResult.error || consentResult.data?.recorded !== true) {
                 setProfileSetupBusy(false);
-                setToolStatus("profile-setup-status", healthWriteError(consentResult.error, "Nie udało się zapisać zgody DEV."), "error");
+                setToolStatus("profile-setup-status", healthWriteError(consentResult.error, "Nie udało się zapisać zgody."), "error");
                 return;
             }
             healthConsentGranted = true;
             if (healthConsentPanel) healthConsentPanel.hidden = true;
             if (healthConsentCheckbox) healthConsentCheckbox.checked = true;
+        }
+
+        if (includeTrainingIntake) {
+            try {
+                await window.PWD_TRAINING_INTAKE.save();
+            } catch (error) {
+                setProfileSetupBusy(false);
+                setToolStatus("profile-setup-status", error?.message || "Nie udało się zapisać formularza. Spróbuj ponownie.", "error");
+                return;
+            }
         }
 
         const result = await createInitialPlanWithRecovery(payload);
@@ -3346,12 +3626,12 @@
             return;
         }
         if (profileBootstrapState !== "ready" || !profileReadyForWrites || !currentNutritionPlan) {
-            setProfileBootstrapState("error", "Profil lub aktywny plan nie pojawił się jeszcze w zapisanych danych DEV. Sprawdź ponownie za chwilę.");
+            setProfileBootstrapState("error", "Profil lub aktywny plan nie pojawił się jeszcze w zapisanych danych. Sprawdź ponownie za chwilę.");
             setToolStatus("profile-setup-status", "Nie udało się jeszcze potwierdzić zapisanego profilu i aktywnego planu. Sprawdź ponownie za chwilę.", "error");
             return;
         }
         const calories = finiteNumber(result.data?.target_kcal ?? result.data?.calories ?? result.data?.calories_target);
-        const detail = calories === null ? "Profil i aktywny plan DEV są gotowe." : `Profil i aktywny plan są gotowe: ${formatNumber(calories)} kcal.`;
+        const detail = calories === null ? "Profil i aktywny plan są gotowe." : `Profil i aktywny plan są gotowe: ${formatNumber(calories)} kcal.`;
         setText("profile-data-message", detail);
         setText("home-profile-detail", detail);
         navigateTo("home");
@@ -3368,7 +3648,7 @@
             profileDataPanel?.setAttribute("aria-busy", "false");
             setText("profile-data-message", "Brak profilu. Uzupełnij konfigurację startową powyżej.");
             setText("home-profile-status", "Brak profilu");
-            setText("home-profile-detail", "Wymagane dokończenie konfiguracji DEV");
+            setText("home-profile-detail", "Wymagane dokończenie konfiguracji");
             setStatusCard("profile-status-card", "error");
             return;
         }
@@ -3395,7 +3675,7 @@
         setText("home-profile-status", profile.onboarding_completed ? "Gotowy" : "Nieukończony");
         setText("home-profile-detail", profile.onboarding_completed
             ? `${formatDiet(profile.diet_type)} · ${formatGoal(profile.goal_type)}`
-            : "Dokończ konfigurację profilu DEV");
+            : "Dokończ konfigurację profilu");
         setStatusCard("profile-status-card", profile.onboarding_completed ? "ready" : "error");
     }
 
@@ -3425,7 +3705,7 @@
                         ? languageTemplate("profileTrialUntil", { date: trialExpiry })
                         : languageText("profileTrialFallback")
                     : isPro
-                        ? "Pełny pakiet PRO jest aktywny na tym koncie DEV."
+                        ? "Pełny pakiet PRO jest aktywny na tym koncie."
                         : "Nowe konto ma 2 dni PRO bez automatycznej opłaty. Później możesz ręcznie aktywować PRO przez Revolut za 15,99 € miesięcznie.";
         }
         const adminBadge = document.getElementById("profile-admin-badge");
@@ -3448,7 +3728,7 @@
         const list = document.getElementById("profile-memory-list");
         if (!list) return;
         list.replaceChildren();
-        setText("profile-memory-status", message || "Pamięć Coacha DEV");
+        setText("profile-memory-status", message || "Pamięć Coacha");
         if (!Array.isArray(memories) || memories.length === 0) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
@@ -3497,7 +3777,7 @@
 
     async function loadProfileCoachMemories(userId, sequence) {
         if (!client || !userId || sequence !== dataLoadSequence || userId !== activeUserId) return;
-        renderCoachMemories([], "Pobieranie pamięci Coacha DEV…");
+        renderCoachMemories([], "Pobieranie pamięci Coacha…");
         const { data, error } = await client.from("coach_memory")
             .select("id,memory_type,memory_key,display_text,confidence,status,evidence_count,user_confirmed,first_observed_at,last_observed_at,created_at")
             .eq("user_id", userId)
@@ -3517,7 +3797,7 @@
     async function reviewProfileCoachMemory(memoryId, action) {
         if (!client || !activeUserId || !memoryId || !["confirm", "reject"].includes(action)) return;
         coachMemorySavingId = memoryId;
-        renderCoachMemories(currentCoachMemories, "Zapisywanie zmian w DEV…");
+        renderCoachMemories(currentCoachMemories, "Zapisywanie zmian w aplikacji…");
         const { error } = await client.rpc("review_coach_memory", {
             p_memory_id: memoryId,
             p_action: action
@@ -3556,14 +3836,14 @@
         if (!entries.length) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
-            empty.textContent = "Brak zapisów wagi na koncie DEV.";
+            empty.textContent = "Brak zapisów wagi na koncie.";
             list.append(empty);
             return;
         }
         entries.slice(0, 12).forEach((entry) => {
             list.append(historyRow(
                 formatDate(entry.measured_at, true),
-                entry.source === "manual" ? "Pomiar ręczny" : "Źródło: aplikacja DEV",
+                entry.source === "manual" ? "Pomiar ręczny" : "Źródło: aplikacja",
                 `${formatWeight(entry.weight_kg)} kg`
             ));
         });
@@ -3590,9 +3870,58 @@
             if (entry.wellbeing_score !== null) details.push(`samopoczucie ${formatNumber(entry.wellbeing_score)}/5`);
             list.append(historyRow(
                 formatDate(entry.summary_date),
-                details.join(" · ") || "Dane aktywności DEV",
+                details.join(" · ") || "Dane aktywności",
                 `${formatNumber(entry.steps)} kroków`
             ));
+        });
+    }
+
+    const WEEKLY_REPORT_TIP_COPY = {
+        pl: {
+            addWeight: ["Dodaj drugi pomiar wagi", "Dwa pomiary w tygodniu pokażą kierunek zmiany."], logMeals: ["Zapisuj posiłki regularnie", "Uzupełnij dziennik przez co najmniej 4 dni."], closeDiary: ["Zamykaj dziennik", "Po ostatnim posiłku oznacz dzień jako zakończony."],
+            calories: ["Wyrównaj realizację kalorii", "Staraj się kończyć dzień bliżej ustawionego celu."], protein: ["Pilnuj białka", "Rozłóż źródła białka równiej między posiłki."], hydration: ["Uzupełniaj wodę", "Dodawaj wodę codziennie, aby zobaczyć wiarygodną średnią."], steps: ["Zapisuj kroki", "Uzupełnij kroki przez co najmniej 5 dni."], wellbeing: ["Zadbaj o regenerację", "Obserwuj sen, energię i samopoczucie przed zwiększaniem obciążenia."],
+            keepRecording: ["Utrzymaj regularność zapisów", "Pełniejsze dane dają czytelniejsze porównanie tygodnia."], keepCourse: ["Kontynuuj obrany kierunek", "W tym tygodniu najważniejsza jest dalsza regularność."], planAhead: ["Zaplanuj następny tydzień", "Wybierz jeden prosty cel, który utrzymasz przez kolejne 7 dni."]
+        },
+        en: {
+            addWeight: ["Add a second weight entry", "Two entries per week will show the direction of change."], logMeals: ["Log meals regularly", "Complete the diary on at least 4 days."], closeDiary: ["Close the diary", "After your last meal, mark the day as complete."],
+            calories: ["Improve calorie consistency", "Try to finish each day closer to your set target."], protein: ["Watch your protein", "Spread protein sources more evenly across meals."], hydration: ["Track your water", "Log water daily to see a reliable average."], steps: ["Track your steps", "Add steps for at least 5 days."], wellbeing: ["Prioritize recovery", "Watch sleep, energy and wellbeing before increasing your workload."],
+            keepRecording: ["Keep recording consistently", "More complete data makes the weekly comparison clearer."], keepCourse: ["Stay on course", "Consistency remains the main focus for the next week."], planAhead: ["Plan the next week", "Choose one simple goal you can maintain for the next 7 days."]
+        },
+        de: {
+            addWeight: ["Füge eine zweite Gewichtsmessung hinzu", "Zwei Messungen pro Woche zeigen die Veränderungsrichtung."], logMeals: ["Erfasse Mahlzeiten regelmäßig", "Führe das Tagebuch an mindestens 4 Tagen."], closeDiary: ["Schließe das Tagebuch", "Markiere den Tag nach der letzten Mahlzeit als abgeschlossen."],
+            calories: ["Verbessere die Kalorienkonstanz", "Versuche, jeden Tag näher am festgelegten Ziel abzuschließen."], protein: ["Achte auf Eiweiß", "Verteile Eiweißquellen gleichmäßiger auf die Mahlzeiten."], hydration: ["Erfasse dein Wasser", "Erfasse täglich Wasser, um einen verlässlichen Durchschnitt zu sehen."], steps: ["Erfasse deine Schritte", "Erfasse Schritte an mindestens 5 Tagen."], wellbeing: ["Achte auf Erholung", "Beobachte Schlaf, Energie und Wohlbefinden, bevor du die Belastung erhöhst."],
+            keepRecording: ["Bleib bei regelmäßigen Einträgen", "Vollständigere Daten machen den Wochenvergleich klarer."], keepCourse: ["Bleib auf Kurs", "Regelmäßigkeit bleibt in der nächsten Woche der wichtigste Fokus."], planAhead: ["Plane die nächste Woche", "Wähle ein einfaches Ziel, das du in den nächsten 7 Tagen beibehalten kannst."]
+        }
+    };
+
+    function renderWeeklyReportTips(report) {
+        const container = document.getElementById("progress-report-tips");
+        if (!container) return;
+        const priorities = [];
+        if (Number(report?.weight_days || 0) < 2) priorities.push("addWeight");
+        if (Number(report?.nutrition_days || 0) < 4) priorities.push("logMeals");
+        else if (Number(report?.complete_nutrition_days || 0) < 4) priorities.push("closeDiary");
+        if (Number(report?.calorie_adherence_percent ?? 100) < 80) priorities.push("calories");
+        if (Number(report?.protein_adherence_percent ?? 100) < 80) priorities.push("protein");
+        if (Number(report?.hydration_days || 0) < 5 || Number(report?.average_water_ml || 0) < 1500) priorities.push("hydration");
+        if (Number(report?.steps_days || 0) < 5) priorities.push("steps");
+        if (report?.average_wellbeing_score != null && Number(report.average_wellbeing_score) <= 2.5) priorities.push("wellbeing");
+        priorities.push("keepRecording", "keepCourse", "planAhead");
+        const copy = WEEKLY_REPORT_TIP_COPY[currentLanguage] || WEEKLY_REPORT_TIP_COPY.pl;
+        const title = currentLanguage === "en" ? "For next week" : currentLanguage === "de" ? "Für die nächste Woche" : "Na kolejny tydzień";
+        const subtitle = currentLanguage === "en" ? "Small steps to help you stay consistent" : currentLanguage === "de" ? "Kleine Schritte für mehr Regelmäßigkeit" : "Małe kroki, które pomogą utrzymać rytm";
+        container.replaceChildren();
+        const heading = document.createElement("header");
+        const h = document.createElement("h3"); h.id = "progress-report-tips-title"; h.textContent = title;
+        const p = document.createElement("p"); p.textContent = subtitle;
+        heading.append(h, p); container.append(heading);
+        [...new Set(priorities)].slice(0, 3).forEach((key) => {
+            const row = document.createElement("article");
+            const icon = document.createElement("span"); icon.setAttribute("aria-hidden", "true"); icon.textContent = "✓";
+            const text = document.createElement("div");
+            const strong = document.createElement("strong"); strong.textContent = copy[key][0];
+            const small = document.createElement("p"); small.textContent = copy[key][1];
+            text.append(strong, small); row.append(icon, text); container.append(row);
         });
     }
 
@@ -3629,11 +3958,12 @@
         setText("progress-report-protein-adherence", adherenceText(report?.average_protein_g, report?.average_protein_target_g, report?.protein_adherence_percent, "g"));
         setText("progress-report-fat-adherence", adherenceText(report?.average_fat_g, report?.average_fat_target_g, report?.fat_adherence_percent, "g"));
         setText("progress-report-carbs-adherence", adherenceText(report?.average_carbs_g, report?.average_carbs_target_g, report?.carbs_adherence_percent, "g"));
+        renderWeeklyReportTips(report);
         document.getElementById("progress-summary")?.setAttribute("aria-busy", "false");
         const period = report?.period_start && report?.period_end
             ? `${formatDate(report.period_start)} – ${formatDate(report.period_end)}`
             : "ostatnie 7 dni";
-        setText("progress-message", `Raport DEV: ${period}. Wartości wylicza backend aplikacji.`);
+        setText("progress-message", `Raport: ${period}.`);
     }
 
     async function shareWeeklyProgressReport() {
@@ -3692,7 +4022,7 @@
         if (!latest || !fields.length) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
-            empty.textContent = "Brak zapisanych obwodów na koncie DEV.";
+            empty.textContent = "Brak zapisanych obwodów na koncie.";
             list.append(empty);
             return;
         }
@@ -3733,6 +4063,7 @@
 
     function renderProgressHub(dashboard, weekly, steps, measurement, event, premium) {
         const today = localToday();
+        renderTrainingProgressHubTiles();
         const todaySteps = (Array.isArray(steps) ? steps : []).find((entry) => entry.summary_date === today)?.steps ?? dashboard?.steps;
         const calories = finiteNumber(dashboard?.calories_consumed);
         const calorieTarget = finiteNumber(dashboard?.calories_target);
@@ -3759,6 +4090,132 @@
         setText("progress-macro-protein", `${formatMacro(dashboard?.protein_consumed)} / ${formatMacro(dashboard?.protein_target)} g`);
         setText("progress-macro-fat", `${formatMacro(dashboard?.fat_consumed)} / ${formatMacro(dashboard?.fat_target)} g`);
         setText("progress-macro-carbs", `${formatMacro(dashboard?.carbs_consumed)} / ${formatMacro(dashboard?.carbs_target)} g`);
+    }
+
+    function webTrainingProgressSnapshot() {
+        try {
+            return window.PWD_TRAINING_WEB?.getProgressSnapshot?.() || {
+                sessions: [], manualStrengthRecords: [], hiddenAutomaticStrengthRecordExerciseIds: [], exercises: []
+            };
+        } catch (_) {
+            return { sessions: [], manualStrengthRecords: [], hiddenAutomaticStrengthRecordExerciseIds: [], exercises: [] };
+        }
+    }
+
+    function renderTrainingProgressHubTiles() {
+        const snapshot = webTrainingProgressSnapshot();
+        const sessions = (snapshot.sessions || []).filter((session) => session?.finishedAt);
+        const sets = sessions.reduce((total, session) => total + (session.exercises || []).reduce((count, exercise) =>
+            count + (Array.isArray(exercise.sets) ? exercise.sets.filter((set) => set.completedAt).length : (exercise.completed || []).length), 0), 0);
+        setText("progress-hub-training", `${sessions.length} treningów · ${sets} serii`);
+        setText("progress-hub-strength", `${webTrainingStrengthRecords(snapshot).length} zapisanych wyników`);
+    }
+
+    function localDateKey(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function shiftLocalDate(dateKey, amount) {
+        const [year, month, day] = String(dateKey).split("-").map(Number);
+        const date = new Date(year, month - 1, day, 12);
+        date.setDate(date.getDate() + amount);
+        return localDateKey(date);
+    }
+
+    function trainingSessionDate(session) {
+        if (Number.isFinite(Number(session?.finishedAt)) && Number(session.finishedAt) > 0) {
+            return localDateKey(new Date(Number(session.finishedAt)));
+        }
+        return /^\d{4}-\d{2}-\d{2}$/.test(String(session?.scheduledDate || "")) ? session.scheduledDate : null;
+    }
+
+    function webTrainingSessions(snapshot = webTrainingProgressSnapshot()) {
+        const byId = new Map();
+        (snapshot.sessions || []).filter((session) => session?.finishedAt).forEach((session) => {
+            const key = session.id || `${session.planName || "trening"}:${session.finishedAt}`;
+            byId.set(key, session);
+        });
+        return [...byId.values()].sort((left, right) => Number(right.finishedAt || 0) - Number(left.finishedAt || 0));
+    }
+
+    function completedTrainingSets(session) {
+        return (session?.exercises || []).flatMap((exercise) => Array.isArray(exercise.sets)
+            ? exercise.sets.filter((set) => set.completedAt).map((set) => ({ exercise, set }))
+            : (exercise.completed || []).map((setIndex) => ({ exercise, set: { setNumber: Number(setIndex) + 1 } })));
+    }
+
+    function trainingProgressWindow(sessions, days) {
+        const today = localToday();
+        const dated = sessions.map((session) => trainingSessionDate(session)).filter(Boolean).sort();
+        const start = days ? shiftLocalDate(today, -(days - 1)) : (dated[0] || today);
+        const end = today;
+        const current = sessions.filter((session) => {
+            const date = trainingSessionDate(session);
+            return date && date >= start && date <= end;
+        });
+        const previousStart = days ? shiftLocalDate(start, -days) : null;
+        const previousEnd = days ? shiftLocalDate(start, -1) : null;
+        const previous = days ? sessions.filter((session) => {
+            const date = trainingSessionDate(session);
+            return date && date >= previousStart && date <= previousEnd;
+        }) : [];
+        const windowDays = Math.max(1, days || (Math.round((new Date(`${end}T12:00:00`).getTime() - new Date(`${start}T12:00:00`).getTime()) / 86400000) + 1));
+        const currentWeekStart = shiftLocalDate(today, -((new Date(`${today}T12:00:00`).getDay() + 6) % 7));
+        const thisWeek = sessions.filter((session) => {
+            const date = trainingSessionDate(session);
+            return date && date >= currentWeekStart && date <= today;
+        }).length;
+        const weeksWithWorkout = new Set(dated.map((date) => shiftLocalDate(date, -((new Date(`${date}T12:00:00`).getDay() + 6) % 7))));
+        let activeWeekStreak = 0;
+        for (let week = currentWeekStart; weeksWithWorkout.has(week); week = shiftLocalDate(week, -7)) activeWeekStreak += 1;
+        const completedSets = current.reduce((total, session) => total + completedTrainingSets(session).length, 0);
+        const exerciseById = new Map((webTrainingProgressSnapshot().exercises || []).map((exercise) => [exercise.id, exercise]));
+        const volume = current.reduce((total, session) => total + completedTrainingSets(session).reduce((sum, { exercise, set }) => {
+            const equipment = String(exerciseById.get(exercise.exerciseId || exercise.exercise_id)?.equipment || "").toLocaleLowerCase("pl");
+            if (["maszyna", "machine", "maschine", "wyciąg", "wyciag", "cable"].some((word) => equipment.includes(word))) return sum;
+            const weight = Number(set.actualWeightKg);
+            const reps = Number(set.actualReps);
+            return Number.isFinite(weight) && weight > 0 && Number.isFinite(reps) && reps > 0 ? sum + weight * reps : sum;
+        }, 0), 0);
+        return {
+            start, end, current, previous, windowDays, thisWeek, activeWeekStreak, completedSets, volume,
+            averagePerWeek: current.length / (windowDays / 7),
+            delta: days ? current.length - previous.length : null
+        };
+    }
+
+    function webTrainingStrengthRecords(snapshot = webTrainingProgressSnapshot()) {
+        const exercises = new Map((snapshot.exercises || []).map((exercise) => [exercise.id, exercise]));
+        const automatic = new Map();
+        webTrainingSessions(snapshot).forEach((session) => (session.exercises || []).forEach((exercise) => {
+            (Array.isArray(exercise.sets) ? exercise.sets : []).filter((set) => set.completedAt && Number(set.actualReps) > 0).forEach((set) => {
+                const id = exercise.exerciseId || exercise.exercise_id;
+                if (!id || !exercises.has(id)) return;
+                const candidate = {
+                    exerciseId: id, weightKg: set.actualWeightKg ?? null,
+                    reps: Number(set.actualReps), recordedAt: Number(set.completedAt) || Number(session.finishedAt) || Date.now(), manualRecordId: null
+                };
+                const existing = automatic.get(id);
+                const score = (record) => [record.weightKg == null ? -1 : Number(record.weightKg), Number(record.reps) || 0];
+                const nextScore = score(candidate);
+                const oldScore = existing ? score(existing) : [-2, 0];
+                if (nextScore[0] > oldScore[0] || (nextScore[0] === oldScore[0] && nextScore[1] > oldScore[1])) automatic.set(id, candidate);
+            });
+        }));
+        const manual = new Map();
+        (snapshot.manualStrengthRecords || []).filter((record) => Number(record.reps) > 0).forEach((record) => {
+            const existing = manual.get(record.exerciseId);
+            const score = [record.weightKg == null ? -1 : Number(record.weightKg), Number(record.reps) || 0];
+            const oldScore = existing ? [existing.weightKg == null ? -1 : Number(existing.weightKg), Number(existing.reps) || 0] : [-2, 0];
+            if (score[0] > oldScore[0] || (score[0] === oldScore[0] && score[1] > oldScore[1])) manual.set(record.exerciseId, record);
+        });
+        const hidden = new Set(snapshot.hiddenAutomaticStrengthRecordExerciseIds || []);
+        return [...new Set([...automatic.keys(), ...manual.keys()])].map((id) => {
+            const record = manual.get(id) || (hidden.has(id) ? null : automatic.get(id));
+            const exercise = exercises.get(id);
+            return record && exercise ? { ...record, exerciseId: id, exercise, manualRecordId: manual.has(id) ? record.id : null } : null;
+        }).filter(Boolean).sort((left, right) => String(left.exercise.group || "").localeCompare(String(right.exercise.group || ""), "pl")
+            || String(left.exercise.name || "").localeCompare(String(right.exercise.name || ""), "pl"));
     }
 
     function weeklyRecalibrationDueDate(firstPlanDate, lastCheckInPeriodEnd) {
@@ -4027,7 +4484,7 @@
         if (goal !== "maintenance" && ![10, 15, 20].includes(adjustment)) return setToolStatus("weekly-update-submit-status", "Wybierz korektę energii 10%, 15% lub 20%.", "error");
 
         if (button) { button.disabled = true; button.textContent = "Zapisywanie…"; }
-        setToolStatus("weekly-update-submit-status", "Zapisywanie Check In i aktualizacja planu w DEV…");
+        setToolStatus("weekly-update-submit-status", "Zapisywanie Check In i aktualizacja planu w aplikacji…");
         const { data, error } = await client.rpc("submit_weekly_pro_recalibration", {
             p_hunger_score: hunger,
             p_energy_score: energy,
@@ -4059,9 +4516,18 @@
 
     function updateBackHomeButtonLabel() {
         if (!backHomeButton) return;
-        const backTarget = currentAppRoute === "progress" && activeProgressDestination
-            ? "progress"
-            : appRouteHistory.at(-1) || "home";
+        const historyParent = window.history.state?.pwdParentPath;
+        const backTarget = currentAppRoute === "progress" && activeProgressDestination === "body-scan"
+            ? (bodyScanOpenedFromHome ? "home" : window.history.state?.pwdParentPath || "progress")
+            : currentAppRoute === "progress" && activeProgressDestination
+                ? "progress"
+                : currentAppRoute === "meals" && activeMealsView === "diary"
+                    ? "meals"
+                    : currentAppRoute === "coach" && activeCoachSection === "support"
+                        ? "coach"
+                : historyParent && Object.hasOwn(routeLabels, historyParent)
+                    ? historyParent
+                    : appRouteHistory.at(-1) || "home";
         backHomeButton.setAttribute("aria-label", `${languageText("back")}: ${routeLabels[backTarget] || routeLabels.home}`);
     }
 
@@ -4072,7 +4538,7 @@
         activeProgressDestination = null;
         if (progressDetailView) progressDetailView.hidden = true;
         const sectionNav = document.getElementById("progress-section-nav");
-        if (sectionNav) sectionNav.hidden = false;
+        if (sectionNav) sectionNav.hidden = true;
         if (activeProgressSection === "challenges") challengeTab("system-active");
         if (activeProgressSection === "przemala") challengeTab("przemala-active");
         document.querySelectorAll("[data-progress-section-view]").forEach((view) => {
@@ -4112,6 +4578,95 @@
         amount.textContent = displayValue;
         row.append(name, track, amount);
         return row;
+    }
+
+    function renderTrainingProgressDetail(current, chart) {
+        const sessions = webTrainingSessions();
+        const ranges = [[7, "7 dni"], [30, "30 dni"], [90, "90 dni"], [365, "365 dni"], [0, "Całość"]];
+        const controls = document.createElement("div"); controls.className = "training-progress-range-control"; controls.setAttribute("role", "group"); controls.setAttribute("aria-label", "Zakres postępu treningowego");
+        ranges.forEach(([days, label]) => {
+            const button = document.createElement("button"); button.type = "button"; button.dataset.trainingProgressRange = String(days);
+            const active = Number(trainingProgressRangeDays) === days; button.className = active ? "active" : ""; button.setAttribute("aria-pressed", String(active)); button.textContent = label; controls.append(button);
+        });
+        current.append(controls);
+        const stats = trainingProgressWindow(sessions, Number(trainingProgressRangeDays) || null);
+        current.append(detailStat("Ukończone treningi", String(stats.current.length)));
+        current.append(detailStat("Wykonane serie", String(stats.completedSets)));
+        current.append(detailStat("Objętość", `${formatNumber(stats.volume)} kg`));
+        current.append(detailStat("Średnio / tydzień", formatNumber(stats.averagePerWeek)));
+        current.append(detailStat("Zmiana vs poprzedni okres", stats.delta === null ? "Brak porównania" : `${stats.delta > 0 ? "+" : ""}${stats.delta}`));
+        current.append(detailStat("Aktywne tygodnie z rzędu", String(stats.activeWeekStreak)));
+        current.append(detailStat("Treningi w tym tygodniu", String(stats.thisWeek)));
+        const heading = document.createElement("h3"); heading.className = "training-progress-detail-heading"; heading.textContent = "Aktywność treningowa"; chart.append(heading);
+        const days = Number(trainingProgressRangeDays) || null;
+        const chartStart = days ? stats.start : shiftLocalDate(localToday(), -364);
+        const bucketDays = days === 7 ? 1 : days === 365 || days === null ? 30 : 7;
+        const counts = new Map();
+        sessions.forEach((session) => {
+            const date = trainingSessionDate(session);
+            if (!date || date < chartStart || date > localToday()) return;
+            const key = bucketDays === 7 ? shiftLocalDate(date, -((new Date(`${date}T12:00:00`).getDay() + 6) % 7))
+                : bucketDays === 30 ? `${date.slice(0, 7)}-01` : date;
+            counts.set(key, (counts.get(key) || 0) + 1);
+        });
+        if (!counts.size) {
+            const empty = document.createElement("p"); empty.className = "training-record-empty"; empty.textContent = "Historia aktywności pokaże się po zakończeniu treningu."; chart.append(empty);
+        } else {
+            const max = Math.max(1, ...counts.values());
+            [...counts.entries()].sort(([left], [right]) => left.localeCompare(right)).forEach(([date, count]) => {
+                const label = bucketDays === 30 ? new Intl.DateTimeFormat("pl-PL", { month: "short", year: "2-digit" }).format(new Date(`${date}T12:00:00`)) : formatDate(date, { day: "numeric", month: "short" });
+                chart.append(detailChartRow(label, count, max, `${count} treningów`));
+            });
+        }
+        const latestHeading = document.createElement("h3"); latestHeading.className = "training-progress-detail-heading"; latestHeading.textContent = "Ostatnie treningi"; chart.append(latestHeading);
+        sessions.slice(0, 10).forEach((session) => {
+            const row = document.createElement("article"); row.className = "training-progress-session-row";
+            const title = document.createElement("strong"); title.textContent = session.planName || "Trening";
+            const meta = document.createElement("small"); const date = trainingSessionDate(session); meta.textContent = `${date ? formatDate(date) : "Data nieznana"} · ${completedTrainingSets(session).length} serii`;
+            const copy = document.createElement("span"); copy.append(title, meta); row.append(copy); chart.append(row);
+        });
+        return `${sessions.length} zakończonych treningów w dzienniku. Statystyki obejmują serie oznaczone jako wykonane.`;
+    }
+
+    function renderStrengthRecordForm(chart, snapshot) {
+        const form = document.createElement("form"); form.className = "training-record-form"; form.dataset.webTrainingRecordForm = "true";
+        const title = document.createElement("h3"); title.textContent = strengthRecordDraft?.manualRecordId ? "Edytuj rekord" : "Dodaj rekord"; form.append(title);
+        const exerciseLabel = document.createElement("label"); exerciseLabel.textContent = "Ćwiczenie";
+        const select = document.createElement("select"); select.name = "exerciseId"; select.required = true;
+        const placeholder = document.createElement("option"); placeholder.value = ""; placeholder.textContent = "Wybierz ćwiczenie"; select.append(placeholder);
+        (snapshot.exercises || []).forEach((exercise) => { const option = document.createElement("option"); option.value = exercise.id; option.textContent = `${exercise.name}${exercise.group ? ` · ${exercise.group}` : ""}`; option.selected = exercise.id === strengthRecordDraft?.exerciseId; select.append(option); });
+        exerciseLabel.append(select); form.append(exerciseLabel);
+        const weightLabel = document.createElement("label"); weightLabel.textContent = "Ciężar (kg), opcjonalnie";
+        const weight = document.createElement("input"); weight.type = "number"; weight.name = "weightKg"; weight.min = "0"; weight.max = "500"; weight.step = "0.5"; weight.value = strengthRecordDraft?.weightKg == null ? "" : String(strengthRecordDraft.weightKg); weightLabel.append(weight); form.append(weightLabel);
+        const repsLabel = document.createElement("label"); repsLabel.textContent = "Powtórzenia";
+        const reps = document.createElement("input"); reps.type = "number"; reps.name = "reps"; reps.min = "1"; reps.max = "500"; reps.required = true; reps.value = strengthRecordDraft?.reps ? String(strengthRecordDraft.reps) : "1"; repsLabel.append(reps); form.append(repsLabel);
+        const actions = document.createElement("div"); actions.className = "training-record-form-actions";
+        const save = document.createElement("button"); save.type = "submit"; save.className = "tool-primary-button"; save.textContent = "Zapisz rekord";
+        const cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "tool-secondary-button"; cancel.dataset.webTrainingRecordCancel = "true"; cancel.textContent = "Anuluj";
+        actions.append(save, cancel); form.append(actions); chart.append(form);
+    }
+
+    function renderStrengthRecordsDetail(current, chart) {
+        const snapshot = webTrainingProgressSnapshot(); const records = webTrainingStrengthRecords(snapshot);
+        current.append(detailStat("Najlepsze wyniki", String(records.length)));
+        const heading = document.createElement("h3"); heading.className = "training-progress-detail-heading"; heading.textContent = "Rekordy siłowe";
+        const addButton = document.createElement("button"); addButton.type = "button"; addButton.className = "tool-primary-button"; addButton.dataset.webTrainingRecordAdd = "true"; addButton.textContent = "＋ Dodaj rekord";
+        const titleRow = document.createElement("div"); titleRow.className = "training-record-heading-row"; titleRow.append(heading, addButton); chart.append(titleRow);
+        if (strengthRecordDraft) renderStrengthRecordForm(chart, snapshot);
+        if (!records.length) {
+            const empty = document.createElement("p"); empty.className = "training-record-empty"; empty.textContent = "Nie ma jeszcze zapisanych rekordów. Dodaj wynik ręcznie albo zapisz ciężar przy wykonanej serii."; chart.append(empty);
+        } else records.forEach((record) => {
+            const card = document.createElement("article"); card.className = "training-strength-record";
+            const copy = document.createElement("div"); const name = document.createElement("strong"); name.textContent = record.exercise.name || record.exerciseId;
+            const group = document.createElement("small"); group.textContent = record.exercise.group || "Ćwiczenie";
+            const value = document.createElement("b"); value.textContent = `${record.weightKg == null ? "— kg" : `${formatNumber(record.weightKg)} kg`} · ${record.reps} powt.`;
+            const date = document.createElement("small"); date.textContent = record.recordedAt ? new Date(Number(record.recordedAt)).toLocaleDateString("pl-PL") : "Wpis ręczny"; copy.append(name, group, value, date);
+            const actions = document.createElement("div"); actions.className = "training-record-actions";
+            const edit = document.createElement("button"); edit.type = "button"; edit.dataset.webTrainingRecordEdit = record.exerciseId; edit.setAttribute("aria-label", `Edytuj rekord: ${record.exercise.name}`); edit.textContent = "Edytuj";
+            const remove = document.createElement("button"); remove.type = "button"; remove.dataset.webTrainingRecordDelete = record.exerciseId; remove.dataset.manualRecordId = record.manualRecordId || ""; remove.setAttribute("aria-label", `Usuń rekord: ${record.exercise.name}`); remove.textContent = "Usuń";
+            actions.append(edit, remove); card.append(copy, actions); chart.append(card);
+        });
+        return "Najlepszy zapisany wynik dla każdego ćwiczenia. Ciężary i powtórzenia pochodzą z treningów albo wpisów ręcznych.";
     }
 
     function appendProgressInput(form, labelText, inputName, options = {}) {
@@ -4468,6 +5023,7 @@
         const hasPhoto = Boolean(mealPhotoBase64);
         if (mealPhotoOpenCameraButton) mealPhotoOpenCameraButton.disabled = mealPhotoBusy || mealPhotoSaving || !writable;
         if (mealPhotoOpenGalleryButton) mealPhotoOpenGalleryButton.disabled = mealPhotoBusy || mealPhotoSaving || !writable;
+        if (mealPhotoEntryCloseButton) mealPhotoEntryCloseButton.disabled = mealPhotoBusy || mealPhotoSaving;
         if (mealPhotoCaptureButton) mealPhotoCaptureButton.disabled = mealPhotoBusy || mealPhotoSaving;
         if (mealPhotoCameraCancelButton) mealPhotoCameraCancelButton.disabled = mealPhotoBusy || mealPhotoSaving;
         if (mealPhotoRemoveButton) mealPhotoRemoveButton.disabled = mealPhotoBusy || mealPhotoSaving;
@@ -4793,6 +5349,7 @@
             renderMealPhotoReview();
             setToolStatus("meal-photo-status", "");
             setToolStatus("meal-photo-review-status", "");
+            if (mealPhotoEntryDialog?.open) mealPhotoEntryDialog.close();
             if (!mealPhotoReviewDialog?.open) mealPhotoReviewDialog?.showModal?.();
         } catch (error) {
             if (sequence !== mealPhotoSequence || userId !== activeUserId) return;
@@ -4943,8 +5500,16 @@
         }
     }
 
+    function closeHomeBrandMenu(restoreFocus = false) {
+        if (!homeBrandMenu || !homeBrandMenuButton) return;
+        homeBrandMenu.hidden = true;
+        homeBrandMenuButton.setAttribute("aria-expanded", "false");
+        if (restoreFocus) homeBrandMenuButton.focus();
+    }
+
     function openShortcutDrawer() {
         if (!appView || appView.hidden || !shortcutDrawer || shortcutDrawer.classList.contains("open")) return;
+        setShortcutCalculatorPanel(false);
         shortcutPreviousFocus = document.activeElement;
         shortcutDrawer.classList.add("open");
         shortcutDrawer.removeAttribute("inert");
@@ -4974,14 +5539,10 @@
     }
 
     function updateActiveShortcut() {
-        const active = currentAppRoute === "meals" && activeMealsView === "diary" ? "diary"
-            : currentAppRoute === "coach" && activeCoachSection === "support" ? "support"
-                : currentAppRoute === "fridge" ? "fridge"
-                    : currentAppRoute === "coach" ? "coach"
-                : currentAppRoute === "progress" && activeProgressDestination === "body-scan" ? "body-scan"
-                    : currentAppRoute === "progress" && activeProgressSection === "challenges" ? "challenges"
-                        : currentAppRoute === "progress" && activeProgressSection === "przemala" ? "przemala"
-                            : currentAppRoute === "progress" && activeProgressSection === "community" ? "community" : "";
+        const active = currentAppRoute === "coach" && activeCoachSection === "support" ? "support"
+            : currentAppRoute === "progress" && activeProgressSection === "challenges" ? "challenges"
+                : currentAppRoute === "progress" && activeProgressSection === "przemala" ? "team-challenge"
+                    : currentAppRoute === "progress" && activeProgressSection === "community" ? "community" : "";
         document.querySelectorAll("[data-shortcut]").forEach((button) => {
             const selected = button.dataset.shortcut === active;
             button.classList.toggle("active", selected);
@@ -4990,16 +5551,961 @@
         });
     }
 
+    function openWatchPanel() {
+        if (!webWatchScreen) return;
+        renderWatchPanelCopy();
+        webWatchScreen.hidden = false;
+        document.body.classList.add("watch-modal-open");
+        appView?.setAttribute("inert", "");
+        watchPanelHistoryEntry = true;
+        window.history.pushState({ ...(window.history.state || {}), pwdWatchPanel: true }, "", window.location.href);
+        webWatchScreen.querySelector(".web-watch-close")?.focus();
+    }
+
+    function closeWatchPanel({ clearHistory = true } = {}) {
+        if (!webWatchScreen || webWatchScreen.hidden) return;
+        const hadHistoryEntry = watchPanelHistoryEntry;
+        watchPanelHistoryEntry = false;
+        webWatchScreen.hidden = true;
+        document.body.classList.remove("watch-modal-open");
+        appView?.removeAttribute("inert");
+        if (clearHistory && hadHistoryEntry) window.history.back();
+        shortcutHandle?.focus?.();
+    }
+
     function activateShortcut(shortcut) {
         shortcutHistoryEntry = false;
         window.history.replaceState({ ...(window.history.state || {}), pwdShortcutOpen: false }, "", window.location.href);
         closeShortcutDrawer({ restoreFocus: false, clearHistory: false });
         const routes = {
-            diary: "meals/diary", support: "support-chat", challenges: "progress/challenges",
-            przemala: "progress/przemala", "body-scan": "progress/body-scan", community: "progress/community",
-            fridge: "fridge", coach: "coach"
+            diary: "meals/diary", fridge: "fridge", "body-scan": "progress/body-scan",
+            coach: "coach", support: "support-chat", challenges: "progress/challenges",
+            "team-challenge": "progress/przemala", community: "progress/community"
         };
+        const trainingSection = shortcut === "training-atlas" ? "atlas" : shortcut === "training-journal" ? "history" : null;
+        if (trainingSection) {
+            navigateTo("training");
+            window.requestAnimationFrame(() => window.PWD_TRAINING_WEB?.openSection?.(trainingSection));
+            return;
+        }
+        if (shortcut === "watch") {
+            openWatchPanel();
+            return;
+        }
         if (routes[shortcut]) navigateTo(routes[shortcut]);
+    }
+
+    function setShortcutCalculatorPanel(open) {
+        if (!shortcutCalculatorPanel || !shortcutMainLinks) return;
+        shortcutCalculatorPanel.hidden = !open;
+        shortcutMainLinks.hidden = open;
+        shortcutDrawer?.classList.toggle("calculator-mode", open);
+        shortcutDrawer?.querySelector('[data-shortcut="calculators"]')?.setAttribute("aria-expanded", String(open));
+        const drawerTitle = shortcutDrawer?.querySelector(":scope > .eyebrow");
+        const title = languageText(open ? "calculatorTitle" : "shortcutsTitle");
+        if (drawerTitle) drawerTitle.textContent = title.toLocaleUpperCase(currentLocale());
+        shortcutDrawer?.setAttribute("aria-label", title);
+        const backLabel = shortcutDrawer?.querySelector("[data-shortcut-back] span");
+        if (backLabel) backLabel.textContent = languageText("shortcutBack");
+        if (open) updateShortcutCalculators();
+    }
+
+    function updateShortcutCalculators() {
+        if (!shortcutEnergyForm) return;
+        const age = Number(shortcutEnergyForm.elements.age.value);
+        const height = Number(String(shortcutEnergyForm.elements.height.value || "").trim().replace(",", "."));
+        const weight = Number(String(shortcutEnergyForm.elements.weight.value || "").trim().replace(",", "."));
+        const sex = shortcutEnergyForm.elements.sex.value;
+        const activity = Number(shortcutEnergyForm.elements.activity.value);
+        const valid = Number.isFinite(age) && age >= 18 && age <= 100
+            && Number.isFinite(height) && height >= 130 && height <= 220
+            && Number.isFinite(weight) && weight >= 35 && weight <= 300
+            && (sex === "male" || sex === "female") && Number.isFinite(activity);
+        const rmrElement = document.getElementById("shortcut-energy-rmr");
+        const tdeeElement = document.getElementById("shortcut-energy-tdee");
+        if (!valid) {
+            if (rmrElement) rmrElement.textContent = "—";
+            if (tdeeElement) tdeeElement.textContent = "—";
+            return;
+        }
+        const rmr = Math.round(10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161));
+        const tdee = Math.round(rmr * activity);
+        const format = (value) => `${new Intl.NumberFormat("pl-PL").format(value)} kcal`;
+        if (rmrElement) rmrElement.textContent = format(rmr);
+        if (tdeeElement) tdeeElement.textContent = format(tdee);
+    }
+
+    function updateShortcutOneRm() {
+        const weightInput = document.getElementById("shortcut-1rm-weight");
+        const repsInput = document.getElementById("shortcut-1rm-reps");
+        if (!weightInput || !repsInput) return;
+        const weight = Number(String(weightInput.value || "").trim().replace(",", "."));
+        const reps = Number(repsInput.value);
+        const valid = Number.isFinite(weight) && weight > 0 && weight <= 1000 && Number.isInteger(reps) && reps >= 1 && reps <= 20;
+        const epleyElement = document.getElementById("shortcut-1rm-epley");
+        const brzyckiElement = document.getElementById("shortcut-1rm-brzycki");
+        const loadsElement = document.getElementById("shortcut-1rm-loads");
+        if (!valid) {
+            if (epleyElement) epleyElement.textContent = "—";
+            if (brzyckiElement) brzyckiElement.textContent = "—";
+            if (loadsElement) loadsElement.textContent = "Wpisz ciężar i 1–20 powtórzeń.";
+            return;
+        }
+        const epley = reps === 1 ? weight : weight * (1 + reps / 30);
+        const brzycki = reps === 1 ? weight : weight * 36 / (37 - reps);
+        const format = (value) => `${new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 }).format(value)} kg`;
+        if (epleyElement) epleyElement.textContent = format(epley);
+        if (brzyckiElement) brzyckiElement.textContent = format(brzycki);
+        if (loadsElement) loadsElement.textContent = [60, 70, 80, 90].map((percent) => `${percent}%: ${format(epley * percent / 100)}`).join(" · ");
+    }
+
+    function openWebCalculator(name) {
+        if (!webCalculatorScreen || !shortcutDrawer) return;
+        shortcutHistoryEntry = false;
+        window.history.replaceState({ ...(window.history.state || {}), pwdShortcutOpen: false }, "", window.location.href);
+        closeShortcutDrawer({ restoreFocus: false, clearHistory: false });
+        activeWebCalculator = name;
+        webCalculatorScreen.hidden = false;
+        webCalculatorScreen.querySelectorAll("[data-calculator-tool]").forEach((section) => {
+            section.hidden = section.dataset.calculatorTool !== name;
+        });
+        const titles = {
+            energy: "Kalkulator zapotrzebowania", "one-rm": "Kalkulator ciężaru maksymalnego",
+            strength: "Poziom siły", running: "Kalkulator poziomu biegowego",
+            cycling: "Kalkulator kolarski", swimming: "Kalkulator pływania"
+        };
+        const title = document.getElementById("web-calculator-title");
+        if (title) title.textContent = titles[name] || "Kalkulator";
+        webCalculatorHistoryEntry = true;
+        window.history.pushState({ ...(window.history.state || {}), pwdCalculator: name }, "", window.location.href);
+        if (name === "energy") { updateShortcutCalculators(); shortcutEnergyForm?.elements?.age?.focus(); }
+        if (name === "one-rm") { updateShortcutOneRm(); document.getElementById("shortcut-1rm-weight")?.focus(); }
+        if (name === "running") {
+            renderRunningHistory();
+            void loadRunningDatasets();
+            updateRunningCalculator();
+            webRunningForm?.elements?.distance?.focus();
+        }
+        if (name === "swimming") {
+            setSwimmingTab("result");
+            updateSwimmingResult();
+            updateSwimmingCss();
+        }
+        if (name === "cycling") {
+            const date = webCyclingForm?.elements?.date;
+            if (date && !date.value) {
+                const now = new Date();
+                date.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+            }
+            cyclingHasCalculated = false;
+            setCyclingTab("ride");
+            updateCyclingCalculator();
+            updateCyclingPower();
+            renderCyclingHistory();
+        }
+        if (name === "strength") {
+            strengthCurrentResult = null;
+            strengthRankData = null;
+            strengthStandardsData = null;
+            strengthPopulation = "gym";
+            setStrengthPopulation("gym");
+            void loadStrengthExercises();
+            renderStrengthHistory();
+            document.getElementById("web-strength-status").textContent = "";
+            document.getElementById("web-strength-results").hidden = true;
+        }
+    }
+
+    function closeWebCalculator({ clearHistory = true } = {}) {
+        if (!webCalculatorScreen || webCalculatorScreen.hidden) return;
+        const hadHistoryEntry = webCalculatorHistoryEntry;
+        webCalculatorHistoryEntry = false;
+        activeWebCalculator = null;
+        webCalculatorScreen.hidden = true;
+        if (clearHistory && hadHistoryEntry) window.history.back();
+        shortcutHandle?.focus?.();
+    }
+
+    async function loadRunningDatasets() {
+        if (!runningDatasetsPromise) {
+            runningDatasetsPromise = Promise.all([
+                fetch("./assets/running_reference_percentiles.json", { cache: "force-cache" }).then((response) => {
+                    if (!response.ok) throw new Error("Nie udało się pobrać danych zawodów.");
+                    return response.json();
+                }),
+                fetch("./assets/running_age_grade_2025.json", { cache: "force-cache" }).then((response) => {
+                    if (!response.ok) throw new Error("Nie udało się pobrać norm Age Grade.");
+                    return response.json();
+                })
+            ]).catch((error) => { runningDatasetsPromise = null; throw error; });
+        }
+        try {
+            window.webRunningDatasets = await runningDatasetsPromise;
+            updateRunningCalculator();
+        } catch {
+            if (webRunningStatus) webRunningStatus.textContent = "Nie udało się wczytać danych porównawczych. Tempo i prognozy nadal działają.";
+        }
+    }
+
+    function runningAgeBand(age) {
+        if (!Number.isInteger(age) || age < 18 || age > 89) return null;
+        if (age <= 24) return "18-24";
+        const start = 25 + Math.floor((age - 25) / 5) * 5;
+        return `${start}-${start + 4}`;
+    }
+
+    function runningPercentile(group, seconds, minimumSampleSize, minimumEditions) {
+        if (!group || group.sampleSize < minimumSampleSize || group.editionCount < minimumEditions || !Array.isArray(group.histogram)) return null;
+        let slower = 0;
+        let tied = 0;
+        group.histogram.forEach(([binSeconds, frequency]) => {
+            if (binSeconds > seconds) slower += frequency;
+            else if (binSeconds === seconds) tied += frequency;
+        });
+        return { value: Math.max(0, Math.min(100, (slower + tied / 2) / group.sampleSize * 100)), sampleSize: group.sampleSize, editions: group.editionCount, years: group.yearRange };
+    }
+
+    function formatRunningTime(totalSeconds) {
+        const rounded = Math.max(0, Math.round(totalSeconds));
+        const hours = Math.floor(rounded / 3600);
+        const minutes = Math.floor((rounded % 3600) / 60);
+        const seconds = rounded % 60;
+        return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}` : `${minutes}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function runningTimeField(value) {
+        if (String(value ?? "").trim() === "") return null;
+        const parsed = Number(value);
+        return Number.isInteger(parsed) ? parsed : null;
+    }
+
+    function updateRunningCalculator() {
+        if (!webRunningForm || !webRunningResults) return;
+        const fields = webRunningForm.elements;
+        const custom = fields.distance.value === "custom";
+        document.getElementById("web-running-custom-wrap").hidden = !custom;
+        const distance = custom ? Number(String(fields.customDistance.value || "").replace(",", ".")) : Number(fields.distance.value);
+        const hours = runningTimeField(fields.hours.value) ?? (fields.hours.value.trim() ? NaN : 0);
+        const minutes = runningTimeField(fields.minutes.value);
+        const seconds = runningTimeField(fields.seconds.value);
+        const age = runningTimeField(fields.age.value);
+        const timeValid = Number.isFinite(hours) && hours >= 0 && hours <= 99
+            && minutes !== null && minutes >= 0 && minutes <= 59
+            && seconds !== null && seconds >= 0 && seconds <= 59;
+        const totalSeconds = timeValid ? hours * 3600 + minutes * 60 + seconds : 0;
+        const distanceValid = Number.isFinite(distance) && distance >= 100 && distance <= 100000;
+        if (!distanceValid || !timeValid || totalSeconds <= 0) {
+            webRunningResults.hidden = true;
+            runningLastResult = null;
+            if (webRunningStatus) webRunningStatus.textContent = fields.hours.value || fields.minutes.value || fields.seconds.value
+                ? "Wpisz poprawny czas: minuty i sekundy 0–59, cały czas powyżej zera. Dystans: 100–100 000 m."
+                : "Wpisz czas na wybranym dystansie, aby zobaczyć tempo i prognozy.";
+            return;
+        }
+        if (age !== null && (age < 18 || age > 100)) {
+            webRunningResults.hidden = true;
+            runningLastResult = null;
+            if (webRunningStatus) webRunningStatus.textContent = "Wiek do porównań musi mieścić się w zakresie 18–100 lat.";
+            return;
+        }
+        const km = distance / 1000;
+        const paceKm = totalSeconds / km;
+        const paceMile = totalSeconds / (distance / 1609.344);
+        const speed = km * 3600 / totalSeconds;
+        const fmtPace = (value) => formatRunningTime(value);
+        document.getElementById("web-running-pace-km").textContent = `${fmtPace(paceKm)} / km`;
+        document.getElementById("web-running-pace-mile").textContent = `${fmtPace(paceMile)} / mila`;
+        document.getElementById("web-running-speed").textContent = `${new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 }).format(speed)} km/h`;
+        const targets = [
+            [1000, "1 km"], [3000, "3 km"], [5000, "5 km"], [10000, "10 km"], [21097.5, "Półmaraton"], [42195, "Maraton"]
+        ];
+        const forecastMarkup = targets.map(([target, label]) => {
+            const estimate = totalSeconds * Math.pow(target / distance, 1.06);
+            const ratio = Math.max(target, distance) / Math.min(target, distance);
+            const confidence = ratio <= 2 ? "Wysoka zgodność dystansów" : ratio <= 4 ? "Umiarkowana zgodność dystansów" : "Niska zgodność dystansów";
+            return `<article><span>${label}</span><strong>${formatRunningTime(estimate)}</strong><small>${confidence}</small></article>`;
+        }).join("");
+        document.getElementById("web-running-forecasts").innerHTML = forecastMarkup;
+
+        const sex = fields.sex.value;
+        const activity = fields.activity.value;
+        const isRace = activity === "race" && !custom;
+        const distanceId = ({ 100: "100m", 200: "200m", 400: "400m", 800: "800m", 1000: "1km", 1500: "1500m", 1609.344: "1mile", 2000: "2km", 3000: "3km", 5000: "5km", 10000: "10km", 21097.5: "half", 42195: "marathon" })[distance];
+        const datasets = window.webRunningDatasets;
+        const reference = datasets?.[0];
+        const ageGradeData = datasets?.[1];
+        let percentile = null;
+        if (isRace && reference && distanceId) {
+            const sexData = reference.distances?.[distanceId]?.[sex];
+            const ageLabel = age === null ? null : runningAgeBand(age);
+            const ageGroup = ageLabel ? sexData?.ageGroups?.find((item) => item.label === ageLabel) : null;
+            percentile = (ageGroup && runningPercentile(ageGroup, totalSeconds, reference.minimumSampleSize, reference.minimumEditions))
+                || runningPercentile(sexData?.overall, totalSeconds, reference.minimumSampleSize, reference.minimumEditions);
+        }
+        const levelCard = document.getElementById("web-running-level-card");
+        if (percentile) {
+            const value = percentile.value;
+            const level = value < 5 ? "Poniżej progu" : value < 20 ? "Początkujący" : value < 50 ? "Nowicjusz" : value < 80 ? "Średniozaawansowany" : value < 95 ? "Zaawansowany" : "Elita wyników";
+            levelCard.hidden = false;
+            document.getElementById("web-running-level").textContent = level;
+            document.getElementById("web-running-percentile").textContent = `${new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 }).format(value)} percentyl · próba ${new Intl.NumberFormat("pl-PL").format(percentile.sampleSize)} wyników · lata ${percentile.years[0]}–${percentile.years[1]}`;
+        } else {
+            levelCard.hidden = true;
+        }
+        const ageGradeCard = document.getElementById("web-running-age-grade-card");
+        const ageGradeSeconds = age !== null ? ageGradeData?.standardsSeconds?.[sex]?.[age]?.[String(distance)] : null;
+        if (Number.isFinite(ageGradeSeconds) && ageGradeSeconds > 0) {
+            const grade = 100 * ageGradeSeconds / totalSeconds;
+            ageGradeCard.hidden = false;
+            document.getElementById("web-running-age-grade").textContent = `${new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 }).format(grade)}%`;
+            const official = ageGradeData.officialBaseDistancesMeters.some((item) => Math.abs(item - distance) < .001);
+            document.getElementById("web-running-age-grade-note").textContent = official ? "Oficjalny dystans bazowy WMA/USATF 2025" : "Dystans interpolowany w normach WMA/USATF 2025";
+        } else ageGradeCard.hidden = true;
+        webRunningResults.hidden = false;
+        if (webRunningStatus) webRunningStatus.textContent = activity === "treadmill"
+            ? "Bieżnia mechaniczna różni się od biegu na zewnątrz; nie przypisujemy wyniku do percentyli zawodów."
+            : isRace && !percentile ? "Brak wystarczającej próby porównawczej dla wybranego dystansu i płci. Prognozy nadal działają." : "";
+        runningLastResult = { distance, seconds: totalSeconds, paceKm, speed, activity, age, sex, savedAt: new Date().toISOString() };
+    }
+
+    function renderRunningHistory() {
+        const target = document.getElementById("web-running-history");
+        if (!target) return;
+        let entries = [];
+        try { entries = JSON.parse(localStorage.getItem(`pwd_running_results_${activeUserId || "guest"}`) || "[]"); } catch { entries = []; }
+        target.replaceChildren();
+        if (!entries.length) {
+            const empty = document.createElement("p");
+            empty.className = "shortcut-calculator-note";
+            empty.textContent = "Brak zapisanych wyników.";
+            target.append(empty);
+            return;
+        }
+        entries.slice(0, 10).forEach((entry) => {
+            const row = document.createElement("article");
+            row.className = "running-history-row";
+            const title = document.createElement("strong");
+            title.textContent = `${formatRunningTime(entry.seconds)} · ${new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 }).format(entry.distance / 1000)} km`;
+            const meta = document.createElement("small");
+            meta.textContent = `${new Date(entry.savedAt).toLocaleDateString("pl-PL")} · ${formatRunningTime(entry.paceKm)} / km`;
+            row.append(title, meta);
+            target.append(row);
+        });
+    }
+
+    function saveRunningResult() {
+        if (!runningLastResult) return;
+        const key = `pwd_running_results_${activeUserId || "guest"}`;
+        try {
+            const entries = JSON.parse(localStorage.getItem(key) || "[]");
+            entries.unshift(runningLastResult);
+            localStorage.setItem(key, JSON.stringify(entries.slice(0, 300)));
+            renderRunningHistory();
+            if (webRunningStatus) webRunningStatus.textContent = "Wynik zapisano lokalnie w tej przeglądarce.";
+        } catch {
+            if (webRunningStatus) webRunningStatus.textContent = "Nie udało się zapisać wyniku w pamięci przeglądarki.";
+        }
+    }
+
+    function setSwimmingTab(name) {
+        document.querySelectorAll("[data-swim-tab]").forEach((button) => {
+            const selected = button.dataset.swimTab === name;
+            button.setAttribute("aria-selected", String(selected));
+        });
+        document.querySelectorAll("[data-swim-panel]").forEach((panel) => { panel.hidden = panel.dataset.swimPanel !== name; });
+        if (name === "history") renderSwimmingHistory();
+    }
+
+    function swimPart(value, maximum) {
+        if (String(value ?? "").trim() === "") return 0;
+        const n = Number(value);
+        return Number.isInteger(n) && n >= 0 && n <= maximum ? n : null;
+    }
+
+    function parseSwimTime(fields, prefix = "") {
+        const h = swimPart(fields[`${prefix}hours`]?.value, 99);
+        const m = swimPart(fields[`${prefix}minutes`]?.value, 59);
+        const s = swimPart(fields[`${prefix}seconds`]?.value, 59);
+        const cs = swimPart(fields[`${prefix}hundredths`]?.value, 99);
+        if ([h, m, s, cs].some((value) => value === null)) return null;
+        const total = h * 3600 + m * 60 + s + cs / 100;
+        return total > 0 ? total : null;
+    }
+
+    function formatSwimTime(value, includeHundredths = true) {
+        if (!Number.isFinite(value) || value < 0) return "—";
+        const hundredthsTotal = Math.round(value * 100);
+        const whole = Math.floor(hundredthsTotal / 100);
+        const cs = hundredthsTotal % 100;
+        const h = Math.floor(whole / 3600);
+        const m = Math.floor((whole % 3600) / 60);
+        const s = whole % 60;
+        const base = h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${String(Math.floor(whole / 60)).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+        return includeHundredths && cs !== 0 ? `${base}.${String(cs).padStart(2,"0")}` : base;
+    }
+
+    function updateSwimmingResult() {
+        if (!webSwimResultForm) return;
+        const fields = webSwimResultForm.elements;
+        const custom = fields.distance.value === "custom";
+        document.getElementById("web-swim-custom-wrap").hidden = !custom;
+        const distance = custom ? Number(fields.customDistance.value) : Number(fields.distance.value);
+        const total = parseSwimTime(fields);
+        const results = document.getElementById("web-swim-results");
+        const status = document.getElementById("web-swim-status");
+        if (!Number.isInteger(distance) || distance < 1 || distance > 100000 || total === null) {
+            results.hidden = true;
+            swimmingLastResult = null;
+            status.textContent = "Wybierz dystans i wpisz poprawny czas. Puste pola czasu są liczone jako zero.";
+            return;
+        }
+        const course = Number(fields.course.value);
+        const pace100 = total * 100 / distance;
+        const pace50 = total * 50 / distance;
+        const speed = distance / total;
+        document.getElementById("web-swim-pace100").textContent = `${formatSwimTime(pace100)} / 100 m`;
+        document.getElementById("web-swim-pace50").textContent = `${formatSwimTime(pace50)} / 50 m`;
+        document.getElementById("web-swim-speed").textContent = `${new Intl.NumberFormat("pl-PL",{maximumFractionDigits:2}).format(speed)} m/s · ${new Intl.NumberFormat("pl-PL",{maximumFractionDigits:2}).format(speed*3.6)} km/h`;
+        const laps = document.getElementById("web-swim-laps");
+        if (distance % course === 0) {
+            laps.hidden = false;
+            laps.innerHTML = `<strong>Długości basenu</strong><span>${distance / course} × ${course} m</span>`;
+        } else laps.hidden = true;
+        const projections = [[50,"50 m"],[100,"100 m"],[200,"200 m"],[400,"400 m"],[800,"800 m"],[1500,"1500 m"]];
+        document.getElementById("web-swim-projections").innerHTML = projections.map(([meters,label]) => `<article><span>${label}</span><strong>${formatSwimTime(total * meters / distance)}</strong><small>Prosta projekcja tempa</small></article>`).join("");
+        results.hidden = false;
+        const activity = fields.activity.value;
+        status.textContent = activity === "training" ? "To projekcja tempa, nie przewidywanie wyniku zawodów." : "Punkty i percentyle nie są pokazywane bez dopasowanej, zweryfikowanej bazy wyników.";
+        swimmingLastResult = { distance, seconds: total, stroke: fields.stroke.value, course, activity, age: Number(fields.age.value) || null, weight: Number(fields.weight.value) || null, savedAt: new Date().toISOString() };
+    }
+
+    function updateSwimmingCss() {
+        if (!webSwimCssForm) return;
+        const f = webSwimCssForm.elements;
+        const time200 = parseSwimTime({ hours:f.h200, minutes:f.m200, seconds:f.s200, hundredths:{value:"0"} });
+        const time400 = parseSwimTime({ hours:f.h400, minutes:f.m400, seconds:f.s400, hundredths:{value:"0"} });
+        const output = document.getElementById("web-swim-css-results");
+        const status = document.getElementById("web-swim-css-status");
+        if (time200 === null && time400 === null) { output.hidden = true; status.textContent = "Wprowadź czasy maksymalne na 200 m i 400 m."; return; }
+        if (time200 === null || time400 === null || time400 <= time200) { output.hidden = true; status.textContent = "Czas 400 m musi być dłuższy od czasu 200 m."; return; }
+        const difference = time400 - time200;
+        const ratio = time400 / time200;
+        const cssPace = difference / 2;
+        const speed = 200 / difference;
+        document.getElementById("web-swim-css-pace").textContent = `${formatSwimTime(cssPace)} / 100 m`;
+        document.getElementById("web-swim-css-speed").textContent = `${new Intl.NumberFormat("pl-PL",{maximumFractionDigits:2}).format(speed)} m/s · ${new Intl.NumberFormat("pl-PL",{maximumFractionDigits:2}).format(speed*3.6)} km/h`;
+        document.getElementById("web-swim-css-ratio").textContent = new Intl.NumberFormat("pl-PL",{maximumFractionDigits:2}).format(ratio);
+        document.getElementById("web-swim-css-note").textContent = ratio >= 1.5 && ratio <= 3.2
+            ? "Wynik mieści się w zakresie używanym do zaleceń treningowych. CSS jest orientacyjnym tempem progowym."
+            : "Stosunek czasów jest poza typowym zakresem 1,5–3,2. Sprawdź pomiar; wynik CSS może nie nadawać się do zaleceń.";
+        output.hidden = false;
+        status.textContent = "";
+    }
+
+    function renderSwimmingHistory() {
+        const target = document.getElementById("web-swim-history");
+        if (!target) return;
+        let entries = [];
+        try { entries = JSON.parse(localStorage.getItem(`pwd_swim_results_${activeUserId || "guest"}`) || "[]"); } catch { entries = []; }
+        target.replaceChildren();
+        if (!entries.length) {
+            const empty = document.createElement("p"); empty.className = "shortcut-calculator-note"; empty.textContent = "Brak zapisanych wyników."; target.append(empty); return;
+        }
+        entries.slice(0,20).forEach((entry) => {
+            const row = document.createElement("article"); row.className = "running-history-row";
+            const title = document.createElement("strong"); title.textContent = `${entry.distance} m · ${formatSwimTime(entry.seconds)}`;
+            const meta = document.createElement("small"); meta.textContent = `${new Date(entry.savedAt).toLocaleDateString("pl-PL")} · ${entry.course} m · ${entry.stroke}`;
+            row.append(title,meta); target.append(row);
+        });
+    }
+
+    function saveSwimmingResult() {
+        if (!swimmingLastResult) return;
+        const key = `pwd_swim_results_${activeUserId || "guest"}`;
+        try {
+            const entries = JSON.parse(localStorage.getItem(key) || "[]"); entries.unshift(swimmingLastResult);
+            localStorage.setItem(key,JSON.stringify(entries.slice(0,300)));
+            document.getElementById("web-swim-status").textContent = "Wynik zapisano lokalnie w tej przeglądarce.";
+        } catch { document.getElementById("web-swim-status").textContent = "Nie udało się zapisać wyniku w pamięci przeglądarki."; }
+    }
+
+    const strengthSupportedLifts = {
+        "chest-press": "bench-press",
+        "back-squat": "squat",
+        "conventional-deadlift": "deadlift",
+        "pendlay-row": "pendlay-row",
+        "barbell-front-shoulder-press": "overhead-press"
+    };
+
+    async function loadStrengthExercises() {
+        if (!strengthExercises.length) {
+            try {
+                const response = await fetch("./training-exercises.json", { cache: "force-cache" });
+                if (!response.ok) throw new Error("catalog_unavailable");
+                const data = await response.json();
+                strengthExercises = Array.isArray(data) ? data : [];
+            } catch {
+                strengthExercises = [
+                    {id:"chest-press",name:"Wyciskanie sztangi leżąc",nameEn:"Barbell bench press",nameDe:"Langhantel-Bankdrücken",equipment:"Sztanga"},
+                    {id:"back-squat",name:"Przysiad ze sztangą na barkach",nameEn:"Barbell back squat",nameDe:"Langhantel-Kniebeuge",equipment:"Sztanga"},
+                    {id:"conventional-deadlift",name:"Martwy ciąg klasyczny",nameEn:"Conventional deadlift",nameDe:"Conventional deadlift",equipment:"Sztanga"},
+                    {id:"pendlay-row",name:"Wiosłowanie Pendleya",nameEn:"Pendlay row",nameDe:"Pendlay-Rudern",equipment:"Sztanga"},
+                    {id:"barbell-front-shoulder-press",name:"Wyciskanie sztangi sprzed głowy",nameEn:"Front barbell shoulder press",nameDe:"Schulterdrücken vor dem Kopf mit Langhantel",equipment:"Sztanga"}
+                ];
+            }
+        }
+        renderStrengthExerciseOptions();
+    }
+
+    function strengthExerciseName(item) {
+        const locale = currentLocale();
+        return locale.startsWith("de") ? (item.nameDe || item.name || item.nameEn) : locale.startsWith("en") ? (item.nameEn || item.name || item.nameDe) : (item.name || item.nameEn || item.nameDe);
+    }
+
+    function renderStrengthExerciseOptions() {
+        const target = document.getElementById("web-strength-exercise-options");
+        const search = document.getElementById("web-strength-search");
+        if (!target || !search) return;
+        const query = search.value.trim().toLocaleLowerCase();
+        const filtered = strengthExercises.filter((item) => [item.name, item.nameEn, item.nameDe].some((name) => String(name || "").toLocaleLowerCase().includes(query))).slice(0, 40);
+        target.replaceChildren();
+        if (!filtered.length) { const empty=document.createElement("p"); empty.className="shortcut-calculator-note"; empty.textContent="Nie znaleziono ćwiczeń w atlasie."; target.append(empty); return; }
+        filtered.forEach((item) => {
+            const option = document.createElement("button"); option.type="button"; option.role="option"; option.className="strength-exercise-option";
+            option.setAttribute("aria-selected",String(item.id===document.getElementById("web-strength-exercise-id")?.value));
+            const name=document.createElement("strong"); name.textContent=strengthExerciseName(item);
+            const meta=document.createElement("small"); meta.textContent=[item.group,item.equipment].filter(Boolean).join(" · ");
+            option.append(name,meta);
+            option.addEventListener("click",()=>{
+                document.getElementById("web-strength-exercise-id").value=item.id;
+                document.getElementById("web-strength-selected").textContent=`Wybrane: ${strengthExerciseName(item)}`;
+                search.value="";
+                renderStrengthExerciseOptions();
+            });
+            target.append(option);
+        });
+    }
+
+    function strengthFormValues() {
+        if (!webStrengthForm) return null;
+        const f=webStrengthForm.elements;
+        const unit=f.unit.value;
+        const weight=cyclingReadNumber(f.liftWeight.value,.000001,2204.62);
+        const repsRaw=f.repetitions.value.trim(), reps=repsRaw ? Number(repsRaw) : null;
+        if (weight===null) return {error:"Wpisz poprawny ciężar większy od zera."};
+        if (!Number.isInteger(reps)||reps<1||reps>20) return {error:"Liczba powtórzeń musi być całkowita i mieścić się w zakresie 1–20."};
+        const ageRaw=f.age.value.trim(), age=ageRaw?cyclingReadNumber(ageRaw,18,100):null;
+        if (ageRaw && age===null) return {error:"Wiek musi mieścić się w zakresie 18–100 lat."};
+        const kg=unit==="lb"?weight*.45359237:weight;
+        const epley=kg*(1+reps/30), brzycki=reps===1?kg:kg*36/(37-reps);
+        const bodyRaw=f.bodyWeight.value.trim(), bodyValue=bodyRaw?cyclingReadNumber(bodyRaw,.000001,2204.62):null;
+        const bodyKg=bodyValue===null?null:(unit==="lb"?bodyValue*.45359237:bodyValue);
+        const bodyWeightKg=bodyKg!==null&&bodyKg>=30&&bodyKg<=350?bodyKg:null;
+        const exerciseId=document.getElementById("web-strength-exercise-id").value;
+        const exercise=strengthExercises.find((item)=>item.id===exerciseId);
+        return {weight,unit,reps,kg,epley,brzycki,age,sex:f.sex.value,bodyWeightKg,exerciseId,exercise,exerciseName:exercise?strengthExerciseName(exercise):"Ćwiczenie niestandardowe"};
+    }
+
+    function strengthCacheKey(values) {
+        return `pwd_strength_rank_${activeUserId||"guest"}_${[strengthSupportedLifts[values.exerciseId],values.sex,values.age??"all-age",values.bodyWeightKg?.toFixed(3),values.epley.toFixed(3)].join("_")}`;
+    }
+
+    async function fetchStrengthReferences(values) {
+        const status=document.getElementById("web-strength-reference-status");
+        const rankTarget=document.getElementById("web-strength-rank");
+        const standardsTarget=document.getElementById("web-strength-standards");
+        strengthRankData=null; strengthStandardsData=null;
+        if (!strengthSupportedLifts[values.exerciseId]) { status.textContent="Brak wystarczających danych do wiarygodnej oceny tego ćwiczenia. Wynik 1RM pozostaje dostępny."; renderStrengthComparison(); return; }
+        if (!values.sex || !values.bodyWeightKg) { status.textContent="Wybierz płeć do porównania i wpisz masę ciała, aby pobrać percentyl."; renderStrengthComparison(); return; }
+        status.textContent="Pobieram aktualne dane porównawcze…";
+        rankTarget.replaceChildren(); standardsTarget.replaceChildren();
+        const lift=strengthSupportedLifts[values.exerciseId], sex=values.sex;
+        const rankKey=strengthCacheKey(values);
+        const standardsKey=`pwd_strength_standards_${lift}_${sex}`;
+        const rankUrl=new URL(`https://fitnessvolt.com/wp-json/rpe-training/v1/public/rank`);
+        Object.entries({lift,sex,bw:values.bodyWeightKg.toFixed(3),e1rm:values.epley.toFixed(3),...(values.age?{age:values.age}:{}),unit:"kg"}).forEach(([key,value])=>rankUrl.searchParams.set(key,String(value)));
+        const standardsUrl=`https://fitnessvolt.com/wp-json/rpe-training/v1/public/standards/${encodeURIComponent(lift)}?sex=${encodeURIComponent(sex)}&unit=kg`;
+        const fetchJson=async(url)=>{const response=await fetch(url,{headers:{Accept:"application/json"},mode:"cors"});if(!response.ok)throw new Error(`http_${response.status}`);const payload=await response.json();if(payload?.success!==true)throw new Error("invalid_payload");return payload;};
+        const [rankResult,standardsResult]=await Promise.allSettled([fetchJson(rankUrl.toString()),fetchJson(standardsUrl)]);
+        if(rankResult.status==="fulfilled") { strengthRankData=rankResult.value; try{localStorage.setItem(rankKey,JSON.stringify(strengthRankData));}catch{} }
+        else { try{strengthRankData=JSON.parse(localStorage.getItem(rankKey)||"null");}catch{strengthRankData=null;} }
+        if(standardsResult.status==="fulfilled") { strengthStandardsData=standardsResult.value; try{localStorage.setItem(standardsKey,JSON.stringify(strengthStandardsData));}catch{} }
+        else { try{strengthStandardsData=JSON.parse(localStorage.getItem(standardsKey)||"null");}catch{strengthStandardsData=null;} }
+        const stale=(rankResult.status!=="fulfilled"||standardsResult.status!=="fulfilled")&&(strengthRankData||strengthStandardsData);
+        status.textContent=stale?"Nie udało się odświeżyć części danych. Pokazuję ostatnią zapisaną odpowiedź." : (rankResult.status!=="fulfilled"&&standardsResult.status!=="fulfilled")?"Nie udało się pobrać porównania. 1RM nadal działa; sprawdź połączenie i spróbuj ponownie.":"";
+        renderStrengthComparison();
+    }
+
+    function renderStrengthComparison() {
+        const rankTarget=document.getElementById("web-strength-rank"), standardsTarget=document.getElementById("web-strength-standards");
+        if(!rankTarget||!standardsTarget)return;
+        const key=strengthPopulation==="gym"?"gym":"verified";
+        const rank=strengthRankData?.[key], standards=strengthStandardsData?.[key];
+        rankTarget.replaceChildren(); standardsTarget.replaceChildren();
+        if(rank&&Number(rank.sample_size)>=30&&rank.percentile!==null&&rank.percentile!==undefined&&Number.isFinite(Number(rank.percentile))){
+            const p=Number(rank.percentile),tier=p<5?"Poniżej początkującego":p<20?"Początkujący":p<50?"Nowicjusz":p<80?"Średnio zaawansowany":p<95?"Zaawansowany":"Elita";
+            const card=document.createElement("article");card.className="strength-percentile-card";
+            const heading=document.createElement("span");heading.textContent=strengthPopulation==="gym"?"Porównanie z trenującymi na siłowni":"Porównanie z wynikami zawodów";
+            const value=document.createElement("strong");value.textContent=`${cyclingFmt(p,1)}. percentyl`;
+            const details=document.createElement("small");details.textContent=`${tier} · próba ${new Intl.NumberFormat("pl-PL").format(Number(rank.sample_size))} · ${rank.source||rank.population||"źródło FitnessVolt"}`;
+            card.append(heading,value,details);rankTarget.append(card);
+        }else{
+            const note=document.createElement("p");note.className="shortcut-calculator-note";
+            note.textContent=strengthPopulation==="competition"&& !rank?"Źródło zawodów nie obejmuje tego ćwiczenia. 1RM pozostaje dostępne.":"Brak wystarczającej próby porównawczej do pokazania wiarygodnego percentyla.";rankTarget.append(note);
+        }
+        const bodyWeight=Number(strengthCurrentResult?.bodyWeightKg);
+        const bands=standards?.weight_classes;
+        if(!Array.isArray(bands)||!bands.length||!Number.isFinite(bodyWeight)||bodyWeight<=0){
+            const note=document.createElement("p");note.className="shortcut-calculator-note";note.textContent="Brak tabeli norm dla tej grupy odniesienia.";standardsTarget.append(note);return;
+        }
+        const eligible=bands.map((band)=>({band,limit:Number(String(band.weight_class||"").replace(/[^0-9.]/g,""))})).filter(({band,limit})=>Number(band.sample_size)>=30&&Number.isFinite(limit));
+        const selected=eligible.find(({band,limit})=>!String(band.weight_class).includes("+")&&bodyWeight<=limit)?.band||eligible.at(-1)?.band;
+        if(!selected)return;
+        const card=document.createElement("article");card.className="strength-standards-card";
+        const title=document.createElement("strong");title.textContent=`Normy dla grupy masy: ${selected.weight_class}`;
+        const meta=document.createElement("small");meta.textContent=`Próba ${new Intl.NumberFormat("pl-PL").format(Number(selected.sample_size))} · ${standards.source||"FitnessVolt"}`;
+        card.append(title,meta);
+        const percentileObject=selected.percentiles||{};
+        Object.keys(percentileObject).sort((a,b)=>Number(a.replace("p",""))-Number(b.replace("p",""))).forEach((percentile)=>{
+            const val=Number(percentileObject[percentile]);if(!Number.isFinite(val))return;
+            const row=document.createElement("div");row.className="strength-standard-row";
+            const label=document.createElement("span");label.textContent=percentile.toUpperCase();
+            const amount=document.createElement("strong");amount.textContent=`${cyclingFmt(val,1)} kg 1RM`;
+            row.append(label,amount);card.append(row);
+        });
+        standardsTarget.append(card);
+    }
+
+    async function calculateStrengthLevel() {
+        const status=document.getElementById("web-strength-status"), results=document.getElementById("web-strength-results");
+        const values=strengthFormValues();
+        if(!values||values.error){status.textContent=values?.error||"Uzupełnij dane ćwiczenia.";results.hidden=true;return;}
+        strengthCurrentResult={...values,recordedAtEpochMs:Date.now(),population:strengthPopulation};
+        document.getElementById("web-strength-exercise-name").textContent=values.exerciseName;
+        const unit=values.unit,convert=(kg)=>unit==="lb"?kg/0.45359237:kg,unitLabel=unit;
+        document.getElementById("web-strength-epley").textContent=`${cyclingFmt(convert(values.epley),1)} ${unitLabel}`;
+        document.getElementById("web-strength-brzycki").textContent=`${cyclingFmt(convert(values.brzycki),1)} ${unitLabel}`;
+        const relative=strengthSupportedLifts[values.exerciseId]&&values.bodyWeightKg?values.epley/values.bodyWeightKg:null;
+        document.getElementById("web-strength-relative").textContent=relative===null?"":"Siła względna · ${cyclingFmt(relative,2)} × masa ciała";
+        status.textContent=values.reps>10?"Przy większej liczbie powtórzeń oszacowanie 1RM może być mniej dokładne.":"";
+        document.getElementById("web-strength-save-status").textContent="";
+        results.hidden=false;
+        if(strengthSupportedLifts[values.exerciseId]&&values.sex&&values.bodyWeightKg) await fetchStrengthReferences(values);
+        else {
+            const message=!strengthSupportedLifts[values.exerciseId]?"Brak wystarczających danych do wiarygodnej oceny poziomu siły dla tego ćwiczenia.":"Wybierz płeć i wpisz masę ciała, aby pobrać porównanie.";
+            document.getElementById("web-strength-reference-status").textContent=message;
+            strengthRankData=null;strengthStandardsData=null;renderStrengthComparison();
+        }
+        results.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+
+    function strengthHistory() {
+        try{const items=JSON.parse(localStorage.getItem(`pwd_strength_history_${activeUserId||"guest"}`)||"[]");return Array.isArray(items)?items:[];}catch{return[];}
+    }
+
+    function renderStrengthHistory() {
+        const target=document.getElementById("web-strength-history");if(!target)return;
+        const entries=strengthHistory();target.replaceChildren();
+        if(!entries.length){const empty=document.createElement("p");empty.className="shortcut-calculator-note";empty.textContent="Brak zapisanych wyników.";target.append(empty);return;}
+        entries.slice(0,40).forEach((entry)=>{
+            const row=document.createElement("article");row.className="running-history-row strength-history-row";
+            const title=document.createElement("strong");title.textContent=`${entry.exerciseName} · ${cyclingFmt(entry.epley1RmKg,1)} kg 1RM`;
+            const meta=document.createElement("small");meta.textContent=`${new Date(entry.recordedAtEpochMs).toLocaleDateString("pl-PL")} · ${entry.liftedWeightKg} kg × ${entry.repetitions} · ${entry.comparisonPopulation==="GYM"?"Siłownia":"Zawody"}`;
+            const remove=document.createElement("button");remove.type="button";remove.className="cycling-history-delete";remove.textContent="Usuń";
+            remove.addEventListener("click",()=>{try{localStorage.setItem(`pwd_strength_history_${activeUserId||"guest"}`,JSON.stringify(strengthHistory().filter((item)=>item.id!==entry.id)));}catch{}renderStrengthHistory();});
+            row.append(title,meta,remove);target.append(row);
+        });
+    }
+
+    function saveStrengthResult() {
+        const status=document.getElementById("web-strength-save-status"),values=strengthCurrentResult;
+        if(!values)return;
+        if(!activeUserId){status.textContent="Zaloguj się, aby zapisać wynik w historii profilu.";return;}
+        const record={id:globalThis.crypto?.randomUUID?.()||`strength-${Date.now()}`,recordedAtEpochMs:Date.now(),exerciseId:values.exerciseId,exerciseName:values.exerciseName,liftedWeightKg:values.kg,repetitions:values.reps,epley1RmKg:values.epley,brzycki1RmKg:values.brzycki,bodyWeightKg:values.bodyWeightKg,relativeStrength:strengthSupportedLifts[values.exerciseId]&&values.bodyWeightKg?values.epley/values.bodyWeightKg:null,comparisonSex:values.sex||null,ageYears:values.age,comparisonPopulation:strengthPopulation==="gym"?"GYM":"COMPETITION",gymPercentile:strengthRankData?.gym?.percentile??null,gymSampleSize:strengthRankData?.gym?.sample_size??null,gymSource:strengthRankData?.gym?.source??null,competitionPercentile:strengthRankData?.verified?.percentile??null,competitionSampleSize:strengthRankData?.verified?.sample_size??null,competitionSource:strengthRankData?.verified?.source??null,referenceDataGeneratedAt:strengthRankData?.meta?.generated??null};
+        try{localStorage.setItem(`pwd_strength_history_${activeUserId}`,JSON.stringify([record,...strengthHistory().filter((item)=>item.id!==record.id)].slice(0,300)));status.textContent="Wynik zapisano w lokalnej historii tego profilu.";renderStrengthHistory();}
+        catch{status.textContent="Nie udało się zapisać wyniku w pamięci przeglądarki.";}
+    }
+
+    function setStrengthPopulation(name) {
+        strengthPopulation=name;
+        document.querySelectorAll("[data-strength-population]").forEach((button)=>button.setAttribute("aria-selected",String(button.dataset.strengthPopulation===name)));
+        if(strengthCurrentResult)renderStrengthComparison();
+    }
+
+    function setCyclingTab(name) {
+        document.querySelectorAll("[data-cycling-tab]").forEach((button) => {
+            const selected = button.dataset.cyclingTab === name;
+            button.setAttribute("aria-selected", String(selected));
+        });
+        document.querySelectorAll("[data-cycling-panel]").forEach((panel) => {
+            panel.hidden = panel.dataset.cyclingPanel !== name;
+        });
+        if (name === "history") renderCyclingHistory();
+        if (name === "power") updateCyclingPower();
+    }
+
+    function cyclingReadNumber(value, min = -Infinity, max = Infinity) {
+        if (value === undefined || value === null || String(value).trim() === "") return null;
+        const parsed = Number(String(value).trim().replace(",", "."));
+        return Number.isFinite(parsed) && parsed >= min && parsed <= max ? parsed : null;
+    }
+
+    function cyclingReadTime(hours, minutes, seconds, optional = false) {
+        const values = [hours, minutes, seconds].map((item) => String(item?.value || "").trim());
+        if (optional && values.every((item) => !item)) return { valid: true, seconds: null };
+        const [hText, mText, sText] = values;
+        const h = hText ? Number(hText) : 0;
+        const m = mText ? Number(mText) : 0;
+        const s = sText ? Number(sText) : 0;
+        if (![h, m, s].every(Number.isInteger) || h < 0 || h > 99 || m < 0 || m > 59 || s < 0 || s > 59) return { valid: false, seconds: null };
+        const total = h * 3600 + m * 60 + s;
+        return total > 0 ? { valid: true, seconds: total } : { valid: false, seconds: null };
+    }
+
+    function cyclingCurrentRide() {
+        if (!webCyclingForm) return null;
+        const f = webCyclingForm.elements;
+        const distance = cyclingReadNumber(f.distance.value, 0.001, 1000);
+        const distanceMeters = distance === null ? null : distance * (f.distanceUnit.value === "mi" ? 1609.344 : 1000);
+        const elapsed = cyclingReadTime(f.elapsedH, f.elapsedM, f.elapsedS);
+        const moving = cyclingReadTime(f.movingH, f.movingM, f.movingS, true);
+        const usedTime = f.timeBasis.value === "moving" ? moving.seconds : elapsed.seconds;
+        const metricsOk = distanceMeters !== null && distanceMeters >= 1 && distanceMeters <= 1000000 && usedTime !== null;
+        const speedKmh = metricsOk ? distanceMeters / usedTime * 3.6 : null;
+        const dateValid = /^\d{4}-\d{2}-\d{2}$/.test(f.date.value) && Number.isFinite(Date.parse(`${f.date.value}T00:00:00`));
+        const age = f.age.value.trim() ? cyclingReadNumber(f.age.value, 18, 100) : null;
+        const ageValid = !f.age.value.trim() || age !== null;
+        const valid = metricsOk && speedKmh <= 250 && elapsed.seconds !== null && elapsed.valid &&
+            (f.timeBasis.value !== "moving" || (moving.valid && moving.seconds !== null)) && dateValid && ageValid;
+        const grade = cyclingReadNumber(f.grade.value, -30, 30);
+        const windValue = cyclingReadNumber(f.wind.value, 0, 300);
+        const windMps = windValue === null ? null : windValue / (f.windUnit.value === "kmh" ? 3.6 : 1);
+        const bodyWeight = cyclingReadNumber(f.bodyWeight.value, 1, 500);
+        const ascent = f.ascent.value.trim() ? cyclingReadNumber(f.ascent.value, 0, 20000) : null;
+        const metrics = valid ? {
+            distanceMeters, distanceKm: distanceMeters / 1000, timeSeconds: usedTime,
+            averageSpeedKmh: speedKmh, paceSecondsPerKm: usedTime / (distanceMeters / 1000),
+            paceSecondsPerMile: usedTime / (distanceMeters / 1609.344)
+        } : null;
+        return {
+            valid, metrics, elapsedSeconds: elapsed.seconds, movingSeconds: moving.seconds,
+            timeBasis: f.timeBasis.value, bikeType: f.bikeType.value, rideType: f.rideType.value,
+            routeProfile: f.routeProfile.value, routeName: f.routeName.value.trim(), recordedDate: f.date.value,
+            ageYears: age, comparisonSex: f.sex.value, bodyWeightKg: bodyWeight, ascentMeters: ascent,
+            gradePercent: grade, windSpeedMetersPerSecond: windMps, windDirection: f.windDirection.value,
+            weatherNote: f.weatherNote.value.trim(), speedTooHigh: metricsOk && speedKmh > 250,
+            invalidMoving: !moving.valid, invalidDate: !dateValid, invalidAge: !ageValid
+        };
+    }
+
+    function formatCyclingDuration(seconds, alwaysHours = false) {
+        if (!Number.isFinite(seconds) || seconds < 0) return "—";
+        const rounded = Math.round(seconds);
+        const h = Math.floor(rounded / 3600), m = Math.floor((rounded % 3600) / 60), s = rounded % 60;
+        return h > 0 || alwaysHours ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function cyclingFmt(value, digits = 1) {
+        return Number.isFinite(value) ? new Intl.NumberFormat("pl-PL", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value) : "—";
+    }
+
+    function cyclingUsedTime(item) {
+        return item.timeBasis === "MOVING" ? (item.movingTimeSeconds ?? item.elapsedTimeSeconds) : item.elapsedTimeSeconds;
+    }
+
+    function cyclingHistory() {
+        try {
+            const entries = JSON.parse(localStorage.getItem(`pwd_cycling_rides_${activeUserId || "guest"}`) || "[]");
+            return Array.isArray(entries) ? entries.filter((item) => item && Number.isFinite(item.distanceMeters) && Number.isFinite(item.elapsedTimeSeconds)).sort((a, b) => (b.recordedAtEpochMs || 0) - (a.recordedAtEpochMs || 0)) : [];
+        } catch { return []; }
+    }
+
+    function cyclingComparable(a, b) {
+        if (Math.abs(a.distanceMeters - b.distanceMeters) > 1 || a.timeBasis !== b.timeBasis || a.bikeType !== b.bikeType ||
+            a.routeProfile !== b.routeProfile || a.rideType !== b.rideType || String(a.routeName || "").trim().toLowerCase() !== String(b.routeName || "").trim().toLowerCase() ||
+            String(a.weatherNote || "").trim().toLowerCase() !== String(b.weatherNote || "").trim().toLowerCase()) return false;
+        if (a.gradePercent != null && b.gradePercent != null && Math.abs(a.gradePercent - b.gradePercent) > 0.5) return false;
+        const ascentA = a.ascentMeters || 0, ascentB = b.ascentMeters || 0;
+        if (Math.abs(ascentA - ascentB) > Math.max(25, Math.max(ascentA, ascentB) * .1)) return false;
+        if ((a.windDirection || "CALM") !== (b.windDirection || "CALM") || Math.abs((a.windSpeedMetersPerSecond || 0) - (b.windSpeedMetersPerSecond || 0)) > 1) return false;
+        return true;
+    }
+
+    function cyclingBuildSavedRide() {
+        const ride = cyclingCurrentRide();
+        if (!ride?.valid || !ride.metrics) return null;
+        const p = webCyclingPowerForm.elements;
+        const measuredPower = cyclingReadNumber(p.measuredPower.value, 1, 2500);
+        const measuredFtp = cyclingReadNumber(p.measuredFtp.value, 1, 2000);
+        const twentyMinute = cyclingReadNumber(p.max20.value, 1, 2000);
+        const ftp = measuredFtp ?? (twentyMinute === null ? null : twentyMinute * .95);
+        const model = cyclingPowerEstimate(ride);
+        return {
+            id: (globalThis.crypto?.randomUUID?.() || `ride-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`),
+            recordedAtEpochMs: Date.now(), recordedDate: ride.recordedDate, distanceMeters: ride.metrics.distanceMeters,
+            elapsedTimeSeconds: ride.elapsedSeconds, movingTimeSeconds: ride.movingSeconds, timeBasis: ride.timeBasis === "moving" ? "MOVING" : "ELAPSED",
+            bikeType: ride.bikeType, rideType: ride.rideType, routeProfile: ride.routeProfile, routeName: ride.routeName,
+            ageYears: ride.ageYears, comparisonSex: ride.comparisonSex, ascentMeters: ride.ascentMeters, gradePercent: ride.gradePercent,
+            windSpeedMetersPerSecond: ride.windSpeedMetersPerSecond, windDirection: ride.windDirection, bodyWeightKg: ride.bodyWeightKg,
+            bikeMassKg: cyclingReadNumber(p.bikeMass.value, .5, 80), luggageMassKg: cyclingReadNumber(p.luggageMass.value, 0, 100),
+            rollingResistance: cyclingReadNumber(p.crr.value, .0001, .1), airDensityKgPerCubicMeter: cyclingReadNumber(p.airDensity.value, .5, 2),
+            dragAreaSquareMeters: cyclingReadNumber(p.cda.value, .05, 1.5), drivetrainEfficiency: cyclingReadNumber(p.efficiency.value, .5, 1),
+            measuredPowerWatts: measuredPower, estimatedPowerWatts: model?.watts ?? null, ftpWatts: ftp,
+            twentyMinuteAveragePowerWatts: twentyMinute, ftpMethod: measuredFtp !== null ? "measured" : twentyMinute !== null ? "maximal-20-minute-95-percent" : null,
+            weatherNote: ride.weatherNote, modelVersion: "cycling-metrics-physics-v1.0"
+        };
+    }
+
+    function cyclingPowerEstimate(ride) {
+        const f = webCyclingForm?.elements, p = webCyclingPowerForm?.elements;
+        if (!ride?.metrics || !f || !p || !["ROAD", "GRAVEL"].includes(ride.bikeType) || ride.routeProfile === "INDOOR" || (ride.gradePercent ?? 0) < 0 || ride.bodyWeightKg === null) return null;
+        const bike = cyclingReadNumber(p.bikeMass.value, .5, 80), luggage = cyclingReadNumber(p.luggageMass.value, 0, 100);
+        const crr = cyclingReadNumber(p.crr.value, .0001, .1), rho = cyclingReadNumber(p.airDensity.value, .5, 2);
+        const cda = cyclingReadNumber(p.cda.value, .05, 1.5), efficiency = cyclingReadNumber(p.efficiency.value, .5, 1);
+        const grade = ride.gradePercent, wind = ride.windSpeedMetersPerSecond;
+        if ([bike, luggage, crr, rho, cda, efficiency, grade, wind].some((v) => v === null)) return null;
+        const systemMass = ride.bodyWeightKg + bike + luggage;
+        if (systemMass < 20 || systemMass > 400) return null;
+        const calculate = (input) => {
+            const theta = Math.atan(input.grade / 100), speed = ride.metrics.averageSpeedKmh / 3.6;
+            const signedWind = input.direction === "HEADWIND" ? input.wind : input.direction === "TAILWIND" ? -input.wind : 0;
+            const airSpeed = speed + signedWind;
+            const gravity = input.mass * 9.80665 * Math.sin(theta);
+            const rolling = input.crr * input.mass * 9.80665 * Math.cos(theta);
+            const aero = .5 * input.rho * input.cda * airSpeed * Math.abs(airSpeed);
+            const watts = Math.max(0, (gravity + rolling + aero) * speed / input.efficiency);
+            return Number.isFinite(watts) && watts <= 5000 ? watts : null;
+        };
+        const core = { mass: systemMass, grade, wind, direction: ride.windDirection, crr, rho, cda, efficiency };
+        const watts = calculate(core);
+        if (watts === null) return null;
+        function variation(high) {
+            let signed = (ride.windDirection === "HEADWIND" ? wind : ride.windDirection === "TAILWIND" ? -wind : 0) + (high ? 1 : -1);
+            const direction = signed > .01 ? "HEADWIND" : signed < -.01 ? "TAILWIND" : "CALM";
+            return calculate({
+                mass: Math.min(400, Math.max(20, systemMass * (high ? 1.03 : .97))),
+                grade: Math.min(30, Math.max(-30, grade + (high ? .2 : -.2))),
+                wind: Math.min(60, Math.abs(signed)), direction,
+                crr: Math.min(.1, Math.max(0, crr * (high ? 1.2 : .8))),
+                rho: Math.min(2, Math.max(.5, rho * (high ? 1.05 : .95))),
+                cda: Math.min(1.5, Math.max(.05, cda * (high ? 1.15 : .85))),
+                efficiency: Math.min(1, Math.max(.5, efficiency + (high ? -.02 : .02)))
+            });
+        }
+        const low = variation(false), high = variation(true);
+        return { watts, low: low === null || high === null ? null : Math.min(low, watts, high), high: low === null || high === null ? null : Math.max(low, watts, high) };
+    }
+
+    function updateCyclingCalculator() {
+        const status = document.getElementById("web-cycling-status"), output = document.getElementById("web-cycling-results");
+        const ride = cyclingCurrentRide();
+        if (!ride || !status || !output) return;
+        if (!ride.valid) {
+            output.hidden = true;
+            if (cyclingHasCalculated) status.textContent = ride.speedTooHigh ? "Średnia prędkość przekracza 250 km/h. Sprawdź dystans i czas." : ride.invalidDate ? "Wpisz prawidłową datę przejazdu." : ride.invalidAge ? "Wiek musi mieścić się w zakresie 18–100 lat." : "Uzupełnij prawidłowy dystans i czas. Minuty i sekundy wpisz w zakresie 0–59.";
+            return;
+        }
+        status.textContent = "";
+        if (!cyclingHasCalculated) { output.hidden = true; return; }
+        const m = ride.metrics;
+        document.getElementById("web-cycling-speed").textContent = `${cyclingFmt(m.averageSpeedKmh, 2)} km/h`;
+        document.getElementById("web-cycling-pace-km").textContent = `${formatCyclingDuration(m.paceSecondsPerKm)}/km`;
+        document.getElementById("web-cycling-pace-mi").textContent = `${formatCyclingDuration(m.paceSecondsPerMile)}/mi`;
+        document.getElementById("web-cycling-distance-result").textContent = `${cyclingFmt(m.distanceKm, 2)} km`;
+        document.getElementById("web-cycling-result-meta").textContent = `${ride.recordedDate} · ${ride.timeBasis === "moving" ? "czas w ruchu" : "czas całkowity"} ${formatCyclingDuration(m.timeSeconds, true)}`;
+        const comparison = document.getElementById("web-cycling-comparison");
+        const saved = cyclingHistory();
+        const current = cyclingBuildSavedRide();
+        const previous = current && saved.find((item) => cyclingComparable(item, current));
+        if (previous) {
+            const oldTime = cyclingUsedTime(previous), newTime = m.timeSeconds;
+            const oldSpeed = previous.distanceMeters / oldTime, newSpeed = previous.distanceMeters / newTime;
+            const timeChange = (oldTime - newTime) / oldTime * 100, speedChange = (newSpeed - oldSpeed) / oldSpeed * 100;
+            comparison.hidden = false;
+            comparison.textContent = `W porównaniu z ${previous.recordedDate}: ${cyclingFmt(timeChange, 1)}% ${timeChange >= 0 ? "poprawa czasu" : "wolniejszy czas"} · zmiana prędkości ${speedChange >= 0 ? "+" : ""}${cyclingFmt(speedChange, 1)}%.`;
+        } else comparison.hidden = true;
+        output.hidden = false;
+        cyclingLastResult = current;
+        updateCyclingPower();
+    }
+
+    function updateCyclingPower() {
+        if (!webCyclingPowerForm) return;
+        const f = webCyclingPowerForm.elements;
+        const measured = cyclingReadNumber(f.measuredPower.value, 1, 2500);
+        const ftpManual = cyclingReadNumber(f.measuredFtp.value, 1, 2000);
+        const max20 = cyclingReadNumber(f.max20.value, 1, 2000);
+        const ftp = ftpManual ?? (max20 === null ? null : max20 * .95);
+        const note = document.getElementById("web-cycling-power-note");
+        const result = document.getElementById("web-cycling-power-results");
+        const rows = [];
+        const ride = cyclingCurrentRide();
+        if (measured !== null) rows.push(`<article><span>Moc z miernika</span><strong>${cyclingFmt(measured, 0)} W</strong></article>${ride?.bodyWeightKg ? `<article><span>W/kg</span><strong>${cyclingFmt(measured / ride.bodyWeightKg, 2)}</strong></article>` : ""}`);
+        if (ftp !== null) {
+            rows.push(`<article><span>${ftpManual !== null ? "FTP wejściowe" : "FTP szacowane z testu"}</span><strong>${cyclingFmt(ftp, 0)} W</strong></article>${ride?.bodyWeightKg ? `<article><span>FTP / kg</span><strong>${cyclingFmt(ftp / ride.bodyWeightKg, 2)} W/kg</strong></article>` : ""}`);
+            const boundaries = [0, .55, .75, .9, 1.05, 1.2, 1.5];
+            const desc = ["regeneracja", "wytrzymałość", "tempo", "próg", "VO₂max", "beztlenowa"];
+            const zones = desc.map((label, index) => {
+                const low = index === 0 ? 0 : Math.floor(ftp * boundaries[index] + 1);
+                const high = index === desc.length - 1 ? null : Math.floor(ftp * boundaries[index + 1]);
+                return `<article><span>Z${index + 1} · ${label}</span><strong>${high === null ? `${low}+` : `${low}–${Math.max(low, high)}`} W</strong></article>`;
+            }).join("");
+            rows.push(`<div class="cycling-zone-grid">${zones}</div>`);
+        }
+        result.innerHTML = rows.join("");
+        result.hidden = rows.length === 0;
+        note.textContent = max20 !== null && ftpManual === null ? "FTP ≈ 95% średniej z maksymalnego testu 20 min. To przybliżenie zależne od protokołu i wykonania testu." : "";
+
+        const status = document.getElementById("web-cycling-model-status"), modelResult = document.getElementById("web-cycling-model-result");
+        if (!ride?.metrics) { status.textContent = "Najpierw uzupełnij i oblicz przejazd w zakładce Przejazd."; modelResult.hidden = true; return; }
+        if (!ride.bodyWeightKg) { status.textContent = "Dodaj masę ciała w danych przejazdu, aby oszacować moc modelową."; modelResult.hidden = true; return; }
+        if (!["ROAD", "GRAVEL"].includes(ride.bikeType) || ride.routeProfile === "INDOOR" || (ride.gradePercent ?? 0) < 0) { status.textContent = "Model jest przeznaczony dla ustalonej jazdy szosowej lub gravelowej na nieujemnym nachyleniu."; modelResult.hidden = true; return; }
+        const estimate = cyclingPowerEstimate(ride);
+        if (!estimate) { status.textContent = "Sprawdź masę roweru, bagażu i parametry fizyczne modelu."; modelResult.hidden = true; return; }
+        status.textContent = "Model stałej prędkości. Wynik nie jest odczytem z miernika ani FTP.";
+        modelResult.hidden = false;
+        modelResult.textContent = `Szacowana moc ≈ ${cyclingFmt(estimate.watts, 0)} W${estimate.low !== null ? ` · zakres scenariusza ${cyclingFmt(estimate.low, 0)}–${cyclingFmt(estimate.high, 0)} W` : ""}${estimate.watts / ride.bodyWeightKg ? ` · ≈ ${cyclingFmt(estimate.watts / ride.bodyWeightKg, 2)} W/kg` : ""}. Zakres jest analizą wrażliwości, nie przedziałem ufności.`;
+    }
+
+    function renderCyclingHistory() {
+        const target = document.getElementById("web-cycling-history");
+        if (!target) return;
+        const entries = cyclingHistory();
+        target.replaceChildren();
+        if (!entries.length) {
+            const empty = document.createElement("p"); empty.className = "shortcut-calculator-note"; empty.textContent = "Brak zapisanych wyników."; target.append(empty); return;
+        }
+        const fastest = [...entries].sort((a, b) => cyclingUsedTime(a) - cyclingUsedTime(b))[0];
+        const fastestCard = document.createElement("article"); fastestCard.className = "cycling-history-best";
+        fastestCard.textContent = `Najszybszy zapisany czas · ${formatCyclingDuration(cyclingUsedTime(fastest), true)} · ${(fastest.distanceMeters / 1000).toLocaleString("pl-PL", { maximumFractionDigits: 2 })} km`;
+        target.append(fastestCard);
+        entries.slice(0, 50).forEach((entry) => {
+            const row = document.createElement("article"); row.className = "running-history-row cycling-history-row";
+            const title = document.createElement("strong"); title.textContent = `${formatCyclingDuration(cyclingUsedTime(entry), true)} · ${(entry.distanceMeters / 1000).toLocaleString("pl-PL", { maximumFractionDigits: 2 })} km`;
+            const meta = document.createElement("small"); meta.textContent = `${entry.recordedDate} · ${entry.bikeType === "ROAD" ? "Szosowy" : entry.bikeType === "GRAVEL" ? "Gravel" : entry.bikeType} · ${cyclingFmt(entry.distanceMeters / cyclingUsedTime(entry) * 3.6, 2)} km/h${entry.measuredPowerWatts ? ` · ${Math.round(entry.measuredPowerWatts)} W` : ""}`;
+            const remove = document.createElement("button"); remove.type = "button"; remove.className = "cycling-history-delete"; remove.textContent = "Usuń";
+            remove.addEventListener("click", () => {
+                const next = cyclingHistory().filter((item) => item.id !== entry.id);
+                try { localStorage.setItem(`pwd_cycling_rides_${activeUserId || "guest"}`, JSON.stringify(next)); } catch {}
+                renderCyclingHistory();
+            });
+            row.append(title, meta, remove); target.append(row);
+        });
+    }
+
+    function saveCyclingResult() {
+        if (!cyclingLastResult) return;
+        const status = document.getElementById("web-cycling-status");
+        if (!activeUserId) { status.textContent = "Zaloguj się, aby zachować historię przejazdów."; return; }
+        try {
+            const latestResult = cyclingBuildSavedRide();
+            if (!latestResult) { status.textContent = "Sprawdź dane przejazdu przed zapisaniem."; return; }
+            const key = `pwd_cycling_rides_${activeUserId}`;
+            cyclingLastResult = latestResult;
+            localStorage.setItem(key, JSON.stringify([latestResult, ...cyclingHistory().filter((item) => item.id !== latestResult.id)].slice(0, 500)));
+            status.textContent = "Wynik zapisano w prywatnej historii na tym urządzeniu.";
+            renderCyclingHistory();
+        } catch { status.textContent = "Nie udało się zapisać wyniku w pamięci przeglądarki."; }
     }
 
     async function analyzeBodyScan() {
@@ -5058,12 +6564,14 @@
         const viewTitles = {
             weight: "Waga", water: "Nawodnienie", steps: "Kroki", measurements: "Obwody ciała",
             macros: "Kalorie i makro", report: "Raport tygodniowy", event: "Cel z datą",
+            "training-progress": "Postęp treningowy", "strength-records": "Rekordy siłowe",
             "check-in": "Check In", "weekly-update": "Aktualizacja tygodnia", "body-scan": "AI Body Scan"
         };
         activeProgressDestination = destination;
         updateBackHomeButtonLabel();
         document.querySelectorAll("[data-progress-section-view]").forEach((view) => { view.hidden = true; });
-        document.getElementById("progress-section-nav").hidden = true;
+        const sectionNav = document.getElementById("progress-section-nav");
+        if (sectionNav) sectionNav.hidden = true;
         progressDetailView.hidden = false;
         setText("progress-detail-title", viewTitles[destination] || "Postęp");
         const current = document.getElementById("progress-detail-current");
@@ -5081,7 +6589,7 @@
         const { profile, daily, weights, measurements, event } = currentProgressData;
         const today = (Array.isArray(daily) ? daily : []).find((entry) => entry.summary_date === localToday()) || null;
         const recentDays = (Array.isArray(daily) ? daily : []).slice(0, 7).reverse();
-        let summary = "Odczyt zapisanych danych konta DEV.";
+        let summary = "Odczyt zapisanych danych konta.";
 
         if (destination === "weight") {
             renderWeightProgress(current, chart, profile, weights);
@@ -5131,7 +6639,7 @@
                 chart.append(entry);
             });
             if (!measurements?.length) chart.textContent = "Historia obwodów pokaże się po pierwszym zapisie.";
-            summary = `${formatNumber(measurements?.length)} pomiarów zapisanych na koncie DEV.`;
+            summary = `${formatNumber(measurements?.length)} pomiarów zapisanych na koncie.`;
         } else if (destination === "event") {
             if (!event) {
                 current.append(detailStat("Cel z datą", "Nie ustawiono"));
@@ -5144,7 +6652,7 @@
                     current.append(detailStat("Pozostało", `${projection.days} dni`));
                     current.append(detailStat("Orientacyjna zmiana", `${formatWeight(projection.minimumLossKg)}–${formatWeight(projection.maximumLossKg)} kg`));
                 }
-                summary = "Cel i termin zapisane na koncie DEV; prognoza nie zmienia planu żywieniowego.";
+                summary = "Cel i termin zapisane na koncie; prognoza nie zmienia planu żywieniowego.";
             }
             if (event) chart.textContent = "Postęp wagi i terminu bazuje na Twoich rzeczywistych zapisach. Aktualny pomiar znajdziesz w sekcji Waga.";
         } else if (destination === "macros") {
@@ -5157,7 +6665,11 @@
                 if (amount !== null && goal !== null && goal > 0) chart.append(detailChartRow(label, amount, goal, value));
                 else chart.append(detailStat(label, "Brak danych"));
             });
-            summary = "Bieżące spożycie z dziennika i cele zapisane w aktywnym planie DEV.";
+            summary = "Bieżące spożycie z dziennika i cele zapisane w aktywnym planie.";
+        } else if (destination === "training-progress") {
+            summary = renderTrainingProgressDetail(current, chart);
+        } else if (destination === "strength-records") {
+            summary = renderStrengthRecordsDetail(current, chart);
         } else if (destination === "report") {
             const report = currentWeeklyProgressReport || {};
             current.append(detailStat("Dni z danymi", `${formatNumber(report.data_days)} / 7`));
@@ -5165,7 +6677,7 @@
             current.append(detailStat("Średnia woda", report.average_water_ml == null ? "—" : `${formatNumber(report.average_water_ml)} ml`));
             current.append(detailStat("Zmiana wagi", report.weight_change_kg == null ? "—" : `${formatWeight(report.weight_change_kg)} kg`));
             chart.textContent = `${formatNumber(report.meals_logged)} posiłków · ${formatNumber(report.average_calories)} kcal średnio dziennie · ${formatNumber(report.average_wellbeing_score)} / 5 samopoczucie`;
-            summary = report.period_start && report.period_end ? `${formatDate(report.period_start)} – ${formatDate(report.period_end)} · podsumowanie z backendu DEV.` : "Podsumowanie z ostatnich 7 dni z backendu DEV.";
+            summary = report.period_start && report.period_end ? `${formatDate(report.period_start)} – ${formatDate(report.period_end)} · podsumowanie z backendu.` : "Podsumowanie z ostatnich 7 dni z backendu.";
         } else if (destination === "check-in") {
             const days = checkInHistoryDays === 30 ? 30 : 7;
             const firstDate = new Date(`${localToday()}T00:00:00Z`);
@@ -5222,13 +6734,15 @@
         } else if (destination === "weekly-update") {
             const dueDate = weeklyRecalibrationDueDate(currentProgressData.firstPlanDate, currentProgressData.latestCheckIn?.period_end);
             summary = dueDate && dueDate <= localToday()
-                ? "Cotygodniowa aktualizacja planu PRO. Wprowadzone dane i zatwierdzenie prześlemy do istniejącego silnika DEV."
+                ? "Cotygodniowa aktualizacja planu PRO. Wprowadzone dane i zatwierdzenie prześlemy do istniejącego silnika."
                 : `Plan jest aktualny${dueDate ? ` · następna aktualizacja ${formatDate(dueDate)}` : ""}.`;
             renderWeeklyUpdateContent();
         }
         if (destination === "body-scan") renderBodyScanPhotoSlots();
         setText("progress-detail-summary", summary);
-        setText("progress-detail-back", destination === "body-scan" ? `‹ ${languageText("bodyScanBack")}` : `‹ ${languageText("routes").progress}`);
+        setText("progress-detail-back", destination === "body-scan"
+            ? `‹ ${languageText(bodyScanOpenedFromHome ? "bodyScanBackHome" : "bodyScanBack")}`
+            : `‹ ${languageText("routes").progress}`);
         buildProgressEntry(destination);
         const entryCard = document.getElementById("progress-detail-entry-card");
         if (entryCard && destination === "body-scan") entryCard.hidden = true;
@@ -5237,8 +6751,9 @@
     }
 
     function openProgressDestination(destination) {
-        if (destination === "weekly-update" || destination === "check-in" || ["weight", "water", "steps", "measurements", "event", "macros", "report"].includes(destination)) {
-            document.getElementById("progress-section-nav").hidden = true;
+        if (destination === "weekly-update" || destination === "check-in" || ["weight", "water", "steps", "measurements", "event", "macros", "report", "training-progress", "strength-records"].includes(destination)) {
+            const sectionNav = document.getElementById("progress-section-nav");
+            if (sectionNav) sectionNav.hidden = true;
             renderProgressDestination(destination);
         }
     }
@@ -5251,7 +6766,7 @@
         const button = form.querySelector('[type="submit"]');
         if (!requireHealthWrite("progress-detail-status")) return;
         if (button) { button.disabled = true; button.textContent = "Zapisywanie…"; }
-        setToolStatus("progress-detail-status", "Zapisywanie w DEV…");
+        setToolStatus("progress-detail-status", "Zapisywanie w aplikacji…");
 
         let result = { error: null };
         if (destination === "check-in") {
@@ -5306,16 +6821,16 @@
         if (result.error) {
             const message = ["Wybierz samopoczucie.", "Wpisz wagę od 35 do 350 kg.", "Wpisz od 50 do 2000 ml.", "Wpisz liczbę kroków od 0 do 200 000.", "Wpisz przynajmniej jeden obwód.", "Każdy obwód musi mieścić się w zakresie 10–300 cm.", "Podaj nazwę wydarzenia i prawidłową datę.", "Data wydarzenia musi być późniejsza niż dzisiaj.", "Uzupełnij prawidłową aktualną i docelową wagę w profilu."].includes(result.error.message)
                 ? result.error.message
-                : healthWriteError(result.error, "Nie udało się zapisać danych w DEV.");
+                : healthWriteError(result.error, "Nie udało się zapisać danych w aplikacji.");
             setToolStatus("progress-detail-status", message, "error");
             return;
         }
 
-        const savedMessage = destination === "check-in" ? "Dzisiejsze samopoczucie zapisane na Twoim koncie DEV. Będzie widoczne także w aplikacji na Androida."
-            : destination === "weight" ? "Pomiar wagi zapisany na Twoim koncie DEV."
-            : destination === "water" ? "Woda dopisana do dzisiejszego zapisu DEV."
-                : destination === "steps" ? "Dzisiejsza liczba kroków zapisana w DEV."
-                    : destination === "measurements" ? "Obwody ciała zapisane w DEV."
+        const savedMessage = destination === "check-in" ? "Dzisiejsze samopoczucie zapisane na Twoim koncie. Będzie widoczne także w aplikacji na Androida."
+            : destination === "weight" ? "Pomiar wagi zapisany na Twoim koncie."
+            : destination === "water" ? "Woda dopisana do dzisiejszego zapisu."
+                : destination === "steps" ? "Dzisiejsza liczba kroków zapisana w aplikacji."
+                    : destination === "measurements" ? "Obwody ciała zapisane w aplikacji."
                         : "Cel z datą zapisany i obliczony.";
         await refreshAccountData();
         setToolStatus("progress-detail-status", savedMessage, "success");
@@ -5332,7 +6847,7 @@
             return;
         }
         await refreshAccountData();
-        setToolStatus("progress-detail-status", "Cel z datą został usunięty z DEV.", "success");
+        setToolStatus("progress-detail-status", "Cel z datą został usunięty z aplikacji.", "success");
     }
 
     async function loadCommunityDataForActiveUser() {
@@ -5341,14 +6856,24 @@
     }
 
     function setMealsView(view, { updateHash = true, scroll = true } = {}) {
-        activeMealsView = view === "diary" ? "diary" : "plan";
+        const nextView = view === "diary" ? "diary" : "plan";
+        if (nextView === "diary" && !hasFullMealsAccess()) {
+            openProfileCompletionOffer("access");
+            return false;
+        }
+        activeMealsView = nextView;
         if (activeMealsView !== "diary") clearMealPhotoState();
+        if (activeMealsView !== "diary") {
+            stopFoodBarcodeCamera();
+            stopMealVoiceInput();
+            if (foodBarcodePanel) foodBarcodePanel.hidden = true;
+        }
         const planView = document.getElementById("meals-plan-view");
         const diaryView = document.getElementById("meals-diary-view");
-        const nutritionSummary = document.querySelector(".meals-daily-nutrition");
+        const entryLinks = document.getElementById("meals-entry-links");
         if (planView) planView.hidden = activeMealsView !== "plan";
         if (diaryView) diaryView.hidden = activeMealsView !== "diary";
-        if (nutritionSummary) nutritionSummary.hidden = activeMealsView !== "plan";
+        if (entryLinks) entryLinks.hidden = activeMealsView === "diary";
         document.querySelectorAll("[data-meals-view]").forEach((button) => {
             const selected = button.dataset.mealsView === activeMealsView;
             button.classList.toggle("active", selected);
@@ -5360,14 +6885,29 @@
         if (activeMealsView === "diary") {
             updateDiaryControls();
             void loadDiaryHistoryWeek();
-            if (updateHash && window.location.hash !== "#meals/diary") window.history.pushState({ pwdRoute: "meals/diary" }, "", "#meals/diary");
+            if (updateHash && window.location.hash !== "#meals/diary") {
+                window.history.pushState({
+                    ...(window.history.state || {}),
+                    pwdRoute: "meals/diary",
+                    pwdRouteHistory: [...appRouteHistory],
+                    pwdParentPath: "meals",
+                    pwdShortcutOpen: false
+                }, "", "#meals/diary");
+            }
         } else if (updateHash && window.location.hash === "#meals/diary") {
-            window.history.replaceState({ pwdRoute: "meals" }, "", "#meals");
+            if (window.history.state?.pwdParentPath === "meals") window.history.back();
+            else window.history.replaceState({
+                ...(window.history.state || {}),
+                pwdRoute: "meals",
+                pwdRouteHistory: [...appRouteHistory]
+            }, "", "#meals");
         }
         if (activeMealsView === "diary" && scroll) {
             document.getElementById("meals-diary-view")?.scrollIntoView({ block: "start", behavior: "smooth" });
         }
+        updateBackHomeButtonLabel();
         updateActiveShortcut();
+        return true;
     }
 
     function renderTodayMeals(rows, { readOnly = false } = {}) {
@@ -5496,6 +7036,22 @@
         }
     }
 
+    function hasFullMealsAccess() {
+        return currentUserIsAdmin || currentPremiumSnapshot?.is_pro === true;
+    }
+
+    function returnHomeAfterMealsAccessLoss() {
+        appRouteHistory = appRouteHistory.filter((route) => route !== "meals" && route !== "fridge");
+        if (currentAppRoute !== "home") navigateTo("home", false);
+        window.history.replaceState({
+            ...(window.history.state || {}),
+            pwdRoute: "home",
+            pwdRouteHistory: [...appRouteHistory],
+            pwdParentPath: null,
+            pwdShortcutOpen: false
+        }, "", "#home");
+    }
+
     function renderSelectedDiaryDay() {
         const date = selectedDiaryDate;
         const today = userLocalToday();
@@ -5562,6 +7118,22 @@
         return currentMealPlan?.days?.find((entry) => Number(entry.day_index) === dayIndex) || null;
     }
 
+    function mealPlanDayIsCompleteAndFresh(plan, dayIndex, previousRecipeKeys) {
+        if (!Array.isArray(plan?.days)) return false;
+        const day = plan.days.find((entry) => Number(entry.day_index) === dayIndex);
+        const meals = Array.isArray(day?.meals) ? day.meals : [];
+        const expectedCount = Number(plan.meals_per_day ?? plan.mealsPerDay ?? currentNutritionPlan?.meals_per_day);
+        if (!Number.isInteger(expectedCount) || expectedCount < 1 || meals.length !== expectedCount) return false;
+        if (!meals.every((meal) => {
+            const ingredients = Array.isArray(meal.ingredients) ? meal.ingredients : [];
+            const snack = String(meal.meal_type || meal.mealType || "").toLowerCase() === "snack";
+            return ingredients.length >= (snack ? 2 : 3) && ingredients.length <= (snack ? 4 : 6);
+        })) return false;
+        if (!previousRecipeKeys.length) return true;
+        const nextRecipeKeys = meals.map((meal) => String(meal.recipe_key ?? meal.recipeKey ?? ""));
+        return JSON.stringify(nextRecipeKeys) !== JSON.stringify(previousRecipeKeys);
+    }
+
     function mealPlanActionBusy() {
         return mealPlanGenerating || Boolean(mealPlanSwappingId) || Boolean(mealPlanLoggingId);
     }
@@ -5603,17 +7175,36 @@
 
     function mealPlanGenerationRequirement(dayIndex) {
         if (!client || !activeUserId) return "Sesja wygasła. Zaloguj się ponownie.";
-        if (!profileReadyForWrites) return "Najpierw dokończ profil Project Weight Drop DEV.";
+        if (!profileReadyForWrites) return "Najpierw dokończ profil Project Weight Drop.";
         if (!healthConsentGranted) return "Najpierw zapisz zgodę na dane zdrowotne na Home.";
         if (!currentNutritionPlan) return "Brak aktywnego planu kalorii i makro. Najpierw dokończ konfigurację planu.";
         if (premiumSnapshotUnavailable || !currentPremiumSnapshot) return "Nie udało się sprawdzić dostępu PRO. Odśwież stronę i spróbuj ponownie.";
         if (!currentPremiumSnapshot.meal_plan_allowed) return "Generowanie planu 7 dni wymaga aktywnego dostępu PRO.";
         if (!currentSafetyProfileComplete) return "Najpierw uzupełnij profil bezpieczeństwa na Home.";
-        if (currentMealPreferences?.complete !== true) return "Najpierw zapisz alergie i preferencje na Home — również wtedy, gdy nie masz alergii.";
         if (mealPlanDay(dayIndex) && currentPremiumSnapshot?.meal_day_regeneration_allowed !== true) {
             return "Dzisiejszy limit ponownego generowania dni został wykorzystany.";
         }
         return null;
+    }
+
+    function confirmNoAllergiesForMealPlan() {
+        const dialog = document.getElementById("meal-no-allergies-dialog");
+        const copy = currentLanguage === "en"
+            ? ["Meal safety", "Do you have food allergies? If you do, set exclusions before generating. If you have no allergies, confirm below.", "Cancel", "I have no allergies"]
+            : currentLanguage === "de"
+                ? ["Mahlzeitensicherheit", "Hast du Lebensmittelallergien? Wenn ja, lege Ausschlüsse vor der Generierung fest. Wenn nicht, bestätige unten.", "Abbrechen", "Ich habe keine Allergien"]
+                : ["Bezpieczeństwo posiłków", "Czy masz alergie pokarmowe? Jeśli masz alergię, ustaw wykluczenia przed generowaniem. Jeśli nie masz alergii, potwierdź poniżej.", "Anuluj", "Nie mam alergii"];
+        setText("meal-no-allergies-title", copy[0]);
+        setText("meal-no-allergies-copy", copy[1]);
+        const buttons = dialog?.querySelectorAll("button") || [];
+        if (buttons[0]) buttons[0].textContent = copy[2];
+        if (buttons[1]) buttons[1].textContent = copy[3];
+        if (!dialog?.showModal) return Promise.resolve(window.confirm(copy[1]));
+        dialog.returnValue = "";
+        return new Promise((resolve) => {
+            dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), { once: true });
+            dialog.showModal();
+        });
     }
 
     function updateMealGenerationAccess() {
@@ -5621,7 +7212,7 @@
         const preferencesStatus = document.getElementById("meal-plan-preferences-status");
         if (preferencesStatus) preferencesStatus.hidden = currentMealPreferences?.complete !== true;
         let title = "Sprawdzanie dostępu…";
-        let copy = "Plan korzysta z aktywnej diety, kalorii, makro i zabezpieczeń konta DEV.";
+        let copy = "Plan korzysta z aktywnej diety, kalorii, makro i zabezpieczeń konta.";
         let quota = "—";
         if (premiumSnapshotUnavailable) {
             title = "Nie udało się sprawdzić dostępu PRO";
@@ -5634,7 +7225,7 @@
                 quota = "FREE";
             } else if (!profileReadyForWrites) {
                 title = "Dokończ profil Project Weight Drop";
-                copy = "Aktywny profil DEV jest wymagany do użycia planu kalorii i makro.";
+                copy = "Aktywny profil jest wymagany do użycia planu kalorii i makro.";
                 quota = "WYMAGANE";
             } else if (!healthConsentGranted) {
                 title = "Zapisz zgodę na dane zdrowotne";
@@ -5645,16 +7236,16 @@
                 copy = "Odpowiedz na wszystkie pytania bezpieczeństwa na Home przed generowaniem.";
                 quota = "WYMAGANE";
             } else if (currentMealPreferences?.complete !== true) {
-                title = "Potwierdź alergie i preferencje";
-                copy = "Zapisz formularz na Home, nawet jeżeli nie masz alergii ani wykluczeń.";
-                quota = "WYMAGANE";
+                title = "Sprawdź alergie przed generowaniem";
+                copy = "Jeśli nie masz alergii, potwierdzisz to przy pierwszym generowaniu. Przy alergiach zapisz wykluczenia na Home.";
+                quota = "POTWIERDŹ";
             } else if (!currentNutritionPlan) {
                 title = "Brak aktywnego planu kalorii i makro";
-                copy = "Najpierw dokończ konfigurację planu Project Weight Drop DEV.";
+                copy = "Najpierw dokończ konfigurację planu Project Weight Drop.";
                 quota = "BRAK PLANU";
             } else {
                 title = `Gotowe do generowania · ${formatDiet(currentNutritionPlan.diet_type)}`;
-                copy = "Każdy dzień powstaje osobno z tych samych ustawień i zabezpieczeń co w Androidzie.";
+                copy = "Każdy dzień korzysta z aktywnego planu kalorii, preferencji i wykluczeń.";
                 quota = currentUserIsAdmin
                     ? "ADMIN · BEZ LIMITU"
                     : `DZIŚ · DNI ${formatNumber(premium.meal_day_regeneration_remaining)}/${formatNumber(premium.meal_day_regeneration_limit)} · POSIŁKI ${formatNumber(premium.meal_swap_remaining)}/${formatNumber(premium.meal_swap_limit)}`;
@@ -5961,7 +7552,7 @@
         if (currentMealPlan) {
             setText("meal-plan-message", `${formatDiet(currentMealPlan.diet_type)} · ${formatNumber(currentMealPlan.calories_target)} kcal · tydzień od ${formatDate(currentMealPlan.week_start)}`);
         } else {
-            setText("meal-plan-message", "Wybierz dzień i wygeneruj pierwszy plan DEV.");
+            setText("meal-plan-message", "Wybierz dzień i wygeneruj pierwszy plan.");
         }
     }
 
@@ -5981,7 +7572,7 @@
     async function logMealPlanMealToday(mealId) {
         if (mealPlanActionBusy() || !mealId) return;
         mealPlanLoggingId = mealId;
-        setToolStatus("meal-plan-action-status", "Dodaję posiłek do dzisiejszego bilansu DEV…");
+        setToolStatus("meal-plan-action-status", "Dodaję posiłek do dzisiejszego bilansu…");
         renderMealPlanDay(selectedMealPlanDay);
         const preferredDay = selectedMealPlanDay;
         try {
@@ -5997,7 +7588,7 @@
                 refreshed ? "success" : "error"
             );
         } catch {
-            setToolStatus("meal-plan-action-status", "Nie udało się dodać posiłku do dzisiejszego bilansu DEV.", "error");
+            setToolStatus("meal-plan-action-status", "Nie udało się dodać posiłku do dzisiejszego bilansu.", "error");
         } finally {
             mealPlanLoggingId = null;
             renderMealPlanDay(selectedMealPlanDay);
@@ -6038,7 +7629,7 @@
             renderMealPlan(updatedPlan, preferredDay);
             setToolStatus("meal-plan-action-status", "Posiłek zamieniono i ponownie sprawdzono cały dzień.", "success");
         } catch {
-            setToolStatus("meal-plan-action-status", "Nie udało się połączyć z funkcją zamiany posiłku DEV.", "error");
+            setToolStatus("meal-plan-action-status", "Nie udało się połączyć z funkcją zamiany posiłku.", "error");
         } finally {
             mealPlanSwappingId = null;
             renderMealPlanDay(selectedMealPlanDay);
@@ -6053,12 +7644,29 @@
             setToolStatus("meal-plan-action-status", requirement, "error");
             return;
         }
+        if (currentMealPreferences?.complete !== true) {
+            mealPlanGenerating = true;
+            try {
+                if (!await confirmNoAllergiesForMealPlan()) return;
+                setToolStatus("meal-plan-action-status", "Zapisuję potwierdzenie braku alergii…");
+                const confirmation = await client.functions.invoke("confirm-no-allergies");
+                if (confirmation.error || confirmation.data?.error) throw confirmation.error || new Error("allergy_confirmation_failed");
+                currentMealPreferences = { ...(currentMealPreferences || {}), complete: true, allergen_keys: [] };
+                updateMealGenerationAccess();
+            } catch {
+                setToolStatus("meal-plan-action-status", "Nie udało się potwierdzić preferencji alergicznych. Spróbuj ponownie.", "error");
+                return;
+            } finally {
+                mealPlanGenerating = false;
+            }
+        }
         mealPlanGenerating = true;
         selectedMealPlanDay = dayIndex;
         setToolStatus("meal-plan-action-status", `Przemala układa dzień ${dayIndex + 1}. To może potrwać kilkadziesiąt sekund…`);
         updateMealGenerationAccess();
         try {
             const regenerate = Boolean(mealPlanDay(dayIndex));
+            const previousRecipeKeys = (mealPlanDay(dayIndex)?.meals || []).map((meal) => String(meal.recipe_key ?? meal.recipeKey ?? ""));
             const dayMealIds = new Set((mealPlanDay(dayIndex)?.meals || []).map((meal) => String(meal.id || "")));
             const lockedMealIds = [...lockedMealPlanIds].filter((id) => dayMealIds.has(id));
             const { data, error } = await client.functions.invoke("generate-meal-plan", {
@@ -6069,24 +7677,37 @@
                     language: currentLanguage
                 }
             });
+            let generationFailure = null;
+            let quotaFailure = false;
             if (error || data?.error) {
                 const baseCode = await edgeFunctionErrorCode(error, data);
                 const code = String(baseCode).toUpperCase() === "NO_VALID_DAY" && data?.reason_code
                     ? data.reason_code
                     : baseCode;
-                if (["pro_day_regeneration_daily_limit_reached", "meal_day_regeneration_quota_exhausted", "daily_quota_exhausted"].includes(String(code).toLowerCase())) {
+                quotaFailure = ["pro_day_regeneration_daily_limit_reached", "meal_day_regeneration_quota_exhausted", "daily_quota_exhausted"].includes(String(code).toLowerCase());
+                if (quotaFailure) {
                     await refreshPremiumSnapshot({ force: true });
                 }
-                setToolStatus("meal-plan-action-status", featureErrorMessage(code, "generatora planu"), "error");
-                return;
+                generationFailure = featureErrorMessage(code, "generatora planu");
             }
             let generatedPlan = data?.plan && Array.isArray(data.plan.days) ? data.plan : null;
-            if (!generatedPlan) {
-                const readback = await client.rpc("get_current_meal_plan");
-                if (!readback.error && readback.data && Array.isArray(readback.data.days)) generatedPlan = readback.data;
+            if (!mealPlanDayIsCompleteAndFresh(generatedPlan, dayIndex, previousRecipeKeys)) generatedPlan = null;
+            if (!generatedPlan && !quotaFailure) {
+                let lastReadError = null;
+                for (let attempt = 0; attempt < 90 && !generatedPlan; attempt += 1) {
+                    try {
+                        const readback = await client.rpc("get_current_meal_plan");
+                        if (readback.error) lastReadError = readback.error;
+                        else if (mealPlanDayIsCompleteAndFresh(readback.data, dayIndex, previousRecipeKeys)) generatedPlan = readback.data;
+                    } catch (readbackError) {
+                        lastReadError = readbackError;
+                    }
+                    if (!generatedPlan && attempt < 89) await new Promise((resolve) => window.setTimeout(resolve, 500));
+                }
+                if (!generatedPlan && lastReadError) console.warn("Meal plan readback did not confirm a complete day.", lastReadError);
             }
-            if (!generatedPlan || !generatedPlan.days.some((day) => Number(day.day_index) === dayIndex)) {
-                setToolStatus("meal-plan-action-status", "Dzień został wysłany do generatora, ale nie udało się potwierdzić zapisu. Odśwież stronę.", "error");
+            if (!generatedPlan) {
+                setToolStatus("meal-plan-action-status", generationFailure || "Nie udało się potwierdzić kompletnego zapisu dnia. Spróbuj ponownie.", "error");
                 return;
             }
             await refreshPremiumSnapshot({ force: true });
@@ -6096,9 +7717,9 @@
             const generatedDay = mealPlanDay(dayIndex);
             (generatedDay?.meals || []).forEach((meal) => expandedMealPlanIds.add(String(meal.id || "")));
             renderMealPlanDay(dayIndex);
-            setToolStatus("meal-plan-action-status", `Dzień ${dayIndex + 1} jest gotowy i zapisany w DEV.`, "success");
+            setToolStatus("meal-plan-action-status", `Dzień ${dayIndex + 1} jest gotowy i zapisany.`, "success");
         } catch {
-            setToolStatus("meal-plan-action-status", "Nie udało się połączyć z generatorem planu DEV.", "error");
+            setToolStatus("meal-plan-action-status", "Nie udało się połączyć z generatorem planu.", "error");
         } finally {
             mealPlanGenerating = false;
             renderMealPlanDay(selectedMealPlanDay);
@@ -6185,7 +7806,7 @@
         }
         mealDraftBusy = true;
         renderMealDraft();
-        setToolStatus("meal-draft-status", "Zapisuję posiłek w DEV…");
+        setToolStatus("meal-draft-status", "Zapisuję posiłek…");
         try {
             const { error } = await client.rpc("log_meal", {
                 p_meal_type: selectedManualMealType,
@@ -6200,9 +7821,9 @@
             renderMealDraft();
             await refreshMealViews(selectedMealPlanDay);
             setMealsView("diary");
-            setText("meals-message", "Posiłek zapisano w dzisiejszym dzienniku DEV.");
+            setText("meals-message", "Posiłek zapisano w dzisiejszym dzienniku.");
         } catch {
-            setToolStatus("meal-draft-status", "Nie udało się zapisać posiłku DEV.", "error");
+            setToolStatus("meal-draft-status", "Nie udało się zapisać posiłku.", "error");
         } finally {
             mealDraftBusy = false;
             renderMealDraft();
@@ -6214,7 +7835,7 @@
         if (selectedDiaryDate !== userLocalToday()) return;
         if (!window.confirm("Usunąć ten posiłek z dzisiejszego dziennika?")) return;
         mealDraftBusy = true;
-        setText("meals-message", "Usuwam posiłek z dziennika DEV…");
+        setText("meals-message", "Usuwam posiłek z dziennika…");
         try {
             const { error } = await client.rpc("delete_meal", { p_meal_id: mealId });
             if (error) {
@@ -6223,9 +7844,9 @@
             }
             await refreshMealViews(selectedMealPlanDay);
             setMealsView("diary");
-            setText("meals-message", "Posiłek usunięto z dzisiejszego dziennika DEV.");
+            setText("meals-message", "Posiłek usunięto z dzisiejszego dziennika.");
         } catch {
-            setText("meals-message", "Nie udało się usunąć posiłku DEV.");
+            setText("meals-message", "Nie udało się usunąć posiłku.");
         } finally {
             mealDraftBusy = false;
         }
@@ -6240,7 +7861,7 @@
             closeFoodDayButton.disabled = true;
             closeFoodDayButton.textContent = "Zamykanie…";
         }
-        setText("meals-message", "Zamykam dzisiejszy dziennik DEV…");
+        setText("meals-message", "Zamykam dzisiejszy dziennik…");
         try {
             const { error } = await client.rpc("set_food_day_complete", { p_complete: true });
             setText("meals-message", error ? friendlyDataError(error) : languageText("diaryClosed"));
@@ -6264,7 +7885,7 @@
         if (!foods.length) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
-            empty.textContent = "Brak produktów pasujących do wyszukiwania.";
+            empty.textContent = mealBrowserText("foodSearchEmpty");
             target.append(empty);
             return;
         }
@@ -6278,14 +7899,17 @@
             const kcal = document.createElement("span");
             const add = document.createElement("button");
             name.textContent = food.name || "Produkt";
-            detail.textContent = `${food.brand || "Bez marki"} · B ${formatNumber(food.protein_per_100g)} · T ${formatNumber(food.fat_per_100g)} · W ${formatNumber(food.carbs_per_100g)} / 100 g`;
+            const externalSource = String(food.source || "").includes("open_food_facts");
+            detail.textContent = `${food.brand || "Bez marki"} · B ${formatNumber(food.protein_per_100g)} · T ${formatNumber(food.fat_per_100g)} · W ${formatNumber(food.carbs_per_100g)} / 100 g${externalSource ? " · Open Food Facts" : ""}`;
             kcal.textContent = `${formatNumber(food.calories_per_100g)} kcal`;
             actions.className = "food-result-actions";
             add.type = "button";
             const remoteOnly = food.source === "open_food_facts_remote" || !food.id;
-            add.textContent = remoteOnly ? "Tylko Android" : "Dodaj";
-            add.disabled = remoteOnly;
-            if (!remoteOnly) add.addEventListener("click", () => openMealGrams(food, add));
+            add.textContent = mealBrowserText("foodAdd");
+            add.addEventListener("click", () => {
+                if (remoteOnly) void resolveRemoteFood(food, add);
+                else openMealGrams(food, add);
+            });
             copy.append(name, detail);
             actions.append(kcal, add);
             row.append(copy, actions);
@@ -6294,18 +7918,264 @@
     }
 
     async function searchFoods(query) {
-        const button = foodSearchForm?.querySelector("button");
+        const searchId = ++foodSearchSequence;
+        const button = document.getElementById("food-search-submit");
         if (button) button.disabled = true;
-        setText("food-search-status", "Wyszukiwanie w bazie DEV…");
-        const { data, error } = await client.rpc("search_food_catalog", { p_query: query, p_limit: 12 });
-        if (button) button.disabled = false;
-        if (error) {
-            renderFoodResults([]);
-            setText("food-search-status", friendlyDataError(error));
+        setText("food-search-status", mealBrowserText("foodSearchLoading"));
+        let remoteUnavailable = false;
+        try {
+            const { data, error } = await client.rpc("search_food_catalog", { p_query: query, p_limit: 12 });
+            if (searchId !== foodSearchSequence) return;
+            if (error) {
+                renderFoodResults([]);
+                setText("food-search-status", friendlyDataError(error));
+                return;
+            }
+            const localRows = Array.isArray(data) ? data : [];
+            let remoteRows = [];
+            if (localRows.length < 5) {
+                try { remoteRows = await searchOpenFoodFacts(query); }
+                catch { remoteUnavailable = true; }
+            }
+            if (searchId !== foodSearchSequence) return;
+            const foods = mergeFoodSearchResults(localRows, remoteRows);
+            renderFoodResults(foods);
+            const key = remoteUnavailable ? "foodSearchRemotePartial" : "foodSearchCount";
+            setText("food-search-status", mealBrowserText(key).replace("{count}", formatNumber(foods.length)));
+        } catch {
+            if (searchId === foodSearchSequence) {
+                renderFoodResults([]);
+                setText("food-search-status", mealBrowserText("foodSearchFailed"));
+            }
+        } finally {
+            if (searchId === foodSearchSequence && button) button.disabled = false;
+        }
+    }
+
+    function mergeFoodSearchResults(localRows, remoteRows) {
+        const result = [];
+        const seenBarcodes = new Set();
+        const seenNames = new Set();
+        [...localRows, ...remoteRows].forEach((food) => {
+            const barcode = String(food.barcode || "");
+            const nameKey = `${normalizeFoodSearchText(food.name)}|${normalizeFoodSearchText(food.brand || "")}`;
+            if ((barcode && seenBarcodes.has(barcode)) || seenNames.has(nameKey)) return;
+            if (barcode) seenBarcodes.add(barcode);
+            seenNames.add(nameKey);
+            result.push(food);
+        });
+        return result;
+    }
+
+    async function searchOpenFoodFacts(query) {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 8000);
+        try {
+            const response = await fetch("https://search.openfoodfacts.org/search", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    q: query,
+                    page: 1,
+                    page_size: 12,
+                    boost_phrase: true,
+                    langs: ["pl", "en", "de"],
+                    fields: ["code", "product_name", "brands", "nutriments"]
+                }),
+                signal: controller.signal
+            });
+            if (!response.ok) throw new Error("open_food_facts_unavailable");
+            const payload = await response.json();
+            const hits = Array.isArray(payload?.hits) ? payload.hits : [];
+            return hits.map((product) => {
+                const barcode = String(product?.code || "").trim();
+                const name = String(product?.product_name || "").trim();
+                const nutrients = product?.nutriments || {};
+                const number = (value) => {
+                    const parsed = Number(value);
+                    return Number.isFinite(parsed) ? parsed : null;
+                };
+                const calories = number(nutrients["energy-kcal_100g"]);
+                const protein = number(nutrients.proteins_100g);
+                const fat = number(nutrients.fat_100g);
+                const carbs = number(nutrients.carbohydrates_100g);
+                if (!/^\d{4,20}$/.test(barcode) || !name
+                    || calories === null || calories < 0 || calories > 1000
+                    || [protein, fat, carbs].some((value) => value === null || value < 0 || value > 100)) return null;
+                const brandValue = product.brands;
+                const brand = Array.isArray(brandValue) ? brandValue.join(", ") : String(brandValue || "").trim();
+                return {
+                    id: null,
+                    barcode,
+                    name,
+                    brand: brand || null,
+                    calories_per_100g: calories,
+                    protein_per_100g: protein,
+                    fat_per_100g: fat,
+                    carbs_per_100g: carbs,
+                    fiber_per_100g: number(nutrients.fiber_100g) ?? 0,
+                    source: "open_food_facts_remote",
+                    verified: false
+                };
+            }).filter(Boolean).slice(0, 12);
+        } finally {
+            window.clearTimeout(timeout);
+        }
+    }
+
+    function normalizeFoodSearchText(value) {
+        return String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
+    async function resolveRemoteFood(food, trigger) {
+        if (!food?.barcode || !client || !activeUserId) {
+            setText("food-search-status", mealBrowserText("barcodeFailed"));
             return;
         }
-        renderFoodResults(data);
-        setText("food-search-status", `Znaleziono: ${formatNumber(data?.length || 0)}.`);
+        if (trigger) trigger.disabled = true;
+        try {
+            await lookupBarcodeProduct(food.barcode, trigger, "food-search-status");
+        } finally {
+            if (trigger?.isConnected) trigger.disabled = false;
+        }
+    }
+
+    async function lookupBarcodeProduct(barcodeValue, trigger, statusId = "food-barcode-status") {
+        const barcode = String(barcodeValue || "").replace(/\s+/g, "");
+        if (!/^\d{4,20}$/.test(barcode)) {
+            setText(statusId, mealBrowserText("barcodeInvalid"));
+            return;
+        }
+        if (!client || !activeUserId || foodBarcodeLookupBusy) {
+            setText(statusId, mealBrowserText("barcodeFailed"));
+            return;
+        }
+        foodBarcodeLookupBusy = true;
+        setText(statusId, mealBrowserText("barcodeLoading"));
+        const lookupButton = document.getElementById("food-barcode-lookup");
+        if (lookupButton) lookupButton.disabled = true;
+        try {
+            const { data, error } = await client.functions.invoke("lookup-barcode-product", { body: { barcode } });
+            if (error || !data?.found || !data?.food?.id) {
+                setText(statusId, data?.reason === "product_not_found" || data?.reason === "nutrition_incomplete"
+                    ? mealBrowserText("barcodeMissing")
+                    : mealBrowserText("barcodeFailed"));
+                return;
+            }
+            setText(statusId, mealBrowserText("barcodeFound"));
+            openMealGrams(data.food, trigger || lookupButton);
+        } catch {
+            setText(statusId, mealBrowserText("barcodeFailed"));
+        } finally {
+            foodBarcodeLookupBusy = false;
+            if (lookupButton) lookupButton.disabled = false;
+        }
+    }
+
+    function stopFoodBarcodeCamera() {
+        if (foodBarcodeFrame) window.cancelAnimationFrame(foodBarcodeFrame);
+        foodBarcodeFrame = 0;
+        if (foodBarcodeStream) foodBarcodeStream.getTracks().forEach((track) => track.stop());
+        foodBarcodeStream = null;
+        if (foodBarcodeVideo) foodBarcodeVideo.srcObject = null;
+        if (foodBarcodeCameraPanel) foodBarcodeCameraPanel.hidden = true;
+    }
+
+    async function startFoodBarcodeCamera() {
+        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+            setText("food-barcode-status", mealBrowserText("cameraSecure"));
+            return;
+        }
+        const Detector = window.BarcodeDetector;
+        if (!Detector) {
+            setText("food-barcode-status", mealBrowserText("cameraUnsupported"));
+            return;
+        }
+        try {
+            const supported = typeof Detector.getSupportedFormats === "function" ? await Detector.getSupportedFormats() : [];
+            const formats = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "itf"].filter((format) => !supported.length || supported.includes(format));
+            if (!formats.length) {
+                setText("food-barcode-status", mealBrowserText("cameraUnsupported"));
+                return;
+            }
+            const detector = new Detector({ formats });
+            stopFoodBarcodeCamera();
+            setText("food-barcode-status", mealBrowserText("voiceStart"));
+            foodBarcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+            if (foodBarcodeVideo) foodBarcodeVideo.srcObject = foodBarcodeStream;
+            if (foodBarcodeCameraPanel) foodBarcodeCameraPanel.hidden = false;
+            await foodBarcodeVideo?.play();
+            const scanFrame = async () => {
+                if (!foodBarcodeStream || !foodBarcodeVideo) return;
+                try {
+                    if (foodBarcodeVideo.readyState >= 2) {
+                        const codes = await detector.detect(foodBarcodeVideo);
+                        const barcode = codes.map((item) => String(item.rawValue || "").trim()).find((value) => /^\d{4,20}$/.test(value));
+                        if (barcode) {
+                            stopFoodBarcodeCamera();
+                            if (foodBarcodeInput) foodBarcodeInput.value = barcode;
+                            await lookupBarcodeProduct(barcode, foodBarcodeCameraButton);
+                            return;
+                        }
+                    }
+                } catch {
+                    // A frame can be unreadable while the camera is adjusting focus.
+                }
+                if (foodBarcodeStream) foodBarcodeFrame = window.requestAnimationFrame(scanFrame);
+            };
+            setText("food-barcode-status", mealBrowserText("cameraReady"));
+            foodBarcodeFrame = window.requestAnimationFrame(scanFrame);
+        } catch (error) {
+            stopFoodBarcodeCamera();
+            setText("food-barcode-status", error?.name === "NotAllowedError" ? mealBrowserText("cameraDenied") : mealBrowserText("cameraError"));
+        }
+    }
+
+    function stopMealVoiceInput() {
+        if (!mealVoiceRecognition) return;
+        const recognition = mealVoiceRecognition;
+        mealVoiceRecognition = null;
+        try { recognition.abort(); } catch { /* The browser may already have stopped listening. */ }
+    }
+
+    function startMealVoiceInput(target) {
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const statusId = target === "fridge" ? "fridge-voice-status" : "food-search-voice-status";
+        const input = target === "fridge" ? fridgeProducts : foodSearchInput;
+        if (!Recognition || !input) {
+            setText(statusId, mealBrowserText("voiceUnsupported"));
+            return;
+        }
+        stopMealVoiceInput();
+        const recognition = new Recognition();
+        mealVoiceRecognition = recognition;
+        recognition.lang = ({ pl: "pl-PL", en: "en-GB", de: "de-DE" })[currentLanguage] || "pl-PL";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onstart = () => setText(statusId, mealBrowserText("voiceStart"));
+        recognition.onresult = (event) => {
+            const transcript = String(event.results?.[0]?.[0]?.transcript || "").trim();
+            if (!transcript) {
+                setText(statusId, mealBrowserText("voiceEmpty"));
+                return;
+            }
+            input.value = transcript;
+            setText(statusId, mealBrowserText("voiceSearchDone").replace("{text}", transcript));
+            if (target === "fridge") {
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                input.focus();
+            } else if (transcript.length >= 2) {
+                void searchFoods(transcript);
+            }
+        };
+        recognition.onerror = (event) => setText(statusId,
+            ["not-allowed", "service-not-allowed"].includes(event.error) ? mealBrowserText("voiceDenied") : mealBrowserText("voiceError"));
+        recognition.onend = () => {
+            if (mealVoiceRecognition === recognition) {
+                mealVoiceRecognition = null;
+            }
+        };
+        try { recognition.start(); } catch { setText(statusId, mealBrowserText("voiceError")); stopMealVoiceInput(); }
     }
 
     function setFridgeBusy(busy) {
@@ -6346,7 +8216,7 @@
         setText("fridge-meal-type", formatMealType(proposal?.meal_type));
         setText("fridge-result-title", proposal?.title || "Propozycja posiłku");
         setText("fridge-fit", finiteNumber(proposal?.fit_percent) === null ? "—" : `Dopasowanie ${formatNumber(proposal.fit_percent)}%`);
-        setText("fridge-fit-note", proposal?.fit_note_pl || "Dopasowano do aktualnego planu DEV.");
+        setText("fridge-fit-note", proposal?.fit_note_pl || "Dopasowano do aktualnego planu.");
         setText("fridge-calories", `${formatNumber(proposal?.totals?.calories)} kcal`);
         setText("fridge-protein", `${formatMacro(proposal?.totals?.protein_g)} g`);
         setText("fridge-fat", `${formatMacro(proposal?.totals?.fat_g)} g`);
@@ -6376,7 +8246,7 @@
         }
         currentFridgeProducts = products;
         setFridgeBusy(true);
-        setFridgeStatus(regenerate ? "Szukam innej propozycji z tych produktów…" : "Lodówka DEV analizuje produkty i aktualny plan…");
+            setFridgeStatus(regenerate ? "Szukam innej propozycji z tych produktów…" : "Lodówka analizuje produkty i aktualny plan…");
         document.getElementById("fridge-result")?.setAttribute("hidden", "");
         if (fridgeEmptyState) fridgeEmptyState.hidden = false;
         const { data, error } = await client.functions.invoke("fridge-meal", {
@@ -6399,13 +8269,13 @@
         }
         renderFridgeProposal(data.proposal);
         await refreshPremiumSnapshot({ force: true });
-        setFridgeStatus("Propozycja gotowa. Możesz ją dodać do dzisiejszego bilansu DEV.");
+        setFridgeStatus("Propozycja gotowa. Możesz ją dodać do dzisiejszego bilansu.");
     }
 
     async function commitFridgeProposal() {
         if (!currentFridgeProposal || fridgeActionBusy || !client || !activeUserId) return;
         setFridgeBusy(true);
-        setFridgeStatus("Dodaję posiłek do dzisiejszego bilansu DEV…");
+        setFridgeStatus("Dodaję posiłek do dzisiejszego bilansu…");
         const { data, error } = await client.functions.invoke("fridge-meal", {
             body: {
                 action: "commit",
@@ -6423,7 +8293,7 @@
         }
         currentFridgeProposal = data.proposal;
         renderFridgeProposal(data.proposal);
-        setFridgeStatus("Dodano do dzisiejszego bilansu DEV.");
+        setFridgeStatus("Dodano do dzisiejszego bilansu.");
         await refreshMealViews();
     }
 
@@ -6635,13 +8505,13 @@
 
     async function loadSupportChat({ preserveScroll = false, scrollToBottom = false } = {}) {
         if (!client || !activeUserId) {
-            setText("support-chat-status", "Zaloguj się ponownie, aby otworzyć czat DEV.");
+            setText("support-chat-status", "Zaloguj się ponownie, aby otworzyć czat.");
             return;
         }
         const sequence = ++supportChatLoadSequence;
         const userId = activeUserId;
         if (supportChatRefreshButton) supportChatRefreshButton.disabled = true;
-        setText("support-chat-status", "Pobieranie historii czatu DEV…");
+        setText("support-chat-status", "Pobieranie historii czatu…");
         try {
             const snapshot = await requestSupportChat("snapshot");
             if (sequence !== supportChatLoadSequence || userId !== activeUserId) return;
@@ -6674,7 +8544,7 @@
                 supportChatForm.hidden = false;
                 setText("support-chat-title", "Czat z Przemalą");
                 setText("support-chat-role", "Kontakt z zespołem");
-                setText("support-chat-subtitle", "Wiadomości zapisują się na Twoim koncie DEV.");
+                setText("support-chat-subtitle", "Wiadomości zapisują się na Twoim koncie.");
                 renderSupportChatMessages(snapshot.messages, { preserveScroll, scrollToBottom });
                 setText("support-chat-status", snapshot.messages?.length
                     ? "Historia rozmowy załadowana od pierwszej wiadomości."
@@ -6829,7 +8699,7 @@
         });
         renderCoachMessages(orderedMessages, { scrollToBottom });
         setText("coach-status", latestConversation.status === "active"
-            ? "Ostatnia rozmowa przywrócona z DEV."
+            ? "Ostatnia rozmowa przywrócona z aplikacji."
             : "Ostatnia rozmowa przywrócona. Nowa wiadomość rozpocznie nowy czat.");
     }
 
@@ -6855,7 +8725,7 @@
         } else {
             renderCoachMessages([{ role: "user", message_text: message }], { scrollToBottom: true });
         }
-        setText("coach-status", "Coach DEV przygotowuje odpowiedź…");
+        setText("coach-status", "Coach przygotowuje odpowiedź…");
         try {
             const { data, error } = await client.functions.invoke("coach-message", {
                 body: { message, conversation_id: currentCoachConversationId, client_surface: "internet-app" }
@@ -6903,7 +8773,7 @@
         } catch (error) {
             if (requestSequence === coachRequestSequence && chatGeneration === coachChatGeneration && requestUserId === activeUserId) {
                 console.warn("Coach message failed", error?.message || "unknown_error");
-                setText("coach-status", "Nie udało się połączyć z AI Coachem DEV. Spróbuj ponownie.");
+                setText("coach-status", "Nie udało się połączyć z AI Coachem. Spróbuj ponownie.");
             }
         } finally {
             if (requestSequence === coachRequestSequence) {
@@ -7094,7 +8964,7 @@
         });
     }
 
-    function renderLeaderboard(targetId, rows, emptyMessage = "Ranking DEV jest jeszcze pusty.") {
+    function renderLeaderboard(targetId, rows, emptyMessage = "Ranking jest jeszcze pusty.") {
         const target = document.getElementById(targetId);
         if (!target) return;
         target.replaceChildren();
@@ -7234,7 +9104,7 @@
         if (message.includes("community_image_too_large") || message.includes("too large") || message.includes("payload too large")) return "Zdjęcie przekracza limit 5 MB. Wybierz mniejsze.";
         if (message.includes("row-level security") || message.includes("permission denied")) return "Nie można zapisać zdjęcia. Sprawdź, czy dołączono do Społeczności, i spróbuj ponownie.";
         if (message.includes("authentication_required") || message.includes("jwt")) return "Sesja wygasła. Zaloguj się ponownie.";
-        if (message.includes("failed to fetch") || message.includes("network")) return "Brak połączenia z bazą DEV. Sprawdź internet i spróbuj ponownie.";
+        if (message.includes("failed to fetch") || message.includes("network")) return "Brak połączenia z bazą. Sprawdź internet i spróbuj ponownie.";
         return "Nie udało się opublikować posta. Spróbuj ponownie za chwilę.";
     }
 
@@ -7264,7 +9134,7 @@
             const compressedImage = await compressCommunityImage(image);
             if (userId !== activeUserId) throw new Error("authentication_required");
             uploadedPath = `${userId}/${crypto.randomUUID()}.jpg`;
-            setToolStatus("community-compose-status", "Wysyłam zdjęcie do prywatnego magazynu DEV…");
+            setToolStatus("community-compose-status", "Wysyłam zdjęcie do prywatnego magazynu…");
             const { error: uploadError } = await client.storage.from("community-progress").upload(uploadedPath, compressedImage, {
                 cacheControl: "3600",
                 contentType: "image/jpeg",
@@ -7332,7 +9202,7 @@
         if (!posts.length) {
             const empty = document.createElement("p");
             empty.className = "empty-history";
-            empty.textContent = profileReady ? "Nie ma jeszcze postów widocznych dla tego konta DEV." : "Zaakceptuj zasady i wybierz pseudonim, aby dołączyć do Społeczności.";
+            empty.textContent = profileReady ? "Nie ma jeszcze postów widocznych dla tego konta." : "Zaakceptuj zasady i wybierz pseudonim, aby dołączyć do Społeczności.";
             target.append(empty);
             return;
         }
@@ -7416,10 +9286,10 @@
         if (displayName && !displayName.value && communityProfile?.display_name) displayName.value = communityProfile.display_name;
         renderCommunityPosts(communitySnapshot, profileReady);
 
-        if (hasError) setText("community-message", "Część danych Społeczności DEV jest chwilowo niedostępna.");
+        if (hasError) setText("community-message", "Część danych Społeczności jest chwilowo niedostępna.");
         else if (communityProfile?.status === "suspended") setText("community-message", "Konto Społeczności jest wstrzymane; możesz przeglądać dostępne treści.");
         else if (!profileReady) setText("community-message", "Zaakceptuj zasady i ustaw publiczny pseudonim, aby dołączyć do rankingów i wyzwań.");
-        else setText("community-message", "Zalogowano do Społeczności DEV. Wyzwania i postępy zapisują się na tym koncie.");
+        else setText("community-message", "Zalogowano do Społeczności. Wyzwania i postępy zapisują się na tym koncie.");
     }
 
     async function loadCommunityData(user) {
@@ -7478,7 +9348,7 @@
             return;
         }
         button.disabled = true;
-        setToolStatus("community-rules-status", "Zapisywanie akceptacji w DEV…");
+        setToolStatus("community-rules-status", "Zapisywanie akceptacji w aplikacji…");
         const { error } = await client.rpc("accept_community_rules", { p_display_name: name, p_rules_version: COMMUNITY_RULES_VERSION });
         button.disabled = false;
         if (error) {
@@ -7548,11 +9418,6 @@
             const copy = LANGUAGE_COPY[currentLanguage] || LANGUAGE_COPY.pl;
             element.textContent = currentUserIsAdmin ? copy.routes.clients : copy.routes.myCoach;
         });
-        setText("profile-client-portal-title", currentUserIsAdmin ? languageText("clientsAdmin") : languageText("clientPanelTitle"));
-        setText("profile-client-portal-subtitle", currentUserIsAdmin ? languageText("adminReportsSubtitle") : languageText("clientReportsSubtitle"));
-        setText("profile-client-portal-tagline", languageText("individualCoaching"));
-        const tagline = document.getElementById("profile-client-portal-tagline");
-        if (tagline) tagline.hidden = currentUserIsAdmin;
         setText("client-portal-heading", currentUserIsAdmin ? languageText("clientsAdmin") : languageText("clientPanelTitle"));
         setText("client-portal-subheading", currentUserIsAdmin ? languageText("adminListSubtitle") : languageText("clientPanelIntro"));
         const adminActions = document.getElementById("admin-portal-actions");
@@ -7577,9 +9442,12 @@
     }
 
     function clientPortalDietLabel(value) {
+        value = String(value || "").toLowerCase();
         if (value === "keto") return "KETO";
         if (value === "low_carb") return "LOW CARB";
+        if (value === "balance_sport") return "BALANCE SPORT";
         if (value === "balance_sport_pro") return "BALANCE SPORT PRO";
+        if (value === "low_gi") return "NISKI IG";
         if (value === "balance" || value === "balanced") return "BALANCE";
         return "—";
     }
@@ -7704,7 +9572,7 @@
         const field = (label, name, value, min, max, step = "0.1") => `<label class="client-portal-field">${languageText(label)}<input name="${name}" type="number" min="${min}" max="${max}" step="${step}" value="${value == null ? "" : clientPortalEscape(value)}" ${name === "weight_kg" ? "required" : ""}></label>`;
         return `<form class="client-portal-admin-form client-portal-admin-report-edit" data-client-portal-admin-form="edit-report" data-report-id="${clientPortalEscape(report.id)}">
             <h3>${languageText("adminReportEditTitle")}</h3>
-            <label class="client-portal-field">${languageText("dietLabel")}<select name="diet_type"><option value="keto" ${report.diet_type === "keto" ? "selected" : ""}>KETO</option><option value="low_carb" ${report.diet_type === "low_carb" ? "selected" : ""}>LOW CARB</option><option value="balance" ${["balance", "balanced"].includes(report.diet_type) ? "selected" : ""}>BALANCE</option><option value="balance_sport_pro" ${report.diet_type === "balance_sport_pro" ? "selected" : ""}>BALANCE SPORT PRO</option></select></label>
+            <label class="client-portal-field">${languageText("dietLabel")}<select name="diet_type"><option value="keto" ${report.diet_type === "keto" ? "selected" : ""}>KETO</option><option value="low_carb" ${report.diet_type === "low_carb" ? "selected" : ""}>LOW CARB</option><option value="balance" ${["balance", "balanced"].includes(report.diet_type) ? "selected" : ""}>BALANCE</option><option value="balance_sport" ${report.diet_type === "balance_sport" ? "selected" : ""}>BALANCE SPORT</option><option value="balance_sport_pro" ${report.diet_type === "balance_sport_pro" ? "selected" : ""}>BALANCE SPORT PRO</option><option value="low_gi" ${report.diet_type === "low_gi" ? "selected" : ""}>NISKI IG</option></select></label>
             ${field("weightLabel", "weight_kg", report.weight_kg, 35, 350)}
             <div class="client-portal-admin-plan-fields">${field("waistLabel", "waist_cm", report.waist_cm, 20, 300)}${field("hipsLabel", "hips_cm", report.hips_cm, 20, 300)}${field("chestLabel", "chest_cm", report.chest_cm, 20, 300)}${field("armLabel", "arm_cm", report.arm_cm, 10, 150)}${field("thighLabel", "thigh_cm", report.thigh_cm, 20, 200)}</div>
             <div class="client-portal-admin-plan-fields">${field("wellbeingLabel", "wellbeing_score", report.wellbeing_score, 1, 10, "1")}${field("energyLabel", "energy_score", report.energy_score, 1, 10, "1")}${field("strengthLabel", "strength_score", report.strength_score, 1, 10, "1")}</div>
@@ -8001,7 +9869,9 @@
                     <label><input type="radio" name="diet_type" value="keto"><span>KETO</span></label>
                     <label><input type="radio" name="diet_type" value="low_carb"><span>LOW CARB</span></label>
                     <label><input type="radio" name="diet_type" value="balance" checked><span>BALANCE</span></label>
+                    <label><input type="radio" name="diet_type" value="balance_sport"><span>BALANCE SPORT</span></label>
                     <label><input type="radio" name="diet_type" value="balance_sport_pro"><span>BALANCE SPORT PRO</span></label>
+                    <label><input type="radio" name="diet_type" value="low_gi"><span>NISKI IG</span></label>
                 </fieldset>
                 <label class="client-portal-field">${languageText("weightLabel")} *<input name="weight_kg" type="text" inputmode="decimal" maxlength="7" placeholder="${languageText("weightExample")}" required></label>
                 <fieldset class="client-portal-measure-fields"><legend>${languageText("optionalMeasurements")}</legend>
@@ -8071,6 +9941,7 @@
                 clientPortalContent.innerHTML = `<div class="client-portal-admin-detail">
                     <button class="client-portal-back-list" type="button" data-client-portal-action="back-to-members">← ${languageText("backToClients")}</button>
                     <section class="client-portal-card client-portal-member-profile"><p class="eyebrow">${languageText("clientReportHistory")}</p><h3>${clientPortalEscape(clientPortalSelectedMember.display_name || languageText("clientNameFallback"))}</h3><p>${clientPortalEscape(clientPortalSelectedMember.email || languageText("emailMissing"))}</p><p>${clientPortalEscape(languageText("reportCount"))}: ${clientPortalEscape(formatNumber(clientPortalSelectedMember.report_count ?? reports.length))} · ${clientPortalEscape(languageText("weeklyReportCurrentWeek"))}: ${clientPortalEscape(formatDate(clientPortalSelectedMember.current_week_start))}</p></section>
+                    ${window.PWD_WEB_APP?.clientTrainingIntakeSummary?.() || ""}
                     ${clientPortalAdminPlanFormHtml()}
                     ${reports.length ? reports.map((report) => clientPortalReportCardHtml(report, reports)).join("") : `<div class="client-portal-notice">${languageText("clientNoReports")}</div>`}
                 </div>`;
@@ -8132,9 +10003,10 @@
         try {
             if (currentUserIsAdmin) {
                 if (clientPortalSelectedMember) {
-                    const [historyResult, planResult] = await Promise.all([
+                    const [historyResult, planResult, intakeResult] = await Promise.all([
                         client.rpc("get_client_portal_admin_history", { p_user_id: clientPortalSelectedMember.user_id }),
-                        client.rpc("get_client_portal_admin_nutrition_plan", { p_user_id: clientPortalSelectedMember.user_id })
+                        client.rpc("get_client_portal_admin_nutrition_plan", { p_user_id: clientPortalSelectedMember.user_id }),
+                        client.rpc("get_client_training_intake", { p_user_id: clientPortalSelectedMember.user_id })
                     ]);
                     if (historyResult.error) throw historyResult.error;
                     if (historyResult.data?.error) throw new Error(historyResult.data.error);
@@ -8142,8 +10014,11 @@
                     if (planResult.data?.error) throw new Error(planResult.data.error);
                     clientPortalMemberHistory = Array.isArray(historyResult.data) ? historyResult.data : [];
                     clientPortalAdminNutritionPlanState = planResult.data || null;
+                    clientPortalTrainingIntake = intakeResult.error || intakeResult.data?.error ? null : intakeResult.data || null;
+                    window.PWD_TRAINING_WEB?.onClientIntakeUpdated?.();
                 } else {
                     clientPortalAdminNutritionPlanState = null;
+                    clientPortalTrainingIntake = null;
                     const [dashboardResult] = await Promise.all([
                         client.rpc("get_client_portal_admin_dashboard")
                     ]);
@@ -8153,6 +10028,7 @@
                     clientPortalMembers = Array.isArray(data) ? data : [];
                 }
             } else {
+                clientPortalTrainingIntake = null;
                 const { data, error } = await client.rpc("get_client_portal_status");
                 if (error) throw error;
                 if (data?.error) throw new Error(data.error);
@@ -8215,7 +10091,7 @@
         const button = form.querySelector("button[type='submit']");
         if (button) { button.disabled = true; button.textContent = "SPRAWDZANIE PIN-U…"; }
         try {
-            const { data, error } = await client.rpc("activate_client_portal", { p_pin: pin });
+            const { data, error } = await client.rpc("activate_coach_portal", { p_pin: pin });
             if (error) throw error;
             if (data?.ok !== true || data?.activated !== true) throw new Error(data?.error || "invalid_pin");
             clientPortalPin = "";
@@ -8417,6 +10293,7 @@
                 clientPortalSelectedMember = null;
                 clientPortalAdminNutritionPlanState = null;
                 clientPortalMemberHistory = [];
+                clientPortalTrainingIntake = null;
                 clientPortalSuccess = result.data?.meal_plan_regeneration_required === true
                     ? languageText("memberRemovedRegenerate")
                     : languageText("memberRemoved");
@@ -8678,7 +10555,7 @@
             void loadProfileCoachMemories(user.id, sequence);
         } else {
             const memoryMessage = premiumSnapshotUnavailable
-                ? "Nie udało się sprawdzić dostępu do pamięci DEV."
+                ? "Nie udało się sprawdzić dostępu do pamięci."
                 : "Potwierdzanie pamięci Coacha jest dostępne w pakiecie PRO w aplikacji Android.";
             renderCoachMemories([], memoryMessage);
         }
@@ -8699,7 +10576,7 @@
 
     function renderUser(user) {
         const name = userDisplayName(user);
-        const email = user.email || "Konto DEV";
+        const email = user.email || "Konto";
         const letter = avatarLetter(name);
         setText("welcome-name", name);
         document.getElementById("sidebar-user-name").textContent = name;
@@ -8714,11 +10591,14 @@
         currentAppRoute = null;
         appRouteHistory = [];
         profileResetBusy = false;
+        trainingDataResetBusy = false;
         deleteAccountBusy = false;
         if (profileResetModal) profileResetModal.hidden = true;
+        if (trainingDataResetModal) trainingDataResetModal.hidden = true;
         if (deleteAccountModal) deleteAccountModal.hidden = true;
         document.body.classList.remove("modal-open");
         if (profileResetResult) profileResetResult.textContent = "";
+        if (profileTrainingResetResult) profileTrainingResetResult.textContent = "";
         activeProgressSection = "hub";
         activeProgressDestination = null;
         closeShortcutDrawer({ restoreFocus: false });
@@ -8749,6 +10629,7 @@
         if (!user?.id) return;
         const shouldLoadData = activeUserId !== user.id || appView.hidden;
         activeUserId = user.id;
+        renderSupplementHomeSummary();
         void touchInternetActivity(user.id);
         renderUser(user);
         authView.hidden = true;
@@ -8770,11 +10651,251 @@
         return data.user;
     }
 
+    const SUPPLEMENT_COPY = Object.freeze({
+        pl: { homeTitle: "Suplementacja na dziś", setSchedule: "Ustaw swój harmonogram", takenCount: (taken, planned) => `${taken} z ${planned} porcji przyjęto`, homeEmpty: "Dodaj suplementy i śledź dzienne porcje.", homeOpen: "Otwórz harmonogram i zapisy przyjęcia", title: "Suplementacja", intro: "Zapisuj własny harmonogram i przyjęte porcje. Aplikacja nie zaleca dawek.", add: "Dodaj suplement", name: "Nazwa", amount: "Ilość", unit: "Jednostka", time: "Godzina", weekdays: "Dni tygodnia", save: "Zapisz harmonogram", emptyTitle: "Brak zapisanych suplementów", emptyCopy: "Dodaj pozycję, aby prowadzić własną historię.", amountUnset: "Ilość nieustawiona", scheduled: "Plan", mark: "Oznacz", taken: "Przyjęto ✓", recent: "Ostatnie zapisy", removed: "Usunięty suplement", note: "Przypomnienia systemowe dodamy w kolejnym etapie; ten ekran zapisuje harmonogram i historię przyjęć.", local: "Harmonogram jest zapisywany lokalnie w tej przeglądarce.", saveError: "Nie udało się zapisać harmonogramu w tej przeglądarce.", daysError: "Wybierz co najmniej jeden dzień tygodnia.", saved: "Zapisano suplement w harmonogramie.", days: ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"], fullDays: ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"] },
+        en: { homeTitle: "Supplements today", setSchedule: "Set your schedule", takenCount: (taken, planned) => `${taken} of ${planned} servings taken`, homeEmpty: "Add supplements and track daily servings.", homeOpen: "Open your schedule and intake log", title: "Supplements", intro: "Track your own schedule and intake. The app does not recommend doses.", add: "Add supplement", name: "Name", amount: "Amount", unit: "Unit", time: "Time", weekdays: "Days of the week", save: "Save schedule", emptyTitle: "No supplements saved", emptyCopy: "Add an item to start your own log.", amountUnset: "Amount not set", scheduled: "Scheduled", mark: "Mark taken", taken: "Taken ✓", recent: "Recent logs", removed: "Removed supplement", note: "System reminders may be added later; this screen stores your schedule and intake history.", local: "This schedule is saved locally in this browser.", saveError: "The schedule could not be saved in this browser.", daysError: "Choose at least one day of the week.", saved: "Supplement added to your schedule.", days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], fullDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+        de: { homeTitle: "Ergänzungen heute", setSchedule: "Zeitplan festlegen", takenCount: (taken, planned) => `${taken} von ${planned} Portionen eingenommen`, homeEmpty: "Füge Supplements hinzu und verfolge deine Tagesportionen.", homeOpen: "Zeitplan und Einnahmen öffnen", title: "Supplemente", intro: "Dokumentiere deinen eigenen Plan und Einnahmen. Die App empfiehlt keine Dosierungen.", add: "Supplement hinzufügen", name: "Name", amount: "Menge", unit: "Einheit", time: "Uhrzeit", weekdays: "Wochentage", save: "Zeitplan speichern", emptyTitle: "Keine Supplemente gespeichert", emptyCopy: "Füge einen Eintrag hinzu, um dein Protokoll zu beginnen.", amountUnset: "Menge nicht festgelegt", scheduled: "Geplant", mark: "Markieren", taken: "Eingenommen ✓", recent: "Letzte Einträge", removed: "Entferntes Supplement", note: "Systemerinnerungen folgen später; dieser Bereich speichert Zeitpläne und Einnahmen.", local: "Dieser Zeitplan wird lokal in diesem Browser gespeichert.", saveError: "Der Zeitplan konnte in diesem Browser nicht gespeichert werden.", daysError: "Wähle mindestens einen Wochentag.", saved: "Supplement wurde zum Zeitplan hinzugefügt.", days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], fullDays: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"] }
+    });
+
+    function supplementCopy() {
+        return SUPPLEMENT_COPY[currentLanguage] || SUPPLEMENT_COPY.pl;
+    }
+
+    function supplementToday() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function supplementStateKey() {
+        return activeUserId ? `pwd-supplements-web-v1:${REQUIRED_PROJECT_REF}:${activeUserId}` : "";
+    }
+
+    function readSupplementState() {
+        const key = supplementStateKey();
+        if (!key) return { supplements: [], logs: [] };
+        try {
+            const parsed = JSON.parse(window.localStorage.getItem(key) || "{}");
+            return {
+                supplements: Array.isArray(parsed.supplements) ? parsed.supplements.filter((item) => item && typeof item.id === "string" && typeof item.name === "string") : [],
+                logs: Array.isArray(parsed.logs) ? parsed.logs.filter((log) => log && typeof log.supplementId === "string" && typeof log.date === "string") : []
+            };
+        } catch {
+            return { supplements: [], logs: [] };
+        }
+    }
+
+    function writeSupplementState(state) {
+        const key = supplementStateKey();
+        if (!key) return false;
+        try {
+            window.localStorage.setItem(key, JSON.stringify(state));
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function renderSupplementHomeSummary() {
+        const copy = supplementCopy();
+        const state = readSupplementState();
+        const day = (new Date().getDay() + 6) % 7 + 1;
+        const today = supplementToday();
+        const planned = state.supplements.filter((item) => Array.isArray(item.daysOfWeek) && item.daysOfWeek.includes(day));
+        const taken = new Set(state.logs.filter((log) => log.date === today).map((log) => log.supplementId));
+        setText("home-supplement-title", copy.homeTitle);
+        setText("home-supplement-count", planned.length ? copy.takenCount(planned.filter((item) => taken.has(item.id)).length, planned.length) : copy.setSchedule);
+        setText("home-supplement-detail", state.supplements.length ? copy.homeOpen : copy.homeEmpty);
+        document.getElementById("home-supplement-entry")?.setAttribute("aria-label", `${copy.homeTitle}. ${planned.length ? copy.takenCount(planned.filter((item) => taken.has(item.id)).length, planned.length) : copy.setSchedule}`);
+    }
+
+    function renderSupplementScreen(statusMessage = "", statusKind = "neutral") {
+        const root = document.getElementById("supplements-screen-root");
+        if (!root) return;
+        const copy = supplementCopy();
+        const state = readSupplementState();
+        const today = supplementToday();
+        const selectedDays = new Set([1, 2, 3, 4, 5, 6, 7]);
+        const el = (tag, className = "", text = "") => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        };
+        const labelInput = (labelText, type, name, placeholder = "") => {
+            const label = el("label", "supplement-field", labelText);
+            const input = el("input");
+            input.type = type;
+            input.name = name;
+            input.autocomplete = "off";
+            if (placeholder) input.placeholder = placeholder;
+            label.append(input);
+            return { label, input };
+        };
+        root.replaceChildren();
+
+        const heading = el("header", "supplement-screen-heading");
+        const icon = el("img");
+        icon.src = "./assets/brand_icon_supplements.png";
+        icon.alt = "";
+        icon.width = 48;
+        icon.height = 48;
+        const headingCopy = el("div");
+        headingCopy.append(el("p", "eyebrow", "PROJECT WEIGHT DROP"), el("h2", "", copy.title), el("p", "", copy.intro));
+        heading.append(icon, headingCopy);
+        root.append(heading);
+
+        const formCard = el("section", "supplement-form-card");
+        formCard.append(el("h3", "", copy.add));
+        const form = el("form", "supplement-form");
+        form.id = "supplement-entry-form";
+        const name = labelInput(copy.name, "text", "name", copy.name);
+        name.input.required = true;
+        name.input.maxLength = 80;
+        name.input.autocomplete = "off";
+        const amount = labelInput(copy.amount, "text", "amount", copy.amount);
+        amount.input.maxLength = 40;
+        const unit = labelInput(copy.unit, "text", "unit", copy.unit);
+        unit.input.maxLength = 30;
+        const time = labelInput(copy.time, "time", "time");
+        time.input.value = "08:00";
+        time.input.required = true;
+        const fields = el("div", "supplement-form-fields");
+        fields.append(name.label, amount.label, unit.label, time.label);
+        form.append(fields);
+
+        const daysGroup = el("fieldset", "supplement-days");
+        daysGroup.append(el("legend", "", copy.weekdays));
+        const daysRow = el("div", "supplement-day-buttons");
+        copy.days.forEach((dayLabel, index) => {
+            const day = index + 1;
+            const button = el("button", "supplement-day-button is-selected", dayLabel);
+            button.type = "button";
+            button.dataset.supplementDay = String(day);
+            button.setAttribute("aria-label", copy.fullDays[index]);
+            button.setAttribute("aria-pressed", "true");
+            daysRow.append(button);
+        });
+        daysGroup.append(daysRow);
+        form.append(daysGroup);
+        const submit = el("button", "tool-primary-button supplement-save", copy.save);
+        submit.type = "submit";
+        form.append(submit);
+        formCard.append(form);
+        root.append(formCard);
+
+        const status = el("p", `tool-status supplement-status${statusKind === "error" ? " is-error" : ""}`, statusMessage);
+        status.id = "supplement-form-status";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        root.append(status);
+
+        if (!state.supplements.length) {
+            const empty = el("section", "supplement-empty");
+            empty.append(el("h3", "", copy.emptyTitle), el("p", "", copy.emptyCopy));
+            root.append(empty);
+        } else {
+            const list = el("section", "supplement-list");
+            state.supplements.forEach((item) => {
+                const card = el("article", "supplement-item-card");
+                const info = el("div", "supplement-item-info");
+                info.append(el("h3", "", item.name), el("p", "", [item.amount, item.unit].filter(Boolean).join(" ") || copy.amountUnset));
+                const days = (Array.isArray(item.daysOfWeek) ? item.daysOfWeek : []).filter((day) => Number.isInteger(day) && day >= 1 && day <= 7).map((day) => copy.days[day - 1]).join(" · ");
+                info.append(el("small", "", `${copy.scheduled}: ${item.time || "08:00"}${days ? ` · ${days}` : ""}`));
+                const alreadyTaken = state.logs.some((log) => log.supplementId === item.id && log.date === today);
+                const toggle = el("button", `supplement-taken-button${alreadyTaken ? " is-taken" : ""}`, alreadyTaken ? copy.taken : copy.mark);
+                toggle.type = "button";
+                toggle.dataset.supplementToggle = item.id;
+                toggle.setAttribute("aria-pressed", String(alreadyTaken));
+                card.append(info, toggle);
+                list.append(card);
+            });
+            root.append(list);
+        }
+
+        const recentLogs = [...state.logs].sort((a, b) => Number(b.takenAt || 0) - Number(a.takenAt || 0)).slice(0, 12);
+        if (recentLogs.length) {
+            const history = el("section", "supplement-history");
+            history.append(el("h3", "", copy.recent));
+            const list = el("ul");
+            recentLogs.forEach((log) => {
+                const item = state.supplements.find((supplement) => supplement.id === log.supplementId);
+                const row = el("li", "", `${log.date} · ${item?.name || copy.removed}`);
+                list.append(row);
+            });
+            history.append(list);
+            root.append(history);
+        }
+        const note = el("p", "supplement-note", copy.note);
+        const local = el("p", "supplement-local-note", copy.local);
+        root.append(note, local);
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+            if (!selectedDays.size) {
+                status.textContent = copy.daysError;
+                status.classList.add("is-error");
+                return;
+            }
+            const item = {
+                id: globalThis.crypto?.randomUUID?.() || `supp-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+                name: name.input.value.trim(),
+                amount: amount.input.value.trim(),
+                unit: unit.input.value.trim(),
+                daysOfWeek: [...selectedDays].sort((a, b) => a - b),
+                time: time.input.value || "08:00"
+            };
+            const next = { ...state, supplements: [...state.supplements, item] };
+            if (!writeSupplementState(next)) {
+                renderSupplementScreen(copy.saveError, "error");
+                return;
+            }
+            renderSupplementHomeSummary();
+            renderSupplementScreen(copy.saved);
+        });
+        daysRow.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-supplement-day]");
+            if (!button) return;
+            const day = Number(button.dataset.supplementDay);
+            if (selectedDays.has(day)) selectedDays.delete(day);
+            else selectedDays.add(day);
+            button.setAttribute("aria-pressed", String(selectedDays.has(day)));
+            button.classList.toggle("is-selected", selectedDays.has(day));
+        });
+        root.onclick = (event) => {
+            const button = event.target.closest("[data-supplement-toggle]");
+            if (!button) return;
+            const id = button.dataset.supplementToggle;
+            const alreadyTaken = state.logs.some((log) => log.supplementId === id && log.date === today);
+            const logs = alreadyTaken
+                ? state.logs.filter((log) => !(log.supplementId === id && log.date === today))
+                : [...state.logs, { supplementId: id, date: today, takenAt: Date.now() }];
+            if (writeSupplementState({ ...state, logs })) {
+                renderSupplementHomeSummary();
+                renderSupplementScreen();
+            } else {
+                renderSupplementScreen(copy.saveError, "error");
+            }
+        };
+    }
+
     function navigateTo(route, updateHash = true) {
         const requestedPath = String(route || "home").replace(/^#/, "");
         const isDiaryRoute = requestedPath === "meals/diary";
         const isBodyScanRoute = requestedPath === "progress/body-scan";
         const isSupportRoute = requestedPath === "support-chat";
+        if (!isBodyScanRoute && currentAppRoute === null) bodyScanOpenedFromHome = false;
+        if (isBodyScanRoute && currentAppRoute === "home") bodyScanOpenedFromHome = true;
+        if (!isBodyScanRoute && currentAppRoute === "progress" && activeProgressDestination === "body-scan") bodyScanOpenedFromHome = false;
+        const nestedParentRoute = {
+            "meals/diary": "meals",
+            "progress/body-scan": "progress",
+            "progress/challenges": "progress",
+            "progress/community": "progress",
+            "progress/przemala": "progress",
+            community: "progress",
+            "support-chat": "coach"
+        }[requestedPath] || null;
         let requestedRoute = isSupportRoute ? "coach" : requestedPath === "community" ? "progress" : requestedPath.split("/")[0];
         if (currentAppRoute === "progress" && activeProgressDestination === "body-scan" && requestedPath !== "progress/body-scan") clearBodyScanPhotos();
         const profileGateActive = profileBootstrapState === "checking" || profileBootstrapState === "error" || profileSetupRequired;
@@ -8785,7 +10906,27 @@
         else if (requestedPath === "progress/przemala") setProgressSection("przemala");
         else if (requestedRoute === "progress" && !isBodyScanRoute) setProgressSection("hub");
         const safeRoute = Object.hasOwn(routeLabels, requestedRoute) ? requestedRoute : "home";
-        if (currentAppRoute === "meals" && safeRoute !== "meals") clearMealPhotoState();
+        if ((safeRoute === "meals" || safeRoute === "fridge") && !hasFullMealsAccess()) {
+            if (!updateHash || currentAppRoute === "meals" || currentAppRoute === "fridge") {
+                returnHomeAfterMealsAccessLoss();
+            }
+            openProfileCompletionOffer("access");
+            return;
+        }
+        if (updateHash && !profileGateActive && currentAppRoute && requestedPath !== "progress/body-scan"
+            && nestedParentRoute === safeRoute && currentAppRoute !== nestedParentRoute) {
+            navigateTo(nestedParentRoute, true);
+            navigateTo(requestedPath, true);
+            return;
+        }
+        const previousAppRoute = currentAppRoute;
+        const previousRouteHistory = [...appRouteHistory];
+        if (currentAppRoute === "meals" && safeRoute !== "meals") {
+            clearMealPhotoState();
+            stopFoodBarcodeCamera();
+            stopMealVoiceInput();
+            if (foodBarcodePanel) foodBarcodePanel.hidden = true;
+        }
         if (safeRoute === "coach") activeCoachSection = isSupportRoute ? "support" : "coach";
         const enteringCoach = safeRoute === "coach" && currentAppRoute !== "coach";
         const enteringClientPortal = safeRoute === "client-portal" && currentAppRoute !== "client-portal";
@@ -8801,20 +10942,24 @@
             if (supportChatPanel) supportChatPanel.hidden = activeCoachSection !== "support";
             if (coachHeading) coachHeading.textContent = activeCoachSection === "support" ? languageText("supportChat") : languageText("routes").coach;
         }
-        if (currentAppRoute && safeRoute !== currentAppRoute && updateHash) appRouteHistory.push(currentAppRoute);
+        if (previousAppRoute && safeRoute !== previousAppRoute && updateHash) appRouteHistory.push(previousAppRoute);
         currentAppRoute = safeRoute;
         appShell?.classList.toggle("home-route-active", safeRoute === "home");
+        appShell?.classList.toggle("supplements-route-active", safeRoute === "supplements");
         appShell?.classList.toggle("meals-route-active", safeRoute === "meals");
         appShell?.classList.toggle("fridge-route-active", safeRoute === "fridge");
         appShell?.classList.toggle("coach-route-active", safeRoute === "coach");
         appShell?.classList.toggle("training-route-active", safeRoute === "training");
         appShell?.classList.toggle("progress-route-active", safeRoute === "progress");
         appShell?.classList.toggle("client-portal-route-active", safeRoute === "client-portal");
+        appShell?.classList.toggle("admin-client-portal-route-active", safeRoute === "client-portal" && currentUserIsAdmin);
         document.querySelectorAll(".route-page").forEach((page) => {
             page.classList.toggle("active", page.dataset.page === safeRoute);
         });
+        if (safeRoute === "supplements") renderSupplementScreen();
+        const activeNavRoute = safeRoute === "fridge" ? "meals" : safeRoute === "coach" || safeRoute === "supplements" ? "home" : safeRoute;
         document.querySelectorAll(".nav-item").forEach((item) => {
-            const selected = item.dataset.route === safeRoute;
+            const selected = item.dataset.route === activeNavRoute;
             item.classList.toggle("active", selected);
             if (selected) item.setAttribute("aria-current", "page");
             else item.removeAttribute("aria-current");
@@ -8832,10 +10977,45 @@
         document.title = `${pageTitle} — Project Weight Drop`;
         if (updateHash) {
             const targetHash = `#${requestedPath}`;
-            if (["support-chat", "meals/diary", "progress/body-scan", "progress/challenges", "progress/przemala", "progress/community"].includes(requestedPath)) {
-                if (window.location.hash !== targetHash) window.history.pushState({ pwdRoute: requestedPath }, "", targetHash);
-            } else window.history.replaceState({ pwdRoute: requestedPath }, "", targetHash);
+            const state = window.history.state || {};
+            const currentPath = state.pwdRoute || window.location.hash.slice(1) || previousAppRoute || "home";
+            const routeChanged = Boolean(previousAppRoute && safeRoute !== previousAppRoute);
+            const pathChanged = currentPath !== requestedPath || window.location.hash !== targetHash;
+            const routeState = (path, history) => ({
+                pwdRoute: path,
+                pwdRouteHistory: [...history],
+                pwdShortcutOpen: false
+            });
+
+            if (routeChanged) {
+                const previousState = routeState(previousAppRoute, previousRouteHistory);
+                if (previousAppRoute === "training") previousState.pwdTrainingView = window.PWD_TRAINING_WEB?.getNavigationSnapshot?.();
+                window.history.replaceState(previousState, "", `#${previousAppRoute}`);
+                const nextState = routeState(requestedPath, appRouteHistory);
+                if (isBodyScanRoute) {
+                    nextState.pwdParentPath = previousAppRoute;
+                    nextState.pwdBodyScanReturnHome = bodyScanOpenedFromHome;
+                }
+                window.history.pushState(nextState, "", targetHash);
+            } else if (pathChanged && requestedPath === safeRoute && state.pwdParentPath === safeRoute) {
+                window.history.back();
+            } else if (pathChanged && nestedParentRoute === safeRoute) {
+                window.history.pushState({
+                    ...routeState(requestedPath, appRouteHistory),
+                    pwdParentPath: currentPath || safeRoute,
+                    ...(isBodyScanRoute ? { pwdBodyScanReturnHome: bodyScanOpenedFromHome } : {})
+                }, "", targetHash);
+            } else {
+                window.history.replaceState(routeState(requestedPath, appRouteHistory), "", targetHash);
+            }
+        } else if (!Array.isArray(window.history.state?.pwdRouteHistory) || !window.history.state?.pwdRoute) {
+            window.history.replaceState({
+                ...(window.history.state || {}),
+                pwdRoute: requestedPath,
+                pwdRouteHistory: [...appRouteHistory]
+            }, "", window.location.href);
         }
+        updateBackHomeButtonLabel();
         if (safeRoute === "meals") {
             setMealsView(isDiaryRoute ? "diary" : "plan", { updateHash: false, scroll: false });
         }
@@ -8852,7 +11032,7 @@
             void loadClientPortalData();
             window.PWD_TRAINING_WEB?.onClientPortal();
         }
-        window.PWD_TRAINING_WEB?.onNavigate(safeRoute);
+        window.PWD_TRAINING_WEB?.onNavigate(safeRoute, window.history.state || {});
         window.scrollTo({ top: 0, behavior: "auto" });
         document.querySelector(".app-workspace")?.scrollTo({ top: 0, behavior: "auto" });
         updateActiveShortcut();
@@ -8864,29 +11044,56 @@
             return;
         }
         if (currentAppRoute === "coach" && activeCoachSection === "support") {
-            navigateTo("coach");
+            if (window.history.state?.pwdParentPath === "coach") window.history.back();
+            else navigateTo("coach");
             return;
         }
         if (currentAppRoute === "meals" && activeMealsView === "diary") {
-            navigateTo("meals");
+            if (window.history.state?.pwdParentPath === "meals") window.history.back();
+            else navigateTo("meals");
             return;
         }
         if (currentAppRoute === "progress" && activeProgressDestination === "body-scan") {
-            navigateTo("progress");
+            if (bodyScanOpenedFromHome && window.history.state?.pwdParentPath === "progress") window.history.go(-2);
+            else if (window.history.state?.pwdParentPath) window.history.back();
+            else navigateTo("home");
             return;
         }
         if (currentAppRoute === "progress" && activeProgressSection !== "hub") {
-            navigateTo("progress");
+            const parent = window.history.state?.pwdParentPath;
+            if (parent === "progress") window.history.back();
+            else navigateTo("progress");
             return;
         }
         if (currentAppRoute === "progress" && activeProgressDestination) {
             setProgressSection(activeProgressSection);
-            window.history.replaceState(null, "", "#progress");
+            window.history.replaceState({
+                pwdRoute: "progress",
+                pwdRouteHistory: [...appRouteHistory],
+                pwdShortcutOpen: false
+            }, "", "#progress");
             return;
         }
-        const previousRoute = appRouteHistory.pop() || "home";
-        navigateTo(previousRoute, false);
-        window.history.replaceState(null, "", `#${previousRoute}`);
+        if (currentAppRoute === "progress" && activeProgressSection === "hub"
+            && window.history.state?.pwdParentPath === "progress"
+            && window.history.state?.pwdRoute !== "progress"
+            && appRouteHistory.length > 0) {
+            window.history.go(-2);
+            return;
+        }
+        const previousRoute = appRouteHistory.at(-1);
+        if (previousRoute && window.history.state?.pwdRoute === currentAppRoute && Array.isArray(window.history.state?.pwdRouteHistory)) {
+            window.history.back();
+            return;
+        }
+        appRouteHistory.pop();
+        const fallbackRoute = previousRoute || "home";
+        navigateTo(fallbackRoute, false);
+        window.history.replaceState({
+            pwdRoute: fallbackRoute,
+            pwdRouteHistory: [...appRouteHistory],
+            pwdShortcutOpen: false
+        }, "", `#${fallbackRoute}`);
     }
 
     async function signOut() {
@@ -9048,7 +11255,7 @@
         event.preventDefault();
         const query = foodSearchInput?.value.trim() || "";
         if (!client || !activeUserId) {
-            setText("food-search-status", "Zaloguj się ponownie, aby przeszukać bazę DEV.");
+            setText("food-search-status", "Zaloguj się ponownie, aby przeszukać katalog produktów.");
             return;
         }
         if (query.length < 2) {
@@ -9058,12 +11265,15 @@
         }
         void searchFoods(query);
     });
+    foodSearchInput?.addEventListener("input", () => {
+        if (!foodSearchInput.value.trim()) setText("food-search-status", mealBrowserText("foodSearchIdle"));
+    });
 
     fridgeForm?.addEventListener("submit", (event) => {
         event.preventDefault();
         const products = fridgeProducts?.value.trim() || "";
         if (!client || !activeUserId) {
-            setFridgeStatus("Zaloguj się ponownie, aby użyć Lodówki DEV.", true);
+            setFridgeStatus("Zaloguj się ponownie, aby użyć Lodówki.", true);
             return;
         }
         if (products.length < 3 || products.length > 2000) {
@@ -9111,7 +11321,7 @@
         event.preventDefault();
         const message = coachInput?.value.trim() || "";
         if (!client || !activeUserId) {
-            setText("coach-status", "Zaloguj się ponownie, aby użyć AI Coacha DEV.");
+            setText("coach-status", "Zaloguj się ponownie, aby użyć AI Coacha.");
             return;
         }
         if (!message || message.length > 2000) {
@@ -9174,7 +11384,7 @@
         button.addEventListener("click", () => setProgressSection(button.dataset.progressSectionButton));
     });
     document.getElementById("progress-detail-back")?.addEventListener("click", () => {
-        if (activeProgressDestination === "body-scan") navigateTo("progress");
+        if (activeProgressDestination === "body-scan") navigateTo(bodyScanOpenedFromHome ? "home" : "progress");
         else setProgressSection(activeProgressSection);
     });
     progressDetailEntryForm?.addEventListener("submit", (event) => void saveProgressEntry(event));
@@ -9183,9 +11393,68 @@
     });
     document.getElementById("progress-detail-chart")?.addEventListener("click", (event) => {
         const filter = event.target.closest("[data-checkin-history-days]");
-        if (!filter) return;
-        checkInHistoryDays = Number(filter.dataset.checkinHistoryDays) === 30 ? 30 : 7;
-        if (activeProgressDestination === "check-in") renderProgressDestination("check-in");
+        if (filter) {
+            checkInHistoryDays = Number(filter.dataset.checkinHistoryDays) === 30 ? 30 : 7;
+            if (activeProgressDestination === "check-in") renderProgressDestination("check-in");
+            return;
+        }
+        const range = event.target.closest("[data-training-progress-range]");
+        if (range) {
+            trainingProgressRangeDays = Number(range.dataset.trainingProgressRange) || 0;
+            renderProgressDestination("training-progress");
+            return;
+        }
+        if (event.target.closest("[data-web-training-record-add]")) {
+            strengthRecordDraft = { exerciseId: "", weightKg: null, reps: 1, manualRecordId: null };
+            renderProgressDestination("strength-records");
+            return;
+        }
+        if (event.target.closest("[data-web-training-record-cancel]")) {
+            strengthRecordDraft = null;
+            renderProgressDestination("strength-records");
+            return;
+        }
+        const edit = event.target.closest("[data-web-training-record-edit]");
+        if (edit) {
+            const record = webTrainingStrengthRecords().find((item) => item.exerciseId === edit.dataset.webTrainingRecordEdit);
+            if (!record) return;
+            strengthRecordDraft = { exerciseId: record.exerciseId, weightKg: record.weightKg, reps: record.reps, manualRecordId: record.manualRecordId, recordedAt: record.recordedAt };
+            renderProgressDestination("strength-records");
+            return;
+        }
+        const remove = event.target.closest("[data-web-training-record-delete]");
+        if (remove) {
+            window.PWD_TRAINING_WEB?.deleteStrengthRecord?.(remove.dataset.webTrainingRecordDelete, remove.dataset.manualRecordId || null);
+            renderProgressDestination("strength-records");
+        }
+    });
+    document.getElementById("progress-detail-chart")?.addEventListener("submit", (event) => {
+        const form = event.target.closest("[data-web-training-record-form]");
+        if (!form) return;
+        event.preventDefault();
+        const values = new FormData(form);
+        const weightText = String(values.get("weightKg") || "").trim();
+        const weightKg = weightText ? Number(weightText) : null;
+        const reps = Number(values.get("reps"));
+        const ok = window.PWD_TRAINING_WEB?.saveStrengthRecord?.({
+            id: strengthRecordDraft?.manualRecordId || undefined,
+            exerciseId: String(values.get("exerciseId") || ""),
+            weightKg,
+            reps,
+            recordedAt: strengthRecordDraft?.recordedAt
+        });
+        if (!ok) {
+            setText("progress-detail-summary", "Sprawdź ćwiczenie, ciężar i liczbę powtórzeń.");
+            return;
+        }
+        strengthRecordDraft = null;
+        renderProgressDestination("strength-records");
+    });
+    window.addEventListener("pwd-training-progress-updated", () => {
+        renderTrainingProgressHubTiles();
+        if (activeProgressDestination === "training-progress" || activeProgressDestination === "strength-records") {
+            renderProgressDestination(activeProgressDestination);
+        }
     });
     document.getElementById("progress-detail-chart")?.addEventListener("change", (event) => {
         if (event.target.id !== "weight-chart-range") return;
@@ -9337,10 +11606,19 @@
     initializeProfileSetupChoices();
     profileSetupPrevious?.addEventListener("click", () => setProfileSetupStep(activeProfileSetupStep - 1, true));
     profileSetupNext?.addEventListener("click", advanceProfileSetup);
+    profileSetupForm?.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-intake-flow]");
+        if (!button || profileSetupBusy) return;
+        if (button.dataset.intakeFlow === "diet") void submitInitialProfile({ includeTrainingIntake: false });
+        else if (button.dataset.intakeFlow === "questionnaire") {
+            setToolStatus("profile-setup-status", "");
+            setProfileSetupStep(profileSetupSteps.length - 1, true);
+        }
+    });
     profileSetupForm?.addEventListener("submit", (event) => {
         event.preventDefault();
-        if (activeProfileSetupStep < profileSetupSteps.length - 1) advanceProfileSetup();
-        else void submitInitialProfile();
+        if (activeProfileSetupStep < profileSetupSteps.length - 2) advanceProfileSetup();
+        else if (activeProfileSetupStep === profileSetupSteps.length - 1) void submitInitialProfile({ includeTrainingIntake: true });
     });
     profileBootstrapRetry?.addEventListener("click", async () => {
         if (profileBootstrapRetry.disabled) return;
@@ -9348,7 +11626,7 @@
         profileBootstrapRetry.textContent = "Sprawdzanie…";
         const refreshed = await refreshAccountData();
         if (!refreshed && profileBootstrapState === "checking") {
-            setProfileBootstrapState("error", "Nie udało się odświeżyć sesji i danych profilu DEV. Sprawdź połączenie i spróbuj ponownie.");
+            setProfileBootstrapState("error", "Nie udało się odświeżyć sesji i danych profilu. Sprawdź połączenie i spróbuj ponownie.");
         }
         profileBootstrapRetry.disabled = false;
         profileBootstrapRetry.textContent = "Sprawdź ponownie";
@@ -9378,6 +11656,43 @@
     document.querySelectorAll("[data-open-meals-diary]").forEach((button) => {
         button.addEventListener("click", () => setMealsView("diary"));
     });
+    document.getElementById("quick-manual-food")?.addEventListener("click", () => {
+        if (!hasFullMealsAccess()) return;
+        window.setTimeout(() => {
+            const manualForm = document.querySelector(".manual-food-search");
+            manualForm?.scrollIntoView({ block: "center", behavior: "smooth" });
+            document.getElementById("food-search-input")?.focus({ preventScroll: true });
+        }, 120);
+    });
+    quickScanFoodButton?.addEventListener("click", () => {
+        if (!setMealsView("diary")) return;
+        if (foodBarcodePanel) foodBarcodePanel.hidden = false;
+        foodBarcodePanel?.scrollIntoView({ block: "center", behavior: "smooth" });
+        window.setTimeout(() => foodBarcodeInput?.focus(), 150);
+    });
+    quickVoiceFoodButton?.addEventListener("click", () => {
+        if (!setMealsView("diary")) return;
+        startMealVoiceInput("food-search");
+    });
+    quickPhotoFoodButton?.addEventListener("click", () => {
+        if (!setMealsView("diary")) return;
+        if (mealPhotoEntryDialog && !mealPhotoEntryDialog.open) mealPhotoEntryDialog.showModal();
+    });
+    foodBarcodeForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        void lookupBarcodeProduct(foodBarcodeInput?.value, document.getElementById("food-barcode-lookup"));
+    });
+    foodBarcodeCameraButton?.addEventListener("click", () => void startFoodBarcodeCamera());
+    foodBarcodeCameraCancelButton?.addEventListener("click", () => {
+        stopFoodBarcodeCamera();
+        setText("food-barcode-status", "");
+    });
+    foodBarcodeCloseButton?.addEventListener("click", () => {
+        stopFoodBarcodeCamera();
+        if (foodBarcodePanel) foodBarcodePanel.hidden = true;
+    });
+    foodSearchVoiceButton?.addEventListener("click", () => startMealVoiceInput("food-search"));
+    fridgeVoiceButton?.addEventListener("click", () => startMealVoiceInput("fridge"));
     document.querySelectorAll("[data-meal-type]").forEach((button) => {
         button.addEventListener("click", () => {
             selectedManualMealType = button.dataset.mealType || "breakfast";
@@ -9389,6 +11704,15 @@
         });
     });
     mealPhotoOpenCameraButton?.addEventListener("click", () => void openMealPhotoCamera());
+    mealPhotoEntryCloseButton?.addEventListener("click", () => mealPhotoEntryDialog?.close());
+    mealPhotoEntryDialog?.addEventListener("close", () => stopMealPhotoCamera());
+    mealPhotoEntryDialog?.addEventListener("cancel", (event) => {
+        if (mealPhotoBusy || mealPhotoSaving) event.preventDefault();
+        else stopMealPhotoCamera();
+    });
+    mealPhotoEntryDialog?.addEventListener("click", (event) => {
+        if (event.target === mealPhotoEntryDialog && !mealPhotoBusy && !mealPhotoSaving) mealPhotoEntryDialog.close();
+    });
     mealPhotoOpenGalleryButton?.addEventListener("click", () => {
         if (mealPhotoBusy || mealPhotoSaving || !mealPhotoWritableToday()) return;
         if (mealPhotoFileInput) { mealPhotoFileInput.value = ""; mealPhotoFileInput.click(); }
@@ -9444,11 +11768,90 @@
     shortcutHandle?.addEventListener("click", () => shortcutDrawer?.classList.contains("open")
         ? closeShortcutDrawer()
         : openShortcutDrawer());
-    shortcutScrim?.addEventListener("click", () => closeShortcutDrawer());
-    shortcutDrawer?.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-shortcut]");
-        if (button) activateShortcut(button.dataset.shortcut);
+    homeBrandMenuButton?.addEventListener("click", () => {
+        if (!homeBrandMenu) return;
+        if (!homeBrandMenu.hidden) {
+            closeHomeBrandMenu(true);
+            return;
+        }
+        homeBrandMenu.hidden = false;
+        homeBrandMenuButton.setAttribute("aria-expanded", "true");
+        homeBrandMenu.querySelector("a, button")?.focus();
     });
+    homeBrandMenu?.addEventListener("click", (event) => {
+        if (event.target.closest("a, [data-language], [data-sign-out]")) closeHomeBrandMenu(false);
+    });
+    document.addEventListener("click", (event) => {
+        if (homeBrandMenu && !homeBrandMenu.hidden && !homeBrandMenu.contains(event.target) && !homeBrandMenuButton?.contains(event.target)) {
+            closeHomeBrandMenu(false);
+        }
+    });
+    shortcutScrim?.addEventListener("click", () => closeShortcutDrawer());
+    webCalculatorBackButton?.addEventListener("click", () => closeWebCalculator());
+    document.getElementById("web-running-save")?.addEventListener("click", saveRunningResult);
+    webRunningForm?.addEventListener("input", updateRunningCalculator);
+    webRunningForm?.addEventListener("change", updateRunningCalculator);
+    webSwimResultForm?.addEventListener("input", updateSwimmingResult);
+    webSwimResultForm?.addEventListener("change", updateSwimmingResult);
+    webSwimCssForm?.addEventListener("input", updateSwimmingCss);
+    webSwimCssForm?.addEventListener("change", updateSwimmingCss);
+    document.getElementById("web-swim-save")?.addEventListener("click", saveSwimmingResult);
+    document.querySelectorAll("[data-swim-tab]").forEach((button) => button.addEventListener("click", () => setSwimmingTab(button.dataset.swimTab)));
+    webCyclingForm?.addEventListener("input", () => { cyclingHasCalculated = false; updateCyclingCalculator(); updateCyclingPower(); });
+    webCyclingForm?.addEventListener("change", () => { cyclingHasCalculated = false; updateCyclingCalculator(); updateCyclingPower(); });
+    webCyclingPowerForm?.addEventListener("input", updateCyclingPower);
+    webCyclingPowerForm?.addEventListener("change", updateCyclingPower);
+    document.getElementById("web-cycling-calculate")?.addEventListener("click", () => {
+        cyclingHasCalculated = true;
+        updateCyclingCalculator();
+        if (!document.getElementById("web-cycling-results")?.hidden) document.getElementById("web-cycling-results")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    document.getElementById("web-cycling-save")?.addEventListener("click", saveCyclingResult);
+    document.querySelectorAll("[data-cycling-tab]").forEach((button) => button.addEventListener("click", () => setCyclingTab(button.dataset.cyclingTab)));
+    document.getElementById("web-strength-search")?.addEventListener("input", renderStrengthExerciseOptions);
+    document.getElementById("web-strength-calculate")?.addEventListener("click", () => { void calculateStrengthLevel(); });
+    document.getElementById("web-strength-edit")?.addEventListener("click", () => {
+        document.getElementById("web-strength-results").hidden = true;
+        webStrengthForm?.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    document.getElementById("web-strength-save")?.addEventListener("click", saveStrengthResult);
+    document.querySelectorAll("[data-strength-population]").forEach((button) => button.addEventListener("click", () => setStrengthPopulation(button.dataset.strengthPopulation)));
+    shortcutDrawer?.addEventListener("click", (event) => {
+        if (event.target.closest("[data-shortcut-back]")) {
+            setShortcutCalculatorPanel(false);
+            shortcutDrawer.querySelector('[data-shortcut="calculators"]')?.focus();
+            return;
+        }
+        const calculatorButton = event.target.closest("[data-open-calculator]");
+        if (calculatorButton && !calculatorButton.disabled) {
+            openWebCalculator(calculatorButton.dataset.openCalculator);
+            return;
+        }
+        const button = event.target.closest("[data-shortcut]");
+        if (!button) return;
+        if (button.dataset.shortcut === "calculators") {
+            setShortcutCalculatorPanel(true);
+            shortcutCalculatorPanel.querySelector("[data-open-calculator]:not([disabled])")?.focus();
+            return;
+        }
+        activateShortcut(button.dataset.shortcut);
+    });
+    webWatchScreen?.addEventListener("click", (event) => {
+        if (event.target.closest("[data-watch-close]")) closeWatchPanel();
+    });
+    document.getElementById("web-watch-manual-steps")?.addEventListener("click", () => {
+        closeWatchPanel({ clearHistory: false });
+        window.history.replaceState({ ...(window.history.state || {}), pwdWatchPanel: false }, "", window.location.href);
+        navigateTo("home");
+        window.requestAnimationFrame(() => {
+            openHomeTool("steps");
+            document.getElementById("home-steps-panel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+    });
+    shortcutEnergyForm?.addEventListener("input", updateShortcutCalculators);
+    shortcutEnergyForm?.addEventListener("change", updateShortcutCalculators);
+    document.getElementById("shortcut-1rm-form")?.addEventListener("input", updateShortcutOneRm);
+    document.getElementById("shortcut-1rm-form")?.addEventListener("change", updateShortcutOneRm);
 
     document.querySelectorAll("[data-coach-prompt]").forEach((button) => {
         button.addEventListener("click", () => {
@@ -9474,7 +11877,6 @@
         navigateTo("coach");
         document.getElementById("coach-support-tab")?.click();
     });
-    profileClientPortalLink?.addEventListener("click", () => navigateTo("client-portal"));
     clientPortalRefreshButton?.addEventListener("click", () => void loadClientPortalData());
     profileAdminUsersRefreshButton?.addEventListener("click", () => void loadAdminAccountUsers(activeUserId));
     profileAdminUsersContent?.addEventListener("input", (event) => {
@@ -9527,6 +11929,7 @@
         } else if (action === "back-to-members") {
             clientPortalSelectedMember = null;
             clientPortalMemberHistory = [];
+            clientPortalTrainingIntake = null;
             clientPortalAdminNutritionPlanState = null;
             void loadClientPortalData();
         } else if (action === "open-member") {
@@ -9534,6 +11937,7 @@
             if (!member) return;
             clientPortalSelectedMember = member;
             clientPortalMemberHistory = [];
+            clientPortalTrainingIntake = null;
             void loadClientPortalData();
         }
     });
@@ -9542,10 +11946,16 @@
     });
     backHomeButton?.addEventListener("click", goBackOneRoute);
     openProfileResetButton?.addEventListener("click", openProfileReset);
+    openTrainingDataResetButton?.addEventListener("click", openTrainingDataReset);
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest("[data-open-training-data-reset]")) return;
+        event.preventDefault();
+        openTrainingDataReset();
+    });
     document.querySelectorAll("[data-open-profile-reset]").forEach((button) => {
         button.addEventListener("click", openProfileReset);
     });
-    profileAccessLink?.addEventListener("click", openProfileCompletionOffer);
+    profileAccessLink?.addEventListener("click", () => openProfileCompletionOffer("access"));
     profileCompletionCloseButton?.addEventListener("click", closeProfileCompletionOffer);
     profileCompletionContinueButton?.addEventListener("click", closeProfileCompletionOffer);
     profileCompletionModal?.addEventListener("click", (event) => {
@@ -9568,6 +11978,16 @@
     });
     cancelProfileResetButton?.addEventListener("click", closeProfileReset);
     confirmProfileResetButton?.addEventListener("click", () => void resetOwnProfile());
+    cancelTrainingDataResetButton?.addEventListener("click", closeTrainingDataReset);
+    confirmTrainingDataResetButton?.addEventListener("click", () => void clearTrainingData());
+    trainingDataResetConfirmation?.addEventListener("input", () => {
+        trainingDataResetConfirmation.value = trainingDataResetConfirmation.value.toLocaleUpperCase("pl-PL");
+        setTrainingDataResetStatus();
+        setTrainingDataResetBusy(false);
+    });
+    trainingDataResetModal?.addEventListener("click", (event) => {
+        if (event.target === trainingDataResetModal) closeTrainingDataReset();
+    });
     profileResetConfirmation?.addEventListener("input", () => {
         profileResetConfirmation.value = profileResetConfirmation.value.toLocaleUpperCase(currentLocale());
         setProfileResetStatus();
@@ -9577,6 +11997,33 @@
         if (event.target === profileResetModal) closeProfileReset();
     });
     document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && webWatchScreen && !webWatchScreen.hidden) {
+            closeWatchPanel();
+            return;
+        }
+        if (event.key === "Tab" && webWatchScreen && !webWatchScreen.hidden) {
+            const focusable = [...webWatchScreen.querySelectorAll("button:not(.web-watch-scrim):not([disabled])")];
+            const first = focusable[0];
+            const last = focusable.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+            }
+            return;
+        }
+        if (event.key === "Escape" && activeWebCalculator) {
+            event.preventDefault();
+            closeWebCalculator();
+            return;
+        }
+        if (event.key === "Escape" && homeBrandMenu && !homeBrandMenu.hidden) {
+            event.preventDefault();
+            closeHomeBrandMenu(true);
+            return;
+        }
         if (shortcutDrawer?.classList.contains("open")) {
             if (event.key === "Escape") {
                 event.preventDefault();
@@ -9605,12 +12052,57 @@
             return;
         }
         if (event.key === "Escape" && !profileResetModal?.hidden) closeProfileReset();
+        if (event.key === "Escape" && !trainingDataResetModal?.hidden) closeTrainingDataReset();
         if (event.key === "Escape" && !deleteAccountModal?.hidden) closeDeleteAccount();
         if (event.key === "Escape" && !profileCompletionModal?.hidden) closeProfileCompletionOffer();
     });
     window.addEventListener("popstate", (event) => {
-        if (!shortcutHistoryEntry) return;
-        if (event.state?.pwdShortcutOpen !== true) closeShortcutDrawer({ restoreFocus: true, clearHistory: false });
+        if (watchPanelHistoryEntry && event.state?.pwdWatchPanel !== true) {
+            closeWatchPanel({ clearHistory: false });
+            return;
+        }
+        if (webCalculatorHistoryEntry && event.state?.pwdCalculator !== activeWebCalculator) {
+            closeWebCalculator({ clearHistory: false });
+            return;
+        }
+        if (shortcutHistoryEntry && event.state?.pwdShortcutOpen !== true) {
+            closeShortcutDrawer({ restoreFocus: true, clearHistory: false });
+            return;
+        }
+        if (weightEntryHistoryEntry && event.state?.pwdOverlay !== "weight-entry") {
+            closeWeightEntry({ clearHistory: false });
+            return;
+        } else if (!weightEntryHistoryEntry && event.state?.pwdOverlay === "weight-entry") {
+            openWeightEntry({ pushHistory: false });
+            return;
+        }
+        if (appView.hidden) return;
+        const historyState = event.state || {};
+        const targetPath = historyState.pwdRoute || window.location.hash.slice(1) || "home";
+        const targetRoute = targetPath === "support-chat" ? "coach"
+            : targetPath === "community" ? "progress"
+                : targetPath.split("/")[0];
+        if (currentAppRoute === "training" && targetRoute !== "training" && window.PWD_TRAINING_WEB?.handleBrowserBack?.()) {
+            window.history.pushState({
+                ...historyState,
+                pwdRoute: "training",
+                pwdRouteHistory: [...appRouteHistory],
+                pwdShortcutOpen: false,
+                pwdTrainingView: window.PWD_TRAINING_WEB.getNavigationSnapshot()
+            }, "", "#training");
+            return;
+        }
+        if (bodyScanOpenedFromHome && currentAppRoute === "progress" && activeProgressDestination === "body-scan" && targetPath === "progress") {
+            window.history.back();
+            return;
+        }
+        if (Array.isArray(historyState.pwdRouteHistory)) {
+            appRouteHistory = [...historyState.pwdRouteHistory];
+        } else if (currentAppRoute !== targetRoute && appRouteHistory.at(-1) === targetRoute) {
+            appRouteHistory.pop();
+        }
+        if (targetRoute === currentAppRoute && targetPath === (historyState.pwdRoute || window.location.hash.slice(1) || "home")) return;
+        navigateTo(targetPath, false);
     });
     window.addEventListener("hashchange", () => {
         if (!appView.hidden) {
@@ -9619,11 +12111,19 @@
         }
     });
     document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") {
+            stopFoodBarcodeCamera();
+            stopMealVoiceInput();
+        }
         if (document.visibilityState === "visible") {
             if (activeUserId) void touchInternetActivity(activeUserId);
             void refreshPremiumSnapshot();
             void refreshManagedPlanIfChanged();
         }
+    });
+    window.addEventListener("pagehide", () => {
+        stopFoodBarcodeCamera();
+        stopMealVoiceInput();
     });
     window.addEventListener("focus", () => {
         if (activeUserId) void touchInternetActivity(activeUserId);
