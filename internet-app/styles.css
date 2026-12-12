@@ -2887,9 +2887,6 @@ body:has(#app-view.app-shell:not([hidden])) {
 .progress-hub-tile.training-progress-hub-tile[data-progress-open="strength-records"]>i{color:#ffb347}
 @media(max-width:380px){.progress-hub-tile.training-progress-hub-tile{min-height:82px;gap:7px;padding:8px}.progress-hub-tile.training-progress-hub-tile .progress-hub-icon{flex-basis:36px;width:36px;height:36px}.progress-hub-tile.training-progress-hub-tile .progress-hub-icon img{width:25px;height:25px}.progress-hub-tile.training-progress-hub-tile b{font-size:11px}}
 
-/* Android hides the main bar while an administrator is inside the client workspace. */
-#app-view.admin-client-portal-route-active .sidebar{display:none!important}
-#app-view.admin-client-portal-route-active .route-content{padding-bottom:24px}
 #app-view .progress-hero{min-height:48px;flex-direction:row;align-items:center;gap:10px;padding:2px 0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #app-view .progress-title{gap:10px}
 #app-view .progress-title-icon{border-color:rgba(76,214,177,.55);border-radius:11px;background:linear-gradient(145deg,rgba(40,132,108,.32),rgba(17,26,23,.95));color:#56d9b2}
