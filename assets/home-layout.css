@@ -20,6 +20,9 @@ section[id],.live-panel[id]{scroll-margin-top:88px}
 #katalog-funkcji .catalog-training,#katalog-funkcji .catalog-technology{--card-accent:var(--accent-warm);border-color:#574333}
 #katalog-funkcji .catalog-heading{position:relative;margin:0 0 20px}
 #katalog-funkcji .catalog-heading h3{letter-spacing:-.03em}
+#katalog-funkcji .catalog-diet::after,#katalog-funkcji .catalog-progress::after{width:clamp(125px,25%,260px);height:105px;background-size:contain;background-position:right top;mask-image:none;-webkit-mask-image:none;opacity:.65}
+#katalog-funkcji .catalog-diet::after{background-image:url("catalog-nutrition.svg")}
+#katalog-funkcji .catalog-progress::after{background-image:url("catalog-progress.svg")}
 #katalog-funkcji .catalog-grid{gap:12px;align-items:stretch}
 #katalog-funkcji .catalog-card{position:relative;min-width:0;padding:18px;border:1px solid #354034;border-radius:15px;background:linear-gradient(145deg,#222a20f5,#141a14fa);box-shadow:inset 0 1px 0 #ffffff0b;transition:border-color .2s,transform .2s}
 #katalog-funkcji .catalog-training .catalog-card,#katalog-funkcji .catalog-technology .catalog-card{background:linear-gradient(145deg,#29251ef5,#191713fa);border-color:#493d30}
