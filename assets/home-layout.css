@@ -1,0 +1,53 @@
+/* Homepage refinements */
+:root{--accent-lime:#b8ef63;--accent-warm:#ffab62;--ink:#0e120f;--soft-line:#354035}
+section[id],.live-panel[id]{scroll-margin-top:88px}
+.navlinks{gap:clamp(10px,1.35vw,22px)}
+.header{box-shadow:0 6px 22px #0005}
+.hero-copy>p{max-width:58ch;line-height:1.6}
+.hero-note{gap:12px 20px;flex-wrap:wrap}
+.section{padding-block:clamp(54px,6vw,92px)}
+.section-head{margin-bottom:clamp(20px,3vw,34px)}
+.section-head h2,.catalog-intro h2{letter-spacing:-.035em}
+.section-head p,.catalog-intro>p{line-height:1.65;max-width:68ch}
+#weight-drop{padding-block:clamp(22px,3vw,44px)}
+.strip .strip-item{transition:background .2s,border-color .2s,transform .2s}
+.strip .strip-item:hover{background:#242d20;border-color:#78964b}
+.strip .strip-tech{--strip-accent:var(--accent-lime)}
+#katalog-funkcji .catalog-intro{margin:0 0 30px}
+#katalog-funkcji .catalog-links{max-width:none;gap:12px}
+#katalog-funkcji .catalog-link{min-height:54px}
+#katalog-funkcji .catalog-group{--card-accent:var(--accent-lime);position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,2.4vw,30px);margin:22px 0;border:1px solid #3b4a32;border-radius:22px;background-color:#131a13;box-shadow:0 12px 28px #0003}
+#katalog-funkcji .catalog-training,#katalog-funkcji .catalog-technology{--card-accent:var(--accent-warm);border-color:#574333}
+#katalog-funkcji .catalog-heading{position:relative;margin:0 0 20px}
+#katalog-funkcji .catalog-heading h3{letter-spacing:-.03em}
+#katalog-funkcji .catalog-grid{gap:12px;align-items:stretch}
+#katalog-funkcji .catalog-card{position:relative;min-width:0;padding:18px;border:1px solid #354034;border-radius:15px;background:linear-gradient(145deg,#222a20f5,#141a14fa);box-shadow:inset 0 1px 0 #ffffff0b;transition:border-color .2s,transform .2s}
+#katalog-funkcji .catalog-training .catalog-card,#katalog-funkcji .catalog-technology .catalog-card{background:linear-gradient(145deg,#29251ef5,#191713fa);border-color:#493d30}
+#katalog-funkcji .catalog-card:hover{border-color:var(--card-accent);transform:translateY(-2px)}
+#katalog-funkcji .catalog-card h4{display:flex;align-items:center;gap:11px;margin:0 0 10px;line-height:1.3;font-size:1.02rem}
+#katalog-funkcji .catalog-card h4::before,#katalog-funkcji .catalog-card h4::after{content:none!important;display:none!important}
+#katalog-funkcji .feature-icon{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;color:var(--card-accent);border:1px solid color-mix(in srgb,var(--card-accent) 32%,transparent);background:color-mix(in srgb,var(--card-accent) 10%,#151915)}
+#katalog-funkcji .feature-icon svg{width:21px;height:21px}
+#katalog-funkcji .catalog-card p{color:#c3c9bf;line-height:1.55;margin:0;font-size:.94rem}
+#katalog-funkcji .catalog-training .catalog-card:nth-child(2){border-color:#a76c3d;background:linear-gradient(145deg,#36271c,#191711)}
+#katalog-funkcji .live-panel{margin:20px 0 26px;border-color:#765234;background:linear-gradient(115deg,#231a12,#171710 65%,#302219);box-shadow:0 12px 28px #0003}
+#katalog-funkcji .live-panel h2{letter-spacing:-.035em}
+#prowadzenie .section-head h2,#gotowe-diety .section-head h2,#onas .section-head h2{letter-spacing:-.035em}
+#pakiety .prices{align-items:stretch}
+#pakiety .price{display:flex;flex-direction:column}
+#pakiety .price .btn{margin-top:auto}
+#onas .team-photo{overflow:hidden}
+#kontakt{padding-bottom:clamp(38px,4vw,64px)}
+@media(min-width:1051px){#pakiety .prices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){
+ .nav>.btn{display:none}.menu{display:block}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#171b16;border-bottom:1px solid var(--soft-line);padding:14px 24px;flex-direction:column;align-items:stretch;gap:0}
+ .navlinks.open{display:flex}.navlinks a,.navlinks a:nth-child(4){display:block;padding:11px 8px}
+}
+@media(max-width:850px){#katalog-funkcji .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ #katalog-funkcji .catalog-grid{grid-template-columns:1fr}
+ #katalog-funkcji .catalog-card{padding:15px}
+ #katalog-funkcji .catalog-card p{font-size:.92rem}
+ .section{padding-block:38px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}}
